@@ -333,6 +333,58 @@ public final class MainActivity extends Activity {
         };
     }
 
+    private void addSouthAfricaSections() {
+        results.addView(text(tr("南非音乐 · 按语言和文化探索", "South Africa · Languages and cultures"), 20));
+        String[][] languages = {
+            {"祖鲁语", "isiZulu"}, {"科萨语", "isiXhosa"}, {"南非荷兰语", "Afrikaans"},
+            {"英语", "English"}, {"塞索托语", "Sesotho"}, {"茨瓦纳语", "Setswana"},
+            {"北索托语", "Sepedi"}, {"聪加语", "itsonga"}, {"文达语", "Tshivenda"},
+            {"斯威士语", "siSwati"}, {"南恩德贝莱语", "isiNdebele"}
+        };
+        for (int i = 0; i < languages.length; i += 2) {
+            String[] a = languages[i];
+            Button first = button(tr(a[0], a[1]), () -> showLanguageDiscovery(a[1]));
+            if (i + 1 < languages.length) {
+                String[] b = languages[i + 1];
+                addRow(results, first, button(tr(b[0], b[1]), () -> showLanguageDiscovery(b[1])));
+            } else addRow(results, first);
+        }
+        results.addView(text(tr("精选歌单 · 官方外部播放", "Curated playlists · external playback"), 18));
+        addRow(results,
+                button("Afrikaanse Treffers", () -> open("https://music.apple.com/za/playlist/afrikaanse-treffers/pl.d53562a8140e48169fb85dcebe61b1b0")),
+                button("Maskandi Hits", () -> open("https://music.apple.com/za/playlist/maskandi-hits/pl.1b3f12458535471d97fc6891a7487b07")));
+        addRow(results,
+                button("Amapiano Lifestyle", () -> open("https://music.apple.com/us/playlist/amapiano-lifestyle/pl.c636d9c5362c49da8e3eb3834ebb0924")),
+                button("Mzansi Gospel", () -> open("https://music.apple.com/za/playlist/mzansi-gospel/pl.8331724dbff7470b998d3f3efb4f151f")));
+        results.addView(button(tr("更多南非风格榜单（Frequency）", "More SA genre charts (Frequency)"),
+                () -> open("https://freq.co.za/charts/")));
+        results.addView(text(tr("南非 Top 100 · Apple Music", "South Africa Top 100 · Apple Music"), 20));
+    }
+
+    private void showLanguageDiscovery(String language) {
+        ++requestNumber;
+        displayedGroup = "";
+        shown.clear();
+        results.removeAllViews();
+        status.setText(language + tr(" · 语言探索（非已核实语言排行榜）", " · Language discovery (not a verified language chart)"));
+        results.addView(button(tr("返回南非音乐", "Back to South Africa"), () -> showCountryChart("za")));
+        if (language.equals("Afrikaans")) {
+            results.addView(button("Apple Music Afrikaans", () -> open("https://music.apple.com/za/curator/apple-music-afrikaans/982300891")));
+        } else if (language.equals("isiZulu")) {
+            results.addView(button(tr("祖鲁传统风格：Maskandi", "Zulu folk style: Maskandi"),
+                    () -> open("https://music.apple.com/za/playlist/maskandi-hits/pl.1b3f12458535471d97fc6891a7487b07")));
+        } else if (language.equals("isiXhosa")) {
+            results.addView(button("Yanga Chief Essentials · Xhosa rap", () -> open("https://music.apple.com/za/playlist/yanga-chief-essentials/pl.5f0c43436d11493e8f94124e2e2a4e5f")));
+        }
+        results.addView(text(tr("歌单可能含多语歌曲。尚无可靠逐曲语言标签，不将关键词结果标记为已验证语言。",
+                "Playlists may contain multiple languages. Keyword matches are not verified song-language labels."), 14));
+        results.addView(button(tr("按语言关键词搜索候选歌曲", "Search candidates by language keyword"), () -> {
+            query.setText(language);
+            search();
+        }));
+        results.addView(button(tr("浏览南非官方音乐专区", "Browse South African music"), () -> open("https://music.apple.com/za/new")));
+    }
+
     private void showCountryChart(String code) {
         int request = ++requestNumber;
         displayedGroup = "";
@@ -343,13 +395,14 @@ public final class MainActivity extends Activity {
         status.setText(name + tr(" · 正在加载 Apple Music 榜单…", " · Loading Apple Music chart…"));
         results.addView(button(tr("打开官方音乐榜（外部）", "Open official chart (external)"),
                 () -> open(chartPage(code))));
+        if (code.equals("za")) addSouthAfricaSections();
         worker.execute(() -> {
             try {
                 org.json.JSONObject feed = Catalog.countryChart(code);
                 org.json.JSONArray songs = feed.getJSONArray("results");
                 runOnUiThread(() -> {
                     if (request != requestNumber || isDestroyed()) return;
-                    status.setText(name + " · Apple Music · " + feed.optString("title") + "\n"
+                    status.setText(name + " · Apple Music · " + songs.length() + "/100\n" + feed.optString("updated") + "\n"
                             + tr("榜单资料，非全部用户统计；完整播放取决于授权。", "Chart metadata; full playback depends on access."));
                     for (int i = 0; i < songs.length(); i++) {
                         org.json.JSONObject song = songs.optJSONObject(i);
