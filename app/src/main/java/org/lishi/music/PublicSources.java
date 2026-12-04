@@ -50,7 +50,7 @@ final class PublicSources {
                 if (license.isEmpty()) continue;
                 rights = rights.replaceFirst("^http:", "https:");
                 String artist = meta.optString("creator"), album = meta.optString("title");
-                if (artist.startsWith("[") || artist.isBlank()) continue;
+                if (artist.startsWith("[") || artist.trim().isEmpty()) continue;
                 JSONArray files = item.optJSONArray("files");
                 if (files == null) continue;
                 int count = 0;
@@ -60,7 +60,7 @@ final class PublicSources {
                     String name = f.optString("name");
                     if (!name.toLowerCase(Locale.ROOT).endsWith(".mp3") || name.contains("/")
                             || name.contains("\\") || name.contains("..") || f.optBoolean("private")
-                            || "true".equalsIgnoreCase(f.optString("private"))) continue;
+                            || !f.optString("private").matches("(?i)(|false|0)")) continue;
                     String title = f.optString("title", name.substring(0,name.length()-4));
                     if (!SearchMatch.matches(query,title,artist,album)) continue;
                     String audio = "https://archive.org/download/"+id+"/"+enc(name).replace("+","%20");
