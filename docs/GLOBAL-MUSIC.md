@@ -42,3 +42,7 @@ Apple Marketing Tools 的公开地区榜单 feed（最多 100 条）用于展示
 - TV 目标：大字体、方向键/确认键/返回键、连续播放、家庭/派对/商业场景、适配大屏；商用公开播放需相应许可，不提供未经许可的音乐。跨平台共同验收榜单来源、语言切换、真实音频、安装/更新、断网表现及安全性。先验证可运行成品再扩展。
 CI: .github/workflows/cross-platform-preview.yml；产物仅测试预览，未证实生成前不得称已发布。当前没有实际跨设备账号同步，不承诺收藏自动同步。所有平台不得擅自新增费用。
 参考：https://developer.apple.com/programs/ ; https://developer.android.com/training/tv/get-started/create 。
+
+## 当前执行优先级（2026-12-04 用户确认）
+冻结非安卓手机平台的新功能开发，先交付 Android 手机测试 APK，由用户在 Galaxy S23 Ultra 实机逐项验证；根据缺陷和实际反馈修复。手机验收后再进入 Android TV/Google TV/安卓电视盒子实机测试；Windows、macOS、iPhone/iPad、Apple TV 等保留计划与已有代码，暂不作为当前发布门槛。桌面 CI 改为手动触发。用户无苹果电脑，不要求其验证苹果设备。不得因其他平台未验证而宣称全部版本完成。社区建议继续按原反馈与验证机制分级纳入后续版本。
+本次安卓测试 APK 源码提交 7579bab77b07291d30434ab8dd1495d8de754f0f，构建 https://github.com/cm11234567890cm-eng/Lishi-Music-Android/actions/runs/47308180160，搜索回归 13/13、URL及许可 8/8、Lint 0 错误 27 警告；APK SHA256 9d0f7fb28d0993746b92698d6051a91b380334daa0b50081337c0637265df81c。构建脚本产物旧文件名不等于内部版本；实际 APK manifest 含 0.3.0-alpha 和 Global Music。实机待验收，调试签名不可保证覆盖旧安装。
