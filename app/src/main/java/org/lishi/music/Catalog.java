@@ -101,7 +101,7 @@ final class Catalog {
             JSONArray songs = json(AUDIUS_BASE + "playlists/" + id + "/tracks?limit=50").getJSONArray("data");
             for (Track track : audiusTracks(songs, name)) {
                 if ((SearchMatch.matches(query, track.title, track.creator, track.album)
-                        || SearchMatch.matches(query, name, creator, ""))
+                        || (!SearchMatch.artistQuery(query) && SearchMatch.matches(query, name, creator, "")))
                         && result.stream().noneMatch(t -> t.audio.equals(track.audio))) result.add(track);
             }
         }
