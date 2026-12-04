@@ -1,0 +1,134 @@
+"""Booted Android emulator checks. Physical device, mobile network, Bluetooth and calls are out of scope."""
+import math
+import re
+import struct
+import tempfile
+import wave
+import subprocess
+import sys
+import time
+import xml.etree.ElementTree as xml
+from pathlib import Path
+
+PKG = "org.lishi.music"
+EVIDENCE = Path("emulator-evidence")
+
+
+def adb(*args):
+    return subprocess.run(["adb", *args], capture_output=True, check=True, timeout=30).stdout
+
+
+def dump(name):
+    adb("shell", "uiautomator", "dump", "/sdcard/global-music-audit.xml")
+    contents = adb("shell", "cat", "/sdcard/global-music-audit.xml")
+    (EVIDENCE / (name + ".xml")).write_bytes(contents)
+    return list(xml.fromstring(contents).iter("node"))
+
+
+def assert_ui(name, *choices):
+    for _ in range(5):
+        for node in dump(name):
+            if node.get("text") in choices:
+                return node
+        time.sleep(1)
+    raise AssertionError(f"{name} is missing {choices}")
+
+
+def tap(node):
+    x, y, right, bottom = map(int, re.findall(r"\d+", node.get("bounds", "")))
+    adb("shell", "input", "tap", str((x + right) // 2), str((y + bottom) // 2))
+
+
+def start():
+    result = adb("shell", "am", "start", "-W", "-n", f"{PKG}/.MainActivity").decode()
+    if "Status: ok" not in result:
+        raise AssertionError(result)
+
+
+def record(message):
+    print(message, flush=True)
+    with (EVIDENCE / "results.txt").open("a") as file:
+        file.write(message + "\n")
+
+
+def create_music_fixture():
+    with tempfile.TemporaryDirectory() as directory:
+        song = Path(directory) / "GlobalAuditTone.wav"
+        with wave.open(str(song), "wb") as stream:
+            stream.setparams((1, 2, 8000, 0, "NONE", "not compressed"))
+            one_second = b"".join(struct.pack("<h", int(900 * math.sin(2 * math.pi * 440 * i / 8000))) for i in range(8000))
+            stream.writeframes(one_second * 90)
+        adb("shell", "mkdir", "-p", "/sdcard/Music")
+        adb("push", str(song), "/sdcard/Music/")
+    adb("shell", "am", "broadcast", "-a", "android.intent.action.MEDIA_SCANNER_SCAN_FILE",
+        "-d", "file:///sdcard/Music/GlobalAuditTone.wav")
+    adb("shell", "pm", "grant", PKG, "android.permission.READ_MEDIA_AUDIO")
+
+
+def controls(name, state):
+    for _ in range(12):
+        data = adb("shell", "dumpsys", "media_session").decode()
+        (EVIDENCE / f"{name}.txt").write_text(data)
+        session = re.search(r"package=org\.lishi\.music[^\n]*([\s\S]{0,2200}?)state=PlaybackState \{state=(\d+)", data)
+        if session and int(session[2]) == state:
+            return
+        time.sleep(1)
+    raise AssertionError(f"Expected media session state {state}: {name}")
+
+
+def verify_audio():
+    create_music_fixture()
+    tap(assert_ui("nav-library", "Library", "音乐库"))
+    tap(assert_ui("scan-button", "Scan local", "扫描本地"))
+    tap(assert_ui("local-track", "GlobalAuditTone", "GlobalAuditTone.wav"))
+    controls("local-playing", 3)
+    record("Local WAV generated for the test was opened and entered PLAYING state")
+    adb("shell", "input", "keyevent", "KEYCODE_SLEEP")
+    controls("screen-off-playing", 3)
+    adb("shell", "input", "keyevent", "KEYCODE_MEDIA_PAUSE")
+    controls("media-key-paused", 2)
+    record("Media session kept playing with the emulator screen off and responded to MEDIA_PAUSE")
+    adb("shell", "input", "keyevent", "KEYCODE_WAKEUP")
+    adb("shell", "wm", "dismiss-keyguard")
+    adb("shell", "am", "force-stop", PKG)
+    start()
+    checkpoint = adb("shell", "run-as", PKG, "cat", "shared_prefs/music_playback.xml").decode()
+    if "GlobalAuditTone" not in checkpoint:
+        raise AssertionError("No local test track in the playback checkpoint")
+    for node in dump("restored-queue"):
+        if "GlobalAuditTone" in node.get("text", "") and ("Paused" in node.get("text", "") or "暂停" in node.get("text", "")):
+            record("Playback checkpoint and paused state restored after force-stop")
+            return
+    raise AssertionError("Restored paused track is absent from the mini player")
+
+
+def main(apk):
+    EVIDENCE.mkdir(exist_ok=True)
+    try:
+        adb("install", "-r", apk)
+        adb("shell", "wm", "dismiss-keyguard")
+        start()
+        assert_ui("portrait", "Global Music", "全球音乐")
+        record("Android 35 APK test install and foreground launch passed")
+        tap(assert_ui("nav-search", "Search", "搜索"))
+        assert_ui("search-category", "Songs", "歌曲")
+        assert_ui("search-category", "Albums", "专辑")
+        record("Unified search categories appeared")
+        adb("shell", "input", "keyevent", "4")
+        adb("shell", "settings", "put", "system", "accelerometer_rotation", "0")
+        adb("shell", "settings", "put", "system", "user_rotation", "1")
+        time.sleep(3)
+        assert_ui("landscape", "Global Music", "全球音乐")
+        record("Landscape activity recreated and rendered")
+        adb("shell", "settings", "put", "system", "user_rotation", "0")
+        adb("shell", "am", "force-stop", PKG)
+        start()
+        assert_ui("after-force-stop", "Global Music", "全球音乐")
+        record("App force-stopped and relaunched")
+        verify_audio()
+    finally:
+        (EVIDENCE / "android-runtime.txt").write_bytes(adb("logcat", "-d", "-s", "AndroidRuntime:E"))
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])

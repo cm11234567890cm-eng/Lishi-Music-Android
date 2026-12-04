@@ -57,6 +57,8 @@ public final class MainActivity extends Activity {
     private LibraryStore library;
     private DirectoryConfig directory;
     private String currentScreen = "home";
+    private Runnable currentPage;
+    private final java.util.ArrayDeque<Runnable> backPages = new java.util.ArrayDeque<>();
     private android.app.Dialog playerDialog;
     private LinearLayout searchFooter;
     private String searchWord = "", searchArtist = "";
@@ -279,6 +281,7 @@ public final class MainActivity extends Activity {
     private String word(int zh, int en) { return getString(english ? en : zh); }
 
     private void showSearchLanding() {
+        currentPage = this::showSearchLanding;
         if (!query.getText().toString().trim().isEmpty()) {
             runSearch();
             return;
@@ -305,6 +308,7 @@ public final class MainActivity extends Activity {
     }
 
     private void showAlbumSearch() {
+        currentPage = this::showAlbumSearch;
         clearPage(word(R.string.message_album_search, R.string.message_album_search_en));
         currentScreen = "search";
         showSearchTabs();
@@ -341,6 +345,7 @@ public final class MainActivity extends Activity {
     }
 
     private void showMoreHub() {
+        currentPage = this::showMoreHub;
         clearPage(word(R.string.nav_more, R.string.nav_more_en));
         currentScreen = "more";
         tile(word(R.string.message_discover, R.string.message_discover_en), word(R.string.message_charts_scenes_and_languages, R.string.message_charts_scenes_and_languages_en), this::showDiscover, WINE);
@@ -349,6 +354,7 @@ public final class MainActivity extends Activity {
     }
 
     private void showDiscover() {
+        currentPage = this::showDiscover;
         clearPage(word(R.string.message_discover, R.string.message_discover_en));
         tile(word(R.string.message_world_charts, R.string.message_world_charts_en), word(R.string.message_external_official_platforms, R.string.message_external_official_platforms_en), this::showChartsHub, WINE);
         tile(word(R.string.message_scenes, R.string.message_scenes_en), "", this::showScenes, SURFACE);
@@ -357,9 +363,22 @@ public final class MainActivity extends Activity {
     }
 
     @Override public void onBackPressed() {
-        if (currentScreen.equals("home")) super.onBackPressed();
-        else if (currentScreen.equals("detail")) showMoreHub();
+        if (!backPages.isEmpty()) backPages.pop().run();
+        else if (currentScreen.equals("home")) super.onBackPressed();
         else showHome();
+    }
+
+    private void navigate(Runnable action) {
+        Runnable previous = currentPage;
+        int generation = requestNumber;
+        action.run();
+        if (requestNumber == generation || previous == null) return;
+        if (currentScreen.equals("home") || currentScreen.equals("more") || currentScreen.equals("library")) {
+            backPages.clear();
+        } else {
+            if (backPages.size() >= 24) backPages.removeLast();
+            backPages.push(previous);
+        }
     }
 
     private void clearPage(String title) {
@@ -378,9 +397,10 @@ public final class MainActivity extends Activity {
         card.addView(h); card.addView(body);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2); lp.setMargins(0, dp(4), 0, dp(8));
         results.addView(card, lp);
-        card.setOnClickListener(v -> action.run());
+        card.setOnClickListener(v -> navigate(action));
     }
     private void showHome() {
+        currentPage = this::showHome;
         clearPage(word(R.string.nav_home, R.string.nav_home_en));
         currentScreen = "home";
         addRow(results, button(word(R.string.message_radio, R.string.message_radio_en), () -> showRadio(region, "")),
@@ -421,6 +441,7 @@ public final class MainActivity extends Activity {
     }
     private void showRadio(String code, String language) { showRadio(code, language, ""); }
     private void showRadio(String code, String language, String term) {
+        currentPage = () -> showRadio(code, language, term);
         clearPage(word(R.string.message_world_radio, R.string.message_world_radio_en));
         if (!term.isEmpty()) { currentScreen = "search"; showSearchTabs(); }
         section(word(R.string.message_try_in_app_listening_official_player_preset, R.string.message_try_in_app_listening_official_player_preset_en));
@@ -478,6 +499,7 @@ public final class MainActivity extends Activity {
     }
 
     private void showChartsHub() {
+        currentPage = this::showChartsHub;
         clearPage(word(R.string.message_world_charts_choose_region, R.string.message_world_charts_choose_region_en));
         String[][] regions = {{"cn","中国","China"},{"za","南非","South Africa"},{"us","美国","USA"},
             {"gb","英国","UK"},{"jp","日本","Japan"},{"kr","韩国","South Korea"},
@@ -495,6 +517,7 @@ public final class MainActivity extends Activity {
         region = code; settings().edit().putString("region", region).apply(); showCountryChart(region);
     }
     private void showLibraryHub() {
+        currentPage = this::showLibraryHub;
         clearPage(word(R.string.message_my_music, R.string.message_my_music_en));
         currentScreen = "library";
         tile(word(R.string.message_favorites, R.string.message_favorites_en), library.tracks(LibraryStore.FAVORITES).size() + word(R.string.message_tracks, R.string.message_tracks_en),
@@ -508,6 +531,7 @@ public final class MainActivity extends Activity {
         for (String name : library.playlists()) tile(name, library.tracks(name).size() + word(R.string.message_tracks, R.string.message_tracks_en), () -> render(name, library.tracks(name), name), SURFACE);
     }
     private void showSourceCenter() {
+        currentPage = this::showSourceCenter;
         clearPage(word(R.string.message_music_source_center, R.string.message_music_source_center_en));
         tile(word(R.string.message_local_audio, R.string.message_local_audio_en),word(R.string.message_on_this_device, R.string.message_on_this_device_en),this::pickAudio,WINE);
         tile(word(R.string.message_add_a_personal_source, R.string.message_add_a_personal_source_en), "M3U · PLS · RSS · HTTPS", this::addPersonalSource, WINE);
@@ -522,6 +546,7 @@ public final class MainActivity extends Activity {
     }
 
     private void showSettings() {
+        currentPage = this::showSettings;
         clearPage(word(R.string.message_settings_and_help, R.string.message_settings_and_help_en));
         addRow(results, button(word(R.string.message_language, R.string.message_language_en), this::chooseLanguage), button(word(R.string.message_region, R.string.message_region_en), this::chooseRegion));
         results.addView(button(word(R.string.message_appearance, R.string.message_appearance_en), this::chooseTheme));
@@ -759,6 +784,7 @@ public final class MainActivity extends Activity {
     private void search() { search(""); }
 
     private void search(String expectedArtist) {
+        currentPage = () -> search(expectedArtist);
         String term = query.getText().toString().trim();
         if (term.isEmpty()) { showSearchLanding(); return; }
         clearPage(word(R.string.message_song_search, R.string.message_song_search_en));
@@ -878,6 +904,7 @@ public final class MainActivity extends Activity {
     }
 
     private void showRecordings(String artistId,String group,String title,int offset) {
+        currentPage = () -> showRecordings(artistId, group, title, offset);
         clearPage(title+word(R.string.message_recordings_metadata_only, R.string.message_recordings_metadata_only_en));
         if(!artistId.isEmpty())results.addView(button(word(R.string.message_albums_2, R.string.message_albums_2_en),()->showArtistAlbums(artistId,title,0)));
         int request=requestNumber;
@@ -923,6 +950,7 @@ public final class MainActivity extends Activity {
     }
 
     private void showScenes() {
+        currentPage = this::showScenes;
         ++requestNumber;
         displayedGroup = "";
         shown.clear();
@@ -964,6 +992,7 @@ public final class MainActivity extends Activity {
     }
 
     private void showScene(String[] mode) {
+        currentPage = () -> showScene(mode);
         ++requestNumber;
         displayedGroup = "";
         shown.clear();
@@ -1079,6 +1108,7 @@ public final class MainActivity extends Activity {
     }
 
     private void showLanguageDiscovery(String language) {
+        currentPage = () -> showLanguageDiscovery(language);
         ++requestNumber;
         displayedGroup = "";
         shown.clear();
@@ -1114,6 +1144,7 @@ public final class MainActivity extends Activity {
     }
 
     private void showCountryChart(String code) {
+        currentPage = () -> showCountryChart(code);
         int request = ++requestNumber;
         displayedGroup = "";
         shown.clear();
@@ -1179,6 +1210,7 @@ public final class MainActivity extends Activity {
     }
 
     private void showTrending() {
+        currentPage = this::showTrending;
         int request = ++requestNumber;
         displayedGroup = "";
         shown.clear();
@@ -1205,6 +1237,7 @@ public final class MainActivity extends Activity {
     }
 
     private void showArtistDirectory() {
+        currentPage = this::showArtistDirectory;
         String word = query.getText().toString().trim();
         searchTab = 1;
         if (word.isEmpty()) { showSearchLanding(); return; }
@@ -1241,6 +1274,7 @@ public final class MainActivity extends Activity {
     }
 
     private void showArtistAlbums(String id, String name, int offset) {
+        currentPage = () -> showArtistAlbums(id, name, offset);
         int request = ++requestNumber;
         displayedGroup = "";
         shown.clear();
@@ -1700,7 +1734,7 @@ public final class MainActivity extends Activity {
         button.setMinimumWidth(0);
         button.setPadding(dp(8),dp(7),dp(8),dp(7));
         button.setBackground(panel(SURFACE,10));
-        button.setOnClickListener(v -> action.run());
+        button.setOnClickListener(v -> navigate(action));
         return button;
     }
 
