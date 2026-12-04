@@ -61,25 +61,72 @@ final class Catalog {
         return URLEncoder.encode(value, "UTF-8");
     }
 
+    // Bounded pagination: do not present fuzzy, unrelated matches as music results.
     private static List<Track> audius(String query) throws Exception {
-        JSONArray rows = json(AUDIUS_BASE + "tracks/search?limit=15&query=" + encode(query)).getJSONArray("data");
-        return audiusTracks(rows, "");
+        ArrayList<Track> result = new ArrayList<>();
+        for (int offset = 0; offset < 60; offset += 20) {
+            JSONArray rows = json(AUDIUS_BASE + "tracks/search?limit=20&offset=" + offset
+                    + "&query=" + encode(query)).getJSONArray("data");
+            for (Track track : audiusTracks(rows, "")) {
+                if (SearchMatch.matches(query, track.title, track.creator, track.album)
+                        && result.stream().noneMatch(t -> t.audio.equals(track.audio))) result.add(track);
+            }
+            if (rows.length() < 20) break;
+        }
+        return result;
+    }
+
+    static List<Track> trending() throws Exception {
+        return audiusTracks(json(AUDIUS_BASE + "tracks/trending?limit=20")
+                .getJSONArray("data"), "");
     }
 
     private static List<Track> audiusAlbums(String query) throws Exception {
-        JSONArray albums = json(AUDIUS_BASE + "search/full?query=" + encode(query))
+        JSONArray albums = json(AUDIUS_BASE + "search/full?limit=20&query=" + encode(query))
                 .getJSONObject("data").getJSONArray("albums");
-        for (int i = 0; i < albums.length(); i++) {
+        ArrayList<Track> result = new ArrayList<>();
+        int fetched = 0;
+        for (int i = 0; i < albums.length() && fetched < 5; i++) {
             JSONObject album = albums.getJSONObject(i);
             String id = album.optString("id");
+            String name = album.optString("playlist_name");
+            JSONObject owner = album.optJSONObject("user");
+            String creator = owner == null ? "" : owner.optString("name");
             if (!album.optBoolean("is_album") || album.optBoolean("is_private")
-                    || album.optBoolean("is_stream_gated") || !id.matches("[A-Za-z0-9]+")) continue;
+                    || album.optBoolean("is_stream_gated") || !id.matches("[A-Za-z0-9]+")
+                    || !SearchMatch.matches(query, name, creator, "")) continue;
             JSONObject access = album.optJSONObject("access");
             if (access != null && !access.optBoolean("stream", true)) continue;
-            JSONArray songs = json(AUDIUS_BASE + "playlists/" + id + "/tracks?limit=15").getJSONArray("data");
-            return audiusTracks(songs, album.optString("playlist_name"));
+            fetched++;
+            JSONArray songs = json(AUDIUS_BASE + "playlists/" + id + "/tracks?limit=50").getJSONArray("data");
+            for (Track track : audiusTracks(songs, name)) {
+                if ((SearchMatch.matches(query, track.title, track.creator, track.album)
+                        || SearchMatch.matches(query, name, creator, ""))
+                        && result.stream().noneMatch(t -> t.audio.equals(track.audio))) result.add(track);
+            }
         }
-        return java.util.Collections.emptyList();
+        return result;
+    }
+
+    // MusicBrainz metadata is deliberately separate from playable audio.
+    private static long lastMetadataRequest;
+    private static synchronized JSONObject metadata(String address) throws Exception {
+        long delay = 1100 - (android.os.SystemClock.elapsedRealtime() - lastMetadataRequest);
+        if (delay > 0) Thread.sleep(delay);
+        lastMetadataRequest = android.os.SystemClock.elapsedRealtime();
+        return json(address);
+    }
+
+    static JSONArray artistDirectory(String query) throws Exception {
+        return metadata("https://musicbrainz.org/ws/2/artist/?fmt=json&limit=10&query="
+                + encode("\"" + query.replace("\\", " ").replace("\"", " ") + "\""))
+                .getJSONArray("artists");
+    }
+
+    static JSONArray artistAlbums(String id, int offset) throws Exception {
+        if (!id.matches("[0-9a-fA-F-]{36}")) throw new IOException("无效歌手编号");
+        return metadata("https://musicbrainz.org/ws/2/release-group?fmt=json&limit=50&offset="
+                + offset + "&artist=" + id).getJSONArray("release-groups");
     }
 
     private static List<Track> audiusTracks(JSONArray rows, String album) throws Exception {
@@ -114,7 +161,6 @@ final class Catalog {
         JSONArray rows = found == null ? null : found.optJSONArray("pages");
         ArrayList<Track> result = new ArrayList<>();
         if (rows == null) return result;
-        boolean chineseQuery = java.util.regex.Pattern.compile("\\p{IsHan}").matcher(query).find();
         List<JSONObject> ordered = new ArrayList<>();
         for (int i = 0; i < rows.length(); i++) ordered.add(rows.getJSONObject(i));
         ordered.sort(java.util.Comparator.comparingInt(row -> row.optInt("index")));
@@ -134,7 +180,7 @@ final class Catalog {
             String title = row.optString("title").replaceFirst("^File:", "").replaceFirst("\\.[^.]+$", "");
             String artist = android.text.Html.fromHtml(meta(metadata, "Artist"),
                     android.text.Html.FROM_HTML_MODE_LEGACY).toString().trim();
-            if (chineseQuery && !title.contains(query) && !artist.contains(query)) continue;
+            if (!SearchMatch.matches(query, title, artist, "")) continue;
             result.add(new Track(title, artist, "Wikimedia Commons", license, licenseUrl, audio, page,
                     "", "", audio));
         }
@@ -155,7 +201,7 @@ final class Catalog {
             Track track = new Track(row.optString("title"), row.optString("creator"), "Openverse",
                     row.optString("license"), row.optString("license_url"), row.optString("url"),
                     row.optString("foreign_landing_url"), "", row.optString("thumbnail"), "");
-            if (track.eligible()) result.add(track);
+            if (track.eligible() && SearchMatch.matches(query, track.title, track.creator, track.album)) result.add(track);
         }
         return result;
     }
