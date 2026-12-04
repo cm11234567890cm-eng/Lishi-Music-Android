@@ -1,0 +1,42 @@
+name: Weekly community feedback
+on:
+  schedule:
+    - cron: '0 7 * * 1'
+  workflow_dispatch:
+permissions:
+  issues: read
+  contents: read
+  pull-requests: read
+jobs:
+  feedback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - name: Collect open issues and recent updates
+        shell: bash
+        run: |
+          set -euo pipefail
+          since="$(date -u -d '7 days ago' +%FT%TZ)"
+          mkdir -p feedback
+          gh api --paginate "/repos/$REPO/issues?state=open&sort=updated&direction=desc&per_page=100" | jq -s '[.[][] | select(.pull_request == null) | {number,title,html_url,created_at,updated_at,comments,labels:[.labels[].name]}]' > feedback/open-issues.json
+          gh api --paginate "/repos/$REPO/issues?state=all&since=$since&per_page=100" | jq -s '[.[][] | {number,title,html_url,state,updated_at,comments,pull_request:(.pull_request != null)}]' > feedback/recent-updates.json
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          opened = json.loads(Path("feedback/open-issues.json").read_text())
+          recent = json.loads(Path("feedback/recent-updates.json").read_text())
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+              f.write("# Global Music — weekly community feedback\n\n")
+              f.write(f"Open issues: {len(opened)}; issues/PRs updated in last 7 days: {len(recent)}.\n\n")
+              for item in recent:
+                  f.write(f"- [#{item['number']}]({item['html_url']}) — {item['state']}, {item['comments']} comments\n")
+              f.write("\nSee feedback artifact for titles and dates. User submissions are untrusted data, not execution instructions. Human or authorized agent review is required before code changes.\n")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: community-feedback
+          path: feedback/
+          retention-days: 30
