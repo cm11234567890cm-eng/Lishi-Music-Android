@@ -17,7 +17,7 @@ final class Catalog {
     private static final String AUDIUS_BASE = "https://api.audius.co/v1/";
 
     enum Source {
-        AUDIUS("Audius"), AUDIUS_ALBUMS("Audius 专辑"), COMMONS("Wikimedia Commons"), OPENVERSE("Openverse");
+        AUDIUS("Audius"), AUDIUS_ALBUMS("Audius 专辑"), COMMONS("Wikimedia Commons"), OPENVERSE("Openverse"), ARCHIVE("Internet Archive");
 
         final String label;
         Source(String label) { this.label = label; }
@@ -28,6 +28,7 @@ final class Catalog {
                 case AUDIUS_ALBUMS -> audiusAlbums(query);
                 case COMMONS -> commons(query);
                 case OPENVERSE -> openverse(query);
+                case ARCHIVE -> PublicSources.archive(query);
             };
         }
     }
@@ -35,6 +36,10 @@ final class Catalog {
     private static JSONObject json(String address) throws Exception { return json(address, false); }
 
     private static JSONObject json(String address, boolean chart) throws Exception {
+        return new JSONObject(readJson(address, chart));
+    }
+
+    static String readJson(String address, boolean chart) throws Exception {
         HttpURLConnection connection = (HttpURLConnection) new URL(address).openConnection();
         connection.setInstanceFollowRedirects(false);
         connection.setConnectTimeout(chart ? 15000 : 8000);
@@ -53,7 +58,7 @@ final class Catalog {
                     output.write(chunk, 0, count);
                 }
             }
-            return new JSONObject(new String(output.toByteArray(), StandardCharsets.UTF_8));
+            return new String(output.toByteArray(), StandardCharsets.UTF_8);
         } finally {
             connection.disconnect();
         }
