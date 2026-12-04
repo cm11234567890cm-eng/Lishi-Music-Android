@@ -21,10 +21,10 @@
 
 ## 构建、界面与发布证据
 
-- [最新 Release 构建](https://github.com/cm11234567890cm-eng/Lishi-Music-Android/actions/runs/47323028965)通过，核对产物 ZIP 校验值和 aapt 清单。包名 org.lishi.music、versionCode 7、0.5.1-alpha、最低 API 26。无 application-debuggable。Release Lint 为 0 错误、42 个警告，其中 35 个是字符串拼接的 SetTextI18n。Release APK 仍未签名、未公开发包。未签名构建的 SHA256 为 `10d265f5fa77987e285137ac3ff1cc7c92ccfac75e0183d7fe87e8be05421a13`。
-- JVM 策略与匹配检查为 8/8 和 17/17。深色次要文字在背景、普通面板、强调面板上的理论对比度分别为 9.38:1、7.97:1、6.10:1。浅色为 6.74:1、5.93:1、5.36:1。计算基于源色，不代表已测完禁用状态、混合颜色和读屏流程。
+- [最新 Release 构建](https://github.com/cm11234567890cm-eng/Lishi-Music-Android/actions/runs/47323028965)通过，核对产物 ZIP 校验值和 aapt 清单。包名 org.lishi.music、versionCode 7、0.5.1-alpha、最低 API 26。无 application-debuggable。旧 APK 对应的 Debug Lint 为 0 错误、34 个警告，本次 Release Lint 为 0 错误、42 个警告，其中 35 个是字符串拼接的 SetTextI18n。两者构建类型不同。Release APK 仍未签名、未公开发包。未签名构建的 SHA256 为 `10d265f5fa77987e285137ac3ff1cc7c92ccfac75e0183d7fe87e8be05421a13`。
+- JVM 策略在两版均为 8/8。匹配检查从 13/13 到 17/17。深色次要文字在背景、普通面板、强调面板上的理论对比度分别为 9.38:1、7.97:1、6.10:1。浅色为 6.74:1、5.93:1、5.36:1。计算基于源色，不代表已测完禁用状态、混合颜色和读屏流程。
 - [Linux 模拟器尝试](https://github.com/cm11234567890cm-eng/Lishi-Music-Android/actions/runs/47322635800)在 KVM 权限检查失败，未开始执行设备脚本。未将构建通过算作模拟器安装成功。
-- [Intel macOS 模拟器运行](https://github.com/cm11234567890cm-eng/Lishi-Music-Android/actions/runs/47323029017)使用临时调试签名，仅在运行器内安装。发布配置保留正式签名材料和实机证据的检查。
+- [Intel macOS 模拟器运行](https://github.com/cm11234567890cm-eng/Lishi-Music-Android/actions/runs/47323029017)已经启动 API 35，但 adb install 超过旧脚本的 30 秒上限，界面及音频测试未运行。复试增加核心、内存和安装时限。
 - 蓝牙耳机键、来电打断、实际手机锁屏和通知栏、音频从点击到出声仍需 S23 Ultra。设备强制停止不可能保持正在出声，交付的恢复策略是记住队列和位置，重新打开后暂停等待用户。
 
 ## 20 词改前／改后实测
@@ -35,7 +35,7 @@
 - 同时满足「至少 10 条结果、至少 3 条实际解码样本」，改前 **4/20**，改后 **2/20**。改后只有 Johann Sebastian Bach 和 piano 达到两项。5 个华语歌手都有外部结果，完整播放或试听解码仍为 0。
 - 旧版的部分英文成功样本是其他人上传的混音或翻唱，例如 Jay Phoenix 的 Ed Sheeran Remix。改版的知名歌手查询要求演唱/上传署名精确，避免把混音和翻唱当成本人曲目。这次复测也遇到网络失败，对解码数有单独影响。
 - 改后成功解码的 15 条样本，HTTP 首字节中位数为 9.002 秒，0 条在 3 秒内。网络首字节和点击到出声是两项不同测量，3 秒验收未通过。
-- 匿名 Openverse 返回 HTTP 429 或 401，部分 Audius 搜索与响应体受限。ccMixter 官方目录查到授权条目，另抽 `Rainshadow`（Javolenus，CC BY-NC 4.0）直流返回 HTTP 403，未算作成功。当前云端 DNS 电台检查失败，轮换与缓存逻辑未实测通过。 [Rainshadow 原始作品与许可](https://ccmixter.org/files/Javolenus/71532)
+- 匿名 Openverse 返回 HTTP 429 或 401，部分 Audius 搜索与响应体受限。ccMixter 官方目录查到授权条目，另抽 `Rainshadow`（Javolenus，CC BY-NC 4.0）直流返回 HTTP 403，未算作成功。云端本地 DNS 电台检查失败；独立公共 DNS 查询返回 1 条地址记录，官方 de1 目录抽测南非 5 条，其中 4 条 HTTPS、1 条 HTTP。轮换与缓存逻辑未实测通过。 [Rainshadow 原始作品与许可](https://ccmixter.org/files/Javolenus/71532)
 
 | 检索词 | 前 结果/解码 | 后 结果/解码 | 后 达标 |
 | --- | ---: | ---: | --- |

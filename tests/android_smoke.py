@@ -14,8 +14,8 @@ PKG = "org.lishi.music"
 EVIDENCE = Path("emulator-evidence")
 
 
-def adb(*args):
-    return subprocess.run(["adb", *args], capture_output=True, check=True, timeout=30).stdout
+def adb(*args, timeout=90):
+    return subprocess.run(["adb", *args], capture_output=True, check=True, timeout=timeout).stdout
 
 
 def dump(name):
@@ -105,7 +105,7 @@ def verify_audio():
 def main(apk):
     EVIDENCE.mkdir(exist_ok=True)
     try:
-        adb("install", "-r", apk)
+        adb("install", "--no-streaming", "-r", apk, timeout=180)
         adb("shell", "wm", "dismiss-keyguard")
         start()
         assert_ui("portrait", "Global Music", "全球音乐")
@@ -127,7 +127,10 @@ def main(apk):
         record("App force-stopped and relaunched")
         verify_audio()
     finally:
-        (EVIDENCE / "android-runtime.txt").write_bytes(adb("logcat", "-d", "-s", "AndroidRuntime:E"))
+        try:
+            (EVIDENCE / "android-runtime.txt").write_bytes(adb("logcat", "-d", "-s", "AndroidRuntime:E", timeout=20))
+        except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+            (EVIDENCE / "logcat-unavailable.txt").write_text("adb could not collect runtime logs.\n")
 
 
 if __name__ == "__main__":
