@@ -94,7 +94,7 @@ public final class MainActivity extends Activity {
         header.addView(button("中文 / EN", this::chooseLanguage));
         root.addView(header);
         addRow(root, button(tr("全球音乐榜", "World charts"), this::chooseRegion),
-                button(tr("当前地区：", "Region: ") + region.toUpperCase(java.util.Locale.ROOT), () -> showCountryChart(region)));
+                button(tr("当前地区榜单", "Current region chart"), () -> showCountryChart(region)));
 
         LinearLayout searchBar = new LinearLayout(this);
         query = new EditText(this);
@@ -156,6 +156,7 @@ public final class MainActivity extends Activity {
             root.requestApplyInsets();
         }
         connect();
+        showCountryChart(region);
     }
 
     private void connect() {
