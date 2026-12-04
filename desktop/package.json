@@ -1,0 +1,8 @@
+{
+  "name": "global-music",
+  "productName": "Global Music",
+  "version": "0.3.0-alpha",
+  "description": "Global Music desktop preview",
+  "main": "main.cjs",
+  "license": "Apache-2.0"
+}

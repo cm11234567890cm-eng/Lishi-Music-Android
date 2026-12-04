@@ -1,0 +1,25 @@
+name: Search regression
+on:
+  pull_request:
+    paths:
+      - 'app/src/main/java/org/lishi/music/**'
+      - 'tests/**'
+      - '.github/workflows/search-regression.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  search-match:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Run search relevance regression
+        run: |
+          mkdir -p /tmp/lishi-search-test
+          javac -encoding UTF-8 -d /tmp/lishi-search-test app/src/main/java/org/lishi/music/SearchMatch.java tests/SearchMatchTest.java
+          java -cp /tmp/lishi-search-test org.lishi.music.SearchMatchTest

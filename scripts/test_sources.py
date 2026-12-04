@@ -19,8 +19,8 @@ COMMONS = ("https://commons.wikimedia.org/w/api.php?action=query&format=json&for
 OPENVERSE = "https://api.openverse.org/v1/audio/?category=music&page_size=15"
 
 
-def request(address, target, *, sample=False):
-    args = ["curl", "-sSL", "--connect-timeout", "8", "--max-time", "18", "--retry", "0",
+def request(address, target, *, sample=False, follow=True):
+    args = ["curl", "-sSL" if follow else "-sS", "--connect-timeout", "8", "--max-time", "18", "--retry", "0",
             "--proto", "=https", "--proto-redir", "=https", "--user-agent", AGENT,
             "-o", str(target), "-w", "%{http_code}\t%{time_total}\t%{content_type}"]
     if sample:
@@ -100,18 +100,127 @@ def probe(source, query):
         return record
 
 
+def probe_chart(country):
+    url = f"https://rss.marketingtools.apple.com/api/v2/{country}/music/most-played/100/songs.json"
+    with tempfile.TemporaryDirectory() as tmp:
+        path = pathlib.Path(tmp) / "chart.json"
+        record = {"country": country, "url": url, "response": request(url, path, follow=False)}
+        try:
+            feed = json.loads(path.read_bytes())["feed"]
+            rows = feed["results"]
+            record.update({"returned_country": feed.get("country"), "count": len(rows),
+                           "updated": feed.get("updated"),
+                           "valid": record["response"]["http"] == 200 and
+                                    str(feed.get("country")).lower() == country and
+                                    isinstance(rows, list) and 0 < len(rows) <= 100})
+        except (ValueError, KeyError, OSError, TypeError) as exc:
+            record.update({"valid": False, "error": str(exc)})
+        return record
+
+
+def probe_added_sources():
+    results = {}
+    with tempfile.TemporaryDirectory() as tmp:
+        path = pathlib.Path(tmp) / "response.json"
+        for country in ("ZA", "CN", "US"):
+            try:
+                url = "https://de1.api.radio-browser.info/json/stations/search?hidebroken=true&order=votes&reverse=true&limit=50&countrycode=" + country
+                status = request(url, path, follow=False)
+                rows = json.loads(path.read_bytes()) if status["http"] == 200 else []
+                results["radio_directory_" + country] = {"response": status, "count": len(rows),
+                    "valid": isinstance(rows, list) and len(rows) > 0 and all(r.get("countrycode") == country for r in rows)}
+            except Exception as exc:
+                results["radio_directory_" + country] = {"valid": False, "error": str(exc)}
+        try:
+            q = 'collection:netlabels AND mediatype:audio AND (title:"ambient" OR creator:"ambient")'
+            url = "https://archive.org/advancedsearch.php?" + urllib.parse.urlencode({"q": q, "fl[]": "identifier", "rows": 6, "page": 1, "output": "json"})
+            status = request(url, path, follow=False)
+            rows = json.loads(path.read_bytes())["response"]["docs"] if status["http"] == 200 else []
+            results["archive_search"] = {"response": status, "count": len(rows), "valid": bool(rows)}
+            examples = []
+            for row in rows[:6]:
+                ident = row.get("identifier", "")
+                if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,99}", ident) or ".." in ident:
+                    continue
+                try:
+                    reply = request("https://archive.org/metadata/" + ident, path, follow=False)
+                    if reply["http"] != 200: continue
+                    item = json.loads(path.read_bytes())
+                    m = item.get("metadata", {})
+                    rights = m.get("licenseurl", "")
+                    if not isinstance(rights, str) or not re.fullmatch(r"https?://creativecommons\.org/(?:publicdomain/zero/1\.0|licenses/(?:by|by-sa|by-nc|by-nc-sa|by-nd|by-nc-nd)/(?:1\.0|2\.0|2\.5|3\.0|4\.0))/?", rights):
+                        continue
+                    if str(m.get("access-restricted-item", "")).lower() not in ("", "false", "0"): continue
+                    for f in item.get("files", []):
+                        name = f.get("name", "")
+                        if not name.lower().endswith(".mp3") or any(x in name for x in ("/", "\\", "..")) or str(f.get("private", "")).lower() not in ("", "false", "0"): continue
+                        url = "https://archive.org/download/" + ident + "/" + urllib.parse.quote(name, safe="")
+                        proc = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", url, "-t", "3", "-f", "s16le", "-"], capture_output=True, timeout=20)
+                        examples.append({"item": ident, "file": name, "license": rights, "decoded": proc.returncode == 0 and bool(proc.stdout)})
+                        break
+                except Exception as exc:
+                    examples.append({"item": ident, "error": str(exc), "decoded": False})
+                if len(examples) >= 2: break
+            results["archive_samples"] = examples
+        except Exception as exc:
+            results["archive_search"] = {"valid": False, "error": str(exc)}
+        try:
+            proc = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", "https://stream.radioparadise.com/flac", "-t", "3", "-f", "s16le", "-"], capture_output=True, timeout=20)
+            results["radio_paradise"] = {"decoded": proc.returncode == 0 and bool(proc.stdout), "error": proc.stderr.decode(errors="replace")[:300]}
+        except Exception as exc:
+            results["radio_paradise"] = {"decoded": False, "error": str(exc)}
+    return results
+
+
+def probe_v05():
+    evidence = {}
+    with tempfile.TemporaryDirectory() as tmp:
+        path = pathlib.Path(tmp) / "data"
+        for name, ident in (("Andy Lau", "f738bc44-5806-4013-aee4-5469c0c2ec30"),
+                            ("Jacky Cheung", "a2cab261-63cc-4ccf-8023-6b6e8588bb62"),
+                            ("Busi Mhlongo", "dc37528a-4dad-40c9-9cf2-e36ba326606d")):
+            try:
+                status = request("https://musicbrainz.org/ws/2/recording/?fmt=json&limit=50&artist=" + ident, path, follow=False)
+                data = json.loads(path.read_bytes()) if status["http"] == 200 else {}
+                evidence[name] = {"response": status, "recording_count": data.get("recording-count"), "page_count": len(data.get("recordings", [])), "metadata_only": True}
+            except Exception as exc:
+                evidence[name] = {"error": str(exc)}
+            time.sleep(1.1)
+        for genre in ("Pop", "Rock", "House", "Ambient", "Acoustic", "Devotional"):
+            try:
+                status = request(AUDIUS + "tracks/trending?limit=25&genre=" + urllib.parse.quote(genre), path, follow=False)
+                data = json.loads(path.read_bytes()) if status["http"] == 200 else {}
+                songs = [song for song in data.get("data", []) if song.get("genre", "").lower() == genre.lower()]
+                eligible = list(candidates("Audius", {"data": songs}, genre))
+                sample = {"response": status, "genre_matches": len(songs), "eligible": len(eligible), "decoded": False}
+                if eligible:
+                    title, audio, _ = eligible[0]
+                    proc = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", audio, "-t", "3", "-f", "s16le", "-"], capture_output=True, timeout=20)
+                    sample.update({"title": title, "decoded": proc.returncode == 0 and bool(proc.stdout)})
+                evidence["genre_" + genre] = sample
+            except Exception as exc:
+                evidence["genre_" + genre] = {"error": str(exc), "decoded": False}
+    return evidence
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", default="source-test.json")
     args = parser.parse_args()
     jobs = [(source, query) for source in ("Audius", "Wikimedia Commons", "Openverse")
-            for query in ("piano", "Mozart", "春江花月夜", "钢琴")]
+            for query in ("piano", "Mozart", "春江花月夜", "钢琴", "isiZulu", "Maskandi", "刘德华", "张学友")]
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
         observations = list(pool.map(lambda job: probe(*job), jobs))
+    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+        charts = list(pool.map(probe_chart, ("cn", "za", "us")))
     pathlib.Path(args.out).write_text(json.dumps({
         "utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "scope": "Cloud runner only. Search responses and decoded audio samples. No Android or geographic validation.",
         "observations": observations,
+        "added_sources": probe_added_sources(),
+        "v05": probe_v05(),
+        "chart_observations": charts,
+        "warning": "Source eligibility probes are not the same as exact artist/language matching or Android playback.",
     }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
