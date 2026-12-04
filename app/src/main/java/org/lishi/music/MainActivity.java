@@ -88,7 +88,8 @@ public final class MainActivity extends Activity {
         root.addView(searchBar);
         addRow(root, button("扫描本地", this::requestScan), button("打开文件", this::pickAudio),
                 button("音乐库", this::showLibraryMenu), button("更多", this::showMore));
-        status = text("输入关键词搜索，或播放手机里的音乐", 13);
+        addRow(root, button("热门歌曲", this::showTrending), button("歌手 / 专辑资料", this::showArtistDirectory));
+        status = text("输入关键词搜索，或浏览热门歌曲、歌手资料", 13);
         root.addView(status);
         ScrollView scroll = new ScrollView(this);
         results = new LinearLayout(this);
@@ -275,11 +276,101 @@ public final class MainActivity extends Activity {
                             addTrackRow(track);
                         }
                     }
-                    status.setText((pendingSources == 0 ? "共 " + shown.size() + " 首" : "继续搜索中")
+                    status.setText((pendingSources == 0 ? (shown.isEmpty() ? "没有匹配的可播放歌曲，可查歌手 / 专辑资料" : "共 " + shown.size() + " 首匹配歌曲") : "继续搜索中")
                             + "\n" + String.join(" · ", reports));
                 });
             });
         }
+    }
+
+    private void showTrending() {
+        int request = ++requestNumber;
+        displayedGroup = "";
+        shown.clear();
+        results.removeAllViews();
+        status.setText("正在加载 Audius 热门歌曲…");
+        worker.execute(() -> {
+            try {
+                List<Track> tracks = Catalog.trending();
+                runOnUiThread(() -> {
+                    if (request != requestNumber || isDestroyed()) return;
+                    shown.addAll(tracks);
+                    for (Track track : shown) addTrackRow(track);
+                    status.setText("Audius 热门歌曲 · " + shown.size() + " 首（非华语排行榜）");
+                });
+            } catch (Exception ex) {
+                runOnUiThread(() -> {
+                    if (request == requestNumber && !isDestroyed()) status.setText("热门加载失败，请重试");
+                });
+            }
+        });
+    }
+
+    private void showArtistDirectory() {
+        String word = query.getText().toString().trim();
+        if (word.isEmpty()) { toast("请先输入歌手名称"); return; }
+        int request = ++requestNumber;
+        displayedGroup = "";
+        shown.clear();
+        results.removeAllViews();
+        status.setText("正在查询 MusicBrainz 歌手资料…");
+        worker.execute(() -> {
+            try {
+                org.json.JSONArray rows = Catalog.artistDirectory(word);
+                runOnUiThread(() -> {
+                    if (request != requestNumber || isDestroyed()) return;
+                    status.setText("歌手资料 · " + rows.length() + " 项（资料不等于可播放音源）");
+                    for (int i = 0; i < rows.length(); i++) {
+                        org.json.JSONObject row = rows.optJSONObject(i);
+                        if (row == null) continue;
+                        String name = row.optString("name");
+                        String id = row.optString("id");
+                        if (!id.matches("[0-9a-fA-F-]{36}")) continue;
+                        results.addView(text(name + " " + row.optString("disambiguation"), 18));
+                        addRow(results, button("查看专辑", () -> showArtistAlbums(id, name, 0)),
+                                button("歌手资料", () -> open("https://musicbrainz.org/artist/" + id)));
+                    }
+                });
+            } catch (Exception ex) {
+                runOnUiThread(() -> {
+                    if (request == requestNumber && !isDestroyed()) status.setText("歌手资料查询失败，请重试");
+                });
+            }
+        });
+    }
+
+    private void showArtistAlbums(String id, String name, int offset) {
+        int request = ++requestNumber;
+        displayedGroup = "";
+        shown.clear();
+        results.removeAllViews();
+        status.setText("正在加载 " + name + " 的专辑资料…");
+        worker.execute(() -> {
+            try {
+                org.json.JSONArray rows = Catalog.artistAlbums(id, offset);
+                runOnUiThread(() -> {
+                    if (request != requestNumber || isDestroyed()) return;
+                    status.setText(name + " · 专辑资料（第 " + (offset / 50 + 1) + " 页，不保证有播放音源）");
+                    for (int i = 0; i < rows.length(); i++) {
+                        org.json.JSONObject row = rows.optJSONObject(i);
+                        if (row == null) continue;
+                        String album = row.optString("title");
+                        String albumId = row.optString("id");
+                        if (!albumId.matches("[0-9a-fA-F-]{36}")) continue;
+                        results.addView(text(album + " · " + row.optString("first-release-date"), 18));
+                        addRow(results, button("查看曲目资料", () -> open("https://musicbrainz.org/release-group/" + albumId)),
+                                button("查找可播放歌曲", () -> { query.setText(album); search(); }));
+                    }
+                    if (offset > 0) results.addView(button("上一页", () -> showArtistAlbums(id, name, offset - 50)));
+                    if (rows.length() == 50) results.addView(button("下一页", () -> showArtistAlbums(id, name, offset + 50)));
+                    results.addView(button("返回歌手搜索", this::showArtistDirectory));
+                });
+            } catch (Exception ex) {
+                runOnUiThread(() -> {
+                    if (request == requestNumber && !isDestroyed()) status.setText("专辑资料查询失败，请重试");
+                });
+            }
+        });
     }
 
     private void addTrackRow(Track track) {
