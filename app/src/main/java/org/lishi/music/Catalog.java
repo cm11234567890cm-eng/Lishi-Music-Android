@@ -76,6 +76,12 @@ final class Catalog {
         return result;
     }
 
+    static JSONObject countryChart(String country) throws Exception {
+        if (!country.matches("[a-z]{2}")) throw new IOException("Invalid country");
+        return json("https://rss.marketingtools.apple.com/api/v2/" + country
+                + "/music/most-played/25/songs.json").getJSONObject("feed");
+    }
+
     static List<Track> trending() throws Exception {
         return audiusTracks(json(AUDIUS_BASE + "tracks/trending?limit=20")
                 .getJSONArray("data"), "");
