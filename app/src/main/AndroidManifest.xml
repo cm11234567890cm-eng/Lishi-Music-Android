@@ -8,7 +8,7 @@
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
     <application android:label="Global Music" android:theme="@style/AppTheme"
         android:usesCleartextTraffic="false" android:allowBackup="false"
-        android:icon="@drawable/ic_music" android:dataExtractionRules="@xml/data_extraction_rules">
+        android:icon="@drawable/gm_king_icon" android:dataExtractionRules="@xml/data_extraction_rules">
         <activity android:name=".MainActivity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
