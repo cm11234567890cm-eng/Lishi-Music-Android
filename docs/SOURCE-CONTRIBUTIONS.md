@@ -23,3 +23,20 @@ Later phase (not yet implemented): versioned signed allowlisted registry of alre
 
 ## Current scope / 当前范围
 The bilingual submission template and Android settings entry are the first step only. Source manager, user uploads, private URL import, signed registry and automatic source sync are not implemented. Continue Android-first, zero new fees, no automatic publication of submissions. Do not count this intake mechanism as improved song coverage until actual approved sources are integrated and tested.
+
+## 0.5.1 审查后的音源与权限
+
+| 来源 | 接入和授权范围 | 官方说明 |
+| --- | --- | --- |
+| Audius | 仅公开、未受限的曲目流。显示作者及来源。没有下载入口。 | [API](https://api.audius.co/v1)、[条款](https://audius.co/legal/terms-of-use) |
+| Openverse（部分录音由 ccMixter 等提供） | 仅音乐类、具备已识别 CC 或公版标记、来源页和 HTTPS 流的条目。索引有误时以原始权利声明为准。 | [API](https://docs.openverse.org/api/)、[ccMixter 条款](https://www.digit.ccmixter.org/terms) |
+| Wikimedia Commons | 仅链接和文件页均有效、类型为音频并满足许可筛选的录音。展示原作者、来源及许可，符合现有规则时可下载原文件。 | [API 访问政策](https://www.mediawiki.org/wiki/Wikimedia_APIs/Access_policy)、[再利用](https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia) |
+| Internet Archive | 查询 netlabels、opensource_audio、78rpm、etree。集合名和公版作曲家身份均不足以证明录音授权。逐条要求明确、可验证的 CC/公版许可，排除限制访问项目及私有文件，只在线播放。 | [高级搜索](https://archive.org/advancedsearch.php)、[元数据许可字段](https://internetarchive.readthedocs.io/en/stable/metadata.html)、[使用条款](https://archive.org/about/terms.php) |
+| Radio Browser | DNS 发现官方镜像，重试其它镜像。目录数据只提供外部收听和资料链接，纯 HTTP 电台仍禁止内播。目录不授予直播内容使用许可。 | [API](https://api.radio-browser.info/) |
+| Radio Paradise | 官方外部播放器预设，供个人直播收听。 | [官方收听方式](https://radioparadise.com/listen/stream-links) |
+| MusicBrainz | 歌手、专辑与录音资料。采用公共接口限速，不作为音频。 | [API](https://musicbrainz.org/doc/MusicBrainz_API)、[许可](https://musicbrainz.org/doc/MusicBrainz_License) |
+| iTunes Search、Apple Music、Spotify、YouTube Music | 文字目录和官方外部链接。不请求播放器下载、不接入试听音频、不保存封面促销素材。iTunes 试听仅可在符合 Apple 标识、署名和促销目的的场景使用。 | [iTunes Search API 与促销条款](https://performance-partners.apple.com/search-api)、[Apple Music](https://music.apple.com/)、[Spotify](https://open.spotify.com/)、[YouTube Music](https://music.youtube.com/) |
+| Jamendo、Deezer | Jamendo 需正式 client_id 并遵守艺术家授权，公开演示 ID 仅供测试。Deezer 未确认本应用可以接入试听。当前物料未启用这两个提供方。 | [Jamendo 认证](https://developer.jamendo.com/v3.0/authentication)、[Jamendo 曲目权限](https://developer.jamendo.com/v3.0/tracks)、[Deezer 开发平台](https://developers.deezer.com/) |
+| 自定义来源 | 用户自行明确选择 HTTPS 音频、M3U/PLS 或播客 RSS。条目保存在设备上。源服务器正常收到音频请求，条目不会发送给公共目录。 | 用户自行核实来源和权限 |
+
+歌手别名和南非歌单保存在 app/src/main/assets/catalog-directory.json。审查分支测试版每天最多请求一次同分支 JSON，验证结构和域名后更新。网络或解析失败使用最近有效版本或安装包自带的数据。

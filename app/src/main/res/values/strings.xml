@@ -1,0 +1,549 @@
+<resources>
+    <string name="nav_home">首页</string><string name="nav_home_en">Home</string>
+    <string name="nav_search">搜索</string><string name="nav_search_en">Search</string>
+    <string name="nav_library">音乐库</string><string name="nav_library_en">Library</string>
+    <string name="nav_more">更多</string><string name="nav_more_en">More</string>
+    <string name="metadata">仅资料</string><string name="metadata_en">Metadata only</string>
+    <string name="external">仅外部打开</string><string name="external_en">External only</string>
+    <string name="full_audio">完整播放</string><string name="full_audio_en">Full track</string>
+    <string name="live_audio">直播</string><string name="live_audio_en">Live stream</string>
+
+    <string name="message_app_language" formatted="false">"界面语言"</string>
+    <string name="message_app_language_en" formatted="false">"App language"</string>
+    <string name="message_cancel" formatted="false">"取消"</string>
+    <string name="message_cancel_en" formatted="false">"Cancel"</string>
+    <string name="message_global_music" formatted="false">"全球音乐"</string>
+    <string name="message_global_music_en" formatted="false">"Global Music"</string>
+    <string name="message_search_songs_artists_albums" formatted="false">"搜索歌曲、歌手、专辑"</string>
+    <string name="message_search_songs_artists_albums_en" formatted="false">"Search songs, artists, albums"</string>
+    <string name="message_search" formatted="false">"搜索"</string>
+    <string name="message_search_en" formatted="false">"Search"</string>
+    <string name="message_not_playing_open_player" formatted="false">"尚未播放 · 点击打开播放器"</string>
+    <string name="message_not_playing_open_player_en" formatted="false">"Not playing · Open player"</string>
+    <string name="message_album_artwork" formatted="false">"专辑封面"</string>
+    <string name="message_album_artwork_en" formatted="false">"Album artwork"</string>
+    <string name="message_play" formatted="false">"播放"</string>
+    <string name="message_play_en" formatted="false">"Play"</string>
+    <string name="message_next_track" formatted="false">"下一首"</string>
+    <string name="message_next_track_en" formatted="false">"Next track"</string>
+    <string name="message_choose_a_track_first" formatted="false">"请先选择歌曲"</string>
+    <string name="message_choose_a_track_first_en" formatted="false">"Choose a track first"</string>
+    <string name="message_songs" formatted="false">"歌曲"</string>
+    <string name="message_songs_en" formatted="false">"Songs"</string>
+    <string name="message_artists" formatted="false">"歌手"</string>
+    <string name="message_artists_en" formatted="false">"Artists"</string>
+    <string name="message_albums" formatted="false">"专辑"</string>
+    <string name="message_albums_en" formatted="false">"Albums"</string>
+    <string name="message_radio" formatted="false">"电台"</string>
+    <string name="message_radio_en" formatted="false">"Radio"</string>
+    <string name="message_album_search" formatted="false">"专辑搜索"</string>
+    <string name="message_album_search_en" formatted="false">"Album search"</string>
+    <string name="message_album_records" formatted="false">" 条专辑资料"</string>
+    <string name="message_album_records_en" formatted="false">" album records"</string>
+    <string name="message_load_failed" formatted="false">"加载失败 · "</string>
+    <string name="message_load_failed_en" formatted="false">"Load failed · "</string>
+    <string name="message_retry" formatted="false">"重试"</string>
+    <string name="message_retry_en" formatted="false">"Retry"</string>
+    <string name="message_discover" formatted="false">"发现"</string>
+    <string name="message_discover_en" formatted="false">"Discover"</string>
+    <string name="message_charts_scenes_and_languages" formatted="false">"榜单、音乐场景和语言"</string>
+    <string name="message_charts_scenes_and_languages_en" formatted="false">"Charts, scenes and languages"</string>
+    <string name="message_settings" formatted="false">"设置"</string>
+    <string name="message_settings_en" formatted="false">"Settings"</string>
+    <string name="message_language_appearance_and_sources" formatted="false">"界面语言、主题和音源"</string>
+    <string name="message_language_appearance_and_sources_en" formatted="false">"Language, appearance and sources"</string>
+    <string name="message_downloads" formatted="false">"下载"</string>
+    <string name="message_downloads_en" formatted="false">"Downloads"</string>
+    <string name="message_world_charts" formatted="false">"全球音乐榜"</string>
+    <string name="message_world_charts_en" formatted="false">"World charts"</string>
+    <string name="message_external_official_platforms" formatted="false">"官方平台外部播放"</string>
+    <string name="message_external_official_platforms_en" formatted="false">"External official platforms"</string>
+    <string name="message_scenes" formatted="false">"场景音乐"</string>
+    <string name="message_scenes_en" formatted="false">"Scenes"</string>
+    <string name="message_languages" formatted="false">"语言探索"</string>
+    <string name="message_languages_en" formatted="false">"Languages"</string>
+    <string name="message_artist_metadata" formatted="false">"歌手资料"</string>
+    <string name="message_artist_metadata_en" formatted="false">"Artist metadata"</string>
+    <string name="message_recently_played" formatted="false">"最近播放"</string>
+    <string name="message_recently_played_en" formatted="false">"Recently played"</string>
+    <string name="message_discover_playable_music" formatted="false">"探索可播放音乐"</string>
+    <string name="message_discover_playable_music_en" formatted="false">"Discover playable music"</string>
+    <string name="message_cached_results_shown" formatted="false">" · 已显示缓存"</string>
+    <string name="message_cached_results_shown_en" formatted="false">" · Cached results shown"</string>
+    <string name="message_retry_2" formatted="false">"重新加载"</string>
+    <string name="message_retry_2_en" formatted="false">"Retry"</string>
+    <string name="message_online_music_unavailable" formatted="false">"暂时无法加载在线音乐"</string>
+    <string name="message_online_music_unavailable_en" formatted="false">"Online music unavailable"</string>
+    <string name="message_retry_or_play_local_music" formatted="false">"重试或播放手机内音乐"</string>
+    <string name="message_retry_or_play_local_music_en" formatted="false">"Retry or play local music"</string>
+    <string name="message_scan_local" formatted="false">"扫描本地"</string>
+    <string name="message_scan_local_en" formatted="false">"Scan local"</string>
+    <string name="message_open_file" formatted="false">"打开文件"</string>
+    <string name="message_open_file_en" formatted="false">"Open file"</string>
+    <string name="message_world_radio" formatted="false">"全球电台"</string>
+    <string name="message_world_radio_en" formatted="false">"World radio"</string>
+    <string name="message_try_in_app_listening_official_player_preset" formatted="false">"可尝试直接收听 · 官方播放器预设"</string>
+    <string name="message_try_in_app_listening_official_player_preset_en" formatted="false">"Try in-app listening · official player preset"</string>
+    <string name="message_live_personal_listening_high_data_flac_no_downl" formatted="false">"直播 · 非商用 · FLAC 高流量 · 不可下载"</string>
+    <string name="message_live_personal_listening_high_data_flac_no_downl_en" formatted="false">"Live · personal listening · high-data FLAC · no download"</string>
+    <string name="message_all_countries" formatted="false">"全球电台"</string>
+    <string name="message_all_countries_en" formatted="false">"All countries"</string>
+    <string name="message_current_region" formatted="false">"当前地区"</string>
+    <string name="message_current_region_en" formatted="false">"Current region"</string>
+    <string name="message_zulu_radio" formatted="false">"祖鲁语电台"</string>
+    <string name="message_zulu_radio_en" formatted="false">"Zulu radio"</string>
+    <string name="message_china" formatted="false">"中国"</string>
+    <string name="message_china_en" formatted="false">"China"</string>
+    <string name="message_south_africa" formatted="false">"南非"</string>
+    <string name="message_south_africa_en" formatted="false">"South Africa"</string>
+    <string name="message_usa" formatted="false">"美国"</string>
+    <string name="message_usa_en" formatted="false">"USA"</string>
+    <string name="message_xhosa" formatted="false">"科萨语"</string>
+    <string name="message_xhosa_en" formatted="false">"Xhosa"</string>
+    <string name="message_station_directory_external_listening" formatted="false">"电台目录 · 外部官方收听"</string>
+    <string name="message_station_directory_external_listening_en" formatted="false">"Station directory · external listening"</string>
+    <string name="message_loading_radio_browser_directory" formatted="false">"正在获取 Radio Browser 目录"</string>
+    <string name="message_loading_radio_browser_directory_en" formatted="false">"Loading Radio Browser directory"</string>
+    <string name="message_directory_unavailable" formatted="false">"目录读取失败 · "</string>
+    <string name="message_directory_unavailable_en" formatted="false">"Directory unavailable · "</string>
+    <string name="message_last_results_shown" formatted="false">" · 已显示上次结果"</string>
+    <string name="message_last_results_shown_en" formatted="false">" · Last results shown"</string>
+    <string name="message_http_blocked" formatted="false">"明文流已禁用 · "</string>
+    <string name="message_http_blocked_en" formatted="false">"HTTP blocked · "</string>
+    <string name="message_no_matching_stations" formatted="false">"没有匹配电台"</string>
+    <string name="message_no_matching_stations_en" formatted="false">"No matching stations"</string>
+    <string name="message_try_all_countries" formatted="false">"尝试全部地区"</string>
+    <string name="message_try_all_countries_en" formatted="false">"Try all countries"</string>
+    <string name="message_world_charts_choose_region" formatted="false">"全球榜单 · 选择地区"</string>
+    <string name="message_world_charts_choose_region_en" formatted="false">"World charts · Choose region"</string>
+    <string name="message_all_countries_and_regions" formatted="false">"所有国家与地区"</string>
+    <string name="message_all_countries_and_regions_en" formatted="false">"All countries and regions"</string>
+    <string name="message_choose_another_region" formatted="false">"选择其他地区"</string>
+    <string name="message_choose_another_region_en" formatted="false">"Choose another region"</string>
+    <string name="message_current_region_chart" formatted="false">"当前地区榜单"</string>
+    <string name="message_current_region_chart_en" formatted="false">"Current region chart"</string>
+    <string name="message_audius_trending" formatted="false">"Audius 热门音乐"</string>
+    <string name="message_audius_trending_en" formatted="false">"Audius trending"</string>
+    <string name="message_separate_playable_source_not_a_national_chart" formatted="false">"独立的可播放音乐来源，不是国家榜单"</string>
+    <string name="message_separate_playable_source_not_a_national_chart_en" formatted="false">"Separate playable source, not a national chart"</string>
+    <string name="message_my_music" formatted="false">"我的音乐"</string>
+    <string name="message_my_music_en" formatted="false">"My music"</string>
+    <string name="message_favorites" formatted="false">"收藏"</string>
+    <string name="message_favorites_en" formatted="false">"Favorites"</string>
+    <string name="message_tracks" formatted="false">" 首"</string>
+    <string name="message_tracks_en" formatted="false">" tracks"</string>
+    <string name="message_history" formatted="false">"播放历史"</string>
+    <string name="message_history_en" formatted="false">"History"</string>
+    <string name="message_downloads_2" formatted="false">"下载管理"</string>
+    <string name="message_downloads_2_en" formatted="false">"Downloads"</string>
+    <string name="message_new_playlist" formatted="false">"新建歌单"</string>
+    <string name="message_new_playlist_en" formatted="false">"New playlist"</string>
+    <string name="message_music_sources" formatted="false">"音源管理"</string>
+    <string name="message_music_sources_en" formatted="false">"Music sources"</string>
+    <string name="message_local_music_community_sources_world_radio" formatted="false">"本地音乐、社区音源、全球电台"</string>
+    <string name="message_local_music_community_sources_world_radio_en" formatted="false">"Local music, community sources, world radio"</string>
+    <string name="message_my_playlists" formatted="false">"我的歌单"</string>
+    <string name="message_my_playlists_en" formatted="false">"My playlists"</string>
+    <string name="message_music_source_center" formatted="false">"音源管理中心"</string>
+    <string name="message_music_source_center_en" formatted="false">"Music source center"</string>
+    <string name="message_local_audio" formatted="false">"本地音乐"</string>
+    <string name="message_local_audio_en" formatted="false">"Local audio"</string>
+    <string name="message_on_this_device" formatted="false">"只在本机使用"</string>
+    <string name="message_on_this_device_en" formatted="false">"On this device"</string>
+    <string name="message_add_a_personal_source" formatted="false">"添加自定义音源"</string>
+    <string name="message_add_a_personal_source_en" formatted="false">"Add a personal source"</string>
+    <string name="message_my_personal_sources" formatted="false">"我的自定义音源"</string>
+    <string name="message_my_personal_sources_en" formatted="false">"My personal sources"</string>
+    <string name="message_stored_on_this_device" formatted="false">"仅保存在此设备"</string>
+    <string name="message_stored_on_this_device_en" formatted="false">"Stored on this device"</string>
+    <string name="message_contribute_public_sources" formatted="false">"贡献公开音源"</string>
+    <string name="message_contribute_public_sources_en" formatted="false">"Contribute public sources"</string>
+    <string name="message_reviewed_before_integration" formatted="false">"经审核后接入"</string>
+    <string name="message_reviewed_before_integration_en" formatted="false">"Reviewed before integration"</string>
+    <string name="message_built_in_music_providers" formatted="false">"当前内置歌曲来源"</string>
+    <string name="message_built_in_music_providers_en" formatted="false">"Built-in music providers"</string>
+    <string name="message_only_permitted_content_is_played_new_providers" formatted="false">"只播放来源允许的内容。新增接口需审核并随版本更新。"</string>
+    <string name="message_only_permitted_content_is_played_new_providers_en" formatted="false">"Only permitted content is played. New providers require review and an app update."</string>
+    <string name="message_report_unavailable_source_or_rights_issue" formatted="false">"报告失效或版权问题"</string>
+    <string name="message_report_unavailable_source_or_rights_issue_en" formatted="false">"Report unavailable source or rights issue"</string>
+    <string name="message_public_github_feedback" formatted="false">"公开 GitHub 反馈"</string>
+    <string name="message_public_github_feedback_en" formatted="false">"Public GitHub feedback"</string>
+    <string name="message_settings_and_help" formatted="false">"设置与帮助"</string>
+    <string name="message_settings_and_help_en" formatted="false">"Settings and help"</string>
+    <string name="message_language" formatted="false">"界面语言"</string>
+    <string name="message_language_en" formatted="false">"Language"</string>
+    <string name="message_region" formatted="false">"选择地区"</string>
+    <string name="message_region_en" formatted="false">"Region"</string>
+    <string name="message_appearance" formatted="false">"浅色 / 深色模式"</string>
+    <string name="message_appearance_en" formatted="false">"Appearance"</string>
+    <string name="message_updates" formatted="false">"检查更新"</string>
+    <string name="message_updates_en" formatted="false">"Updates"</string>
+    <string name="message_feedback" formatted="false">"用户反馈"</string>
+    <string name="message_feedback_en" formatted="false">"Feedback"</string>
+    <string name="message_built_in_and_community_sources" formatted="false">"内置及社区来源"</string>
+    <string name="message_built_in_and_community_sources_en" formatted="false">"Built-in and community sources"</string>
+    <string name="message_contribute_music_sources" formatted="false">"贡献公开音源"</string>
+    <string name="message_contribute_music_sources_en" formatted="false">"Contribute music sources"</string>
+    <string name="message_suggest_authorized_platforms_apis_radio_or_orig" formatted="false">"推荐授权平台、公开接口、电台或原创音乐"</string>
+    <string name="message_suggest_authorized_platforms_apis_radio_or_orig_en" formatted="false">"Suggest authorized platforms, APIs, radio or original music"</string>
+    <string name="message_sources_and_rights" formatted="false">"音源与授权"</string>
+    <string name="message_sources_and_rights_en" formatted="false">"Sources and rights"</string>
+    <string name="message_playback_and_downloads_respect_source_permissio" formatted="false">"只播放来源允许访问的内容；仅下载明确授权的文件。榜单资料不等于完整播放授权。"</string>
+    <string name="message_playback_and_downloads_respect_source_permissio_en" formatted="false">"Playback and downloads respect source permissions. Chart metadata is not playback authorization."</string>
+    <string name="message_close" formatted="false">"关闭"</string>
+    <string name="message_close_en" formatted="false">"Close"</string>
+    <string name="message_appearance_2" formatted="false">"主题"</string>
+    <string name="message_appearance_2_en" formatted="false">"Appearance"</string>
+    <string name="message_system" formatted="false">"跟随系统"</string>
+    <string name="message_system_en" formatted="false">"System"</string>
+    <string name="message_light" formatted="false">"浅色"</string>
+    <string name="message_light_en" formatted="false">"Light"</string>
+    <string name="message_dark" formatted="false">"深色"</string>
+    <string name="message_dark_en" formatted="false">"Dark"</string>
+    <string name="message_display_name" formatted="false">"显示名称"</string>
+    <string name="message_display_name_en" formatted="false">"Display name"</string>
+    <string name="message_direct_audio" formatted="false">"音频直链"</string>
+    <string name="message_direct_audio_en" formatted="false">"Direct audio"</string>
+    <string name="message_add_https_links_you_may_use_entries_stay_on_thi" formatted="false">"仅添加你有权使用的 HTTPS 链接。列表不会提交给社区。"</string>
+    <string name="message_add_https_links_you_may_use_entries_stay_on_thi_en" formatted="false">"Add HTTPS links you may use. Entries stay on this device."</string>
+    <string name="message_import" formatted="false">"导入"</string>
+    <string name="message_import_en" formatted="false">"Import"</string>
+    <string name="message_enter_a_valid_https_link" formatted="false">"请输入有效 HTTPS 链接"</string>
+    <string name="message_enter_a_valid_https_link_en" formatted="false">"Enter a valid HTTPS link"</string>
+    <string name="message_queue_is_empty" formatted="false">"播放队列为空"</string>
+    <string name="message_queue_is_empty_en" formatted="false">"Queue is empty"</string>
+    <string name="message_play_queue" formatted="false">"播放队列"</string>
+    <string name="message_play_queue_en" formatted="false">"Play queue"</string>
+    <string name="message_previous_track" formatted="false">"上一首"</string>
+    <string name="message_previous_track_en" formatted="false">"Previous track"</string>
+    <string name="message_shuffle" formatted="false">"随机播放"</string>
+    <string name="message_shuffle_en" formatted="false">"Shuffle"</string>
+    <string name="message_repeat" formatted="false">"循环播放"</string>
+    <string name="message_repeat_en" formatted="false">"Repeat"</string>
+    <string name="message_queue" formatted="false">"队列"</string>
+    <string name="message_queue_en" formatted="false">"Queue"</string>
+    <string name="message_lyrics" formatted="false">"歌词"</string>
+    <string name="message_lyrics_en" formatted="false">"Lyrics"</string>
+    <string name="message_favorite" formatted="false">"收藏"</string>
+    <string name="message_favorite_en" formatted="false">"Favorite"</string>
+    <string name="message_saved" formatted="false">"已收藏"</string>
+    <string name="message_saved_en" formatted="false">"Saved"</string>
+    <string name="message_more" formatted="false">"更多"</string>
+    <string name="message_more_en" formatted="false">"More"</string>
+    <string name="message_back" formatted="false">"返回"</string>
+    <string name="message_back_en" formatted="false">"Back"</string>
+    <string name="message_not_playing" formatted="false">"尚未播放"</string>
+    <string name="message_not_playing_en" formatted="false">"Not playing"</string>
+    <string name="message_pause" formatted="false">"暂停"</string>
+    <string name="message_pause_en" formatted="false">"Pause"</string>
+    <string name="message_turn_shuffle_off" formatted="false">"关闭随机播放"</string>
+    <string name="message_turn_shuffle_off_en" formatted="false">"Turn shuffle off"</string>
+    <string name="message_turn_shuffle_on" formatted="false">"开启随机播放"</string>
+    <string name="message_turn_shuffle_on_en" formatted="false">"Turn shuffle on"</string>
+    <string name="message_playback_failed" formatted="false">"播放失败 · "</string>
+    <string name="message_playback_failed_en" formatted="false">"Playback failed · "</string>
+    <string name="message_player_connection_failed" formatted="false">"播放器连接失败"</string>
+    <string name="message_player_connection_failed_en" formatted="false">"Player connection failed"</string>
+    <string name="message_connecting_player" formatted="false">"播放器正在连接"</string>
+    <string name="message_connecting_player_en" formatted="false">"Connecting player"</string>
+    <string name="message_shuffle_on" formatted="false">"随机开"</string>
+    <string name="message_shuffle_on_en" formatted="false">"Shuffle on"</string>
+    <string name="message_shuffle_off" formatted="false">"随机关"</string>
+    <string name="message_shuffle_off_en" formatted="false">"Shuffle off"</string>
+    <string name="message_repeat_one" formatted="false">"单曲循环"</string>
+    <string name="message_repeat_one_en" formatted="false">"Repeat one"</string>
+    <string name="message_repeat_all" formatted="false">"列表循环"</string>
+    <string name="message_repeat_all_en" formatted="false">"Repeat all"</string>
+    <string name="message_in_order" formatted="false">"顺序"</string>
+    <string name="message_in_order_en" formatted="false">"In order"</string>
+    <string name="message_buffering" formatted="false">"载入中"</string>
+    <string name="message_buffering_en" formatted="false">"Buffering"</string>
+    <string name="message_playing" formatted="false">"正在播放"</string>
+    <string name="message_playing_en" formatted="false">"Playing"</string>
+    <string name="message_finished" formatted="false">"已播完"</string>
+    <string name="message_finished_en" formatted="false">"Finished"</string>
+    <string name="message_paused" formatted="false">"已暂停"</string>
+    <string name="message_paused_en" formatted="false">"Paused"</string>
+    <string name="message_song_search" formatted="false">"歌曲搜索"</string>
+    <string name="message_song_search_en" formatted="false">"Song search"</string>
+    <string name="message_searching_sources" formatted="false">"正在并行搜索…"</string>
+    <string name="message_searching_sources_en" formatted="false">"Searching sources…"</string>
+    <string name="message_results_full_tracks" formatted="false">" 条结果 · 完整播放 "</string>
+    <string name="message_results_full_tracks_en" formatted="false">" results · Full tracks "</string>
+    <string name="message_no_licensed_in_app_match_try_the_official_platf" formatted="false">"当前未找到授权内播，仍可在官方平台查找。"</string>
+    <string name="message_no_licensed_in_app_match_try_the_official_platf_en" formatted="false">"No licensed in-app match; try the official platforms."</string>
+    <string name="message_load_more" formatted="false">"加载更多"</string>
+    <string name="message_load_more_en" formatted="false">"Load more"</string>
+    <string name="message_retry_this_page" formatted="false">"重试当前页"</string>
+    <string name="message_retry_this_page_en" formatted="false">"Retry this page"</string>
+    <string name="message_find_full_audio" formatted="false">"查找完整音源"</string>
+    <string name="message_find_full_audio_en" formatted="false">"Find full audio"</string>
+    <string name="message_recordings_metadata_only" formatted="false">" · 歌曲资料（非播放清单）"</string>
+    <string name="message_recordings_metadata_only_en" formatted="false">" · Recordings (metadata only)"</string>
+    <string name="message_albums_2" formatted="false">"查看专辑"</string>
+    <string name="message_albums_2_en" formatted="false">"Albums"</string>
+    <string name="message_records_full_playback_not_guaranteed" formatted="false">" 条资料，不保证完整播放"</string>
+    <string name="message_records_full_playback_not_guaranteed_en" formatted="false">" records, full playback not guaranteed"</string>
+    <string name="message_previous_page" formatted="false">"上一页"</string>
+    <string name="message_previous_page_en" formatted="false">"Previous page"</string>
+    <string name="message_next_page" formatted="false">"下一页"</string>
+    <string name="message_next_page_en" formatted="false">"Next page"</string>
+    <string name="message_recording_lookup_failed" formatted="false">"歌曲资料加载失败"</string>
+    <string name="message_recording_lookup_failed_en" formatted="false">"Recording lookup failed"</string>
+    <string name="message_community_music_sources" formatted="false">"社区音源贡献"</string>
+    <string name="message_community_music_sources_en" formatted="false">"Community music sources"</string>
+    <string name="message_submit_an_official_source_permission_evidence_c" formatted="false">"提交官网、授权说明、国家、语言与音乐分类。审核通过后才会接入；请勿公开私人链接、密码、令牌或未经授权的音乐文件。"</string>
+    <string name="message_submit_an_official_source_permission_evidence_c_en" formatted="false">"Submit an official source, permission evidence, country, language and genre. Sources are enabled only after review. Never post private links, credentials, tokens or unauthorized audio files."</string>
+    <string name="message_submit_public_source" formatted="false">"提交公开音源"</string>
+    <string name="message_submit_public_source_en" formatted="false">"Submit public source"</string>
+    <string name="message_contribution_guide" formatted="false">"查看贡献说明"</string>
+    <string name="message_contribution_guide_en" formatted="false">"Contribution guide"</string>
+    <string name="message_global_music_feedback" formatted="false">"全球音乐 · 用户反馈"</string>
+    <string name="message_global_music_feedback_en" formatted="false">"Global Music · Feedback"</string>
+    <string name="message_report_bugs_suggest_features_or_request_languag" formatted="false">"欢迎报告错误、建议新功能、申请语言及地区音乐。GitHub Issues 为公开内容，请勿提交密码、私人资料或受版权保护的文件。"</string>
+    <string name="message_report_bugs_suggest_features_or_request_languag_en" formatted="false">"Report bugs, suggest features, or request languages and regions. GitHub issues are public; do not include passwords, personal information or copyrighted files."</string>
+    <string name="message_submit_feedback" formatted="false">"提交反馈"</string>
+    <string name="message_submit_feedback_en" formatted="false">"Submit feedback"</string>
+    <string name="message_browse_suggestions" formatted="false">"查看已有建议"</string>
+    <string name="message_browse_suggestions_en" formatted="false">"Browse suggestions"</string>
+    <string name="message_music_for_every_moment_choose_an_activity" formatted="false">"场景音乐 · 选择使用环境"</string>
+    <string name="message_music_for_every_moment_choose_an_activity_en" formatted="false">"Music for every moment · Choose an activity"</string>
+    <string name="message_no_tracks_to_save" formatted="false">"没有可保存歌曲"</string>
+    <string name="message_no_tracks_to_save_en" formatted="false">"No tracks to save"</string>
+    <string name="message_save_scene_playlist" formatted="false">"保存场景歌单"</string>
+    <string name="message_save_scene_playlist_en" formatted="false">"Save scene playlist"</string>
+    <string name="message_save" formatted="false">"保存"</string>
+    <string name="message_save_en" formatted="false">"Save"</string>
+    <string name="message_empty_or_existing_name" formatted="false">"名称为空或已经存在"</string>
+    <string name="message_empty_or_existing_name_en" formatted="false">"Empty or existing name"</string>
+    <string name="message_playlist_saved" formatted="false">"已保存歌单"</string>
+    <string name="message_playlist_saved_en" formatted="false">"Playlist saved"</string>
+    <string name="message_scene_discovery" formatted="false">" · 场景探索"</string>
+    <string name="message_scene_discovery_en" formatted="false">" · Scene discovery"</string>
+    <string name="message_public_performance_requires_appropriate_permiss" formatted="false">"营业场所须确认公开播放许可；个人播放许可不等于商业许可。仅选择你有权公开播放的本地文件。"</string>
+    <string name="message_public_performance_requires_appropriate_permiss_en" formatted="false">"Public performance requires appropriate permission. Personal listening access is not a business license. Use only local files you are authorized to play publicly."</string>
+    <string name="message_choose_licensed_local_file" formatted="false">"选择已获授权的本地文件"</string>
+    <string name="message_choose_licensed_local_file_en" formatted="false">"Choose licensed local file"</string>
+    <string name="message_browse_local_music_verify_rights" formatted="false">"浏览本地音乐（自行核实许可）"</string>
+    <string name="message_browse_local_music_verify_rights_en" formatted="false">"Browse local music (verify rights)"</string>
+    <string name="message_choose_music_while_parked_use_vehicle_or_system" formatted="false">"请停车后选歌，驾驶中使用车载或系统媒体控件。"</string>
+    <string name="message_choose_music_while_parked_use_vehicle_or_system_en" formatted="false">"Choose music while parked. Use vehicle or system media controls when driving."</string>
+    <string name="message_play_pause" formatted="false">"播放 / 暂停"</string>
+    <string name="message_play_pause_en" formatted="false">"Play / pause"</string>
+    <string name="message_next" formatted="false">"下一首"</string>
+    <string name="message_next_en" formatted="false">"Next"</string>
+    <string name="message_content_ratings_are_not_verified_parents_should" formatted="false">"尚无可靠内容分级，请家长先试听。"</string>
+    <string name="message_content_ratings_are_not_verified_parents_should_en" formatted="false">"Content ratings are not verified; parents should review tracks first."</string>
+    <string name="message_choose_local_children_s_music" formatted="false">"选择本地儿歌"</string>
+    <string name="message_choose_local_children_s_music_en" formatted="false">"Choose local children\'s music"</string>
+    <string name="message_auto_loaded_genre_picks_audius_not_verified_for" formatted="false">"按音乐风格自动加载候选歌单 · Audius 来源，不保证场景适合性"</string>
+    <string name="message_auto_loaded_genre_picks_audius_not_verified_for_en" formatted="false">"Auto-loaded genre picks · Audius, not verified for every setting"</string>
+    <string name="message_play_all" formatted="false">"播放全部"</string>
+    <string name="message_play_all_en" formatted="false">"Play all"</string>
+    <string name="message_playlist_not_loaded" formatted="false">"歌单尚未加载"</string>
+    <string name="message_playlist_not_loaded_en" formatted="false">"Playlist not loaded"</string>
+    <string name="message_save_playlist" formatted="false">"保存歌单"</string>
+    <string name="message_save_playlist_en" formatted="false">"Save playlist"</string>
+    <string name="message_candidates" formatted="false">" 首候选"</string>
+    <string name="message_candidates_en" formatted="false">" candidates"</string>
+    <string name="message_no_playlist_available" formatted="false">"暂时没有可用歌单"</string>
+    <string name="message_no_playlist_available_en" formatted="false">"No playlist available"</string>
+    <string name="message_no_verified_automatic_festival_playlist_yet" formatted="false">"节日音乐尚无经核实的自动歌单"</string>
+    <string name="message_no_verified_automatic_festival_playlist_yet_en" formatted="false">"No verified automatic festival playlist yet"</string>
+    <string name="message_my_library" formatted="false">"我的音乐库"</string>
+    <string name="message_my_library_en" formatted="false">"My library"</string>
+    <string name="message_select_a_country_or_region" formatted="false">"选择国家或地区"</string>
+    <string name="message_select_a_country_or_region_en" formatted="false">"Select a country or region"</string>
+    <string name="message_south_africa_languages_and_cultures" formatted="false">"南非音乐 · 按语言和文化探索"</string>
+    <string name="message_south_africa_languages_and_cultures_en" formatted="false">"South Africa · Languages and cultures"</string>
+    <string name="message_curated_playlists_external_playback" formatted="false">"精选歌单 · 官方外部播放"</string>
+    <string name="message_curated_playlists_external_playback_en" formatted="false">"Curated playlists · external playback"</string>
+    <string name="message_south_africa_top_100_apple_music" formatted="false">"南非 Top 100 · Apple Music"</string>
+    <string name="message_south_africa_top_100_apple_music_en" formatted="false">"South Africa Top 100 · Apple Music"</string>
+    <string name="message_language_discovery_not_a_verified_language_char" formatted="false">" · 语言探索（非已核实语言排行榜）"</string>
+    <string name="message_language_discovery_not_a_verified_language_char_en" formatted="false">" · Language discovery (not a verified language chart)"</string>
+    <string name="message_maskandi_hits" formatted="false">"祖鲁传统风格：Maskandi 热门歌单"</string>
+    <string name="message_maskandi_hits_en" formatted="false">"Maskandi Hits"</string>
+    <string name="message_apple_music_playlist_external_playback" formatted="false">"Apple Music 官方歌单 · 外部播放"</string>
+    <string name="message_apple_music_playlist_external_playback_en" formatted="false">"Apple Music playlist · External playback"</string>
+    <string name="message_maskandi_essentials" formatted="false">"Maskandi 经典歌单"</string>
+    <string name="message_maskandi_essentials_en" formatted="false">"Maskandi Essentials"</string>
+    <string name="message_zulu_radio_directory" formatted="false">"祖鲁语电台目录"</string>
+    <string name="message_zulu_radio_directory_en" formatted="false">"Zulu radio directory"</string>
+    <string name="message_maskandi_artist_discovery" formatted="false">"Maskandi 代表音乐人"</string>
+    <string name="message_maskandi_artist_discovery_en" formatted="false">"Maskandi artist discovery"</string>
+    <string name="message_artists_from_apple_music_maskandi_mbaqanga_song" formatted="false">"来自 Apple Music 的 Maskandi &amp; Mbaqanga 专区；不代表每首歌曲均为祖鲁语。"</string>
+    <string name="message_artists_from_apple_music_maskandi_mbaqanga_song_en" formatted="false">"Artists from Apple Music Maskandi &amp; Mbaqanga; song languages may vary."</string>
+    <string name="message_official_music_search" formatted="false">"官方音乐搜索"</string>
+    <string name="message_official_music_search_en" formatted="false">"Official music search"</string>
+    <string name="message_sabc_isizulu_radio_music_and_talk_external_list" formatted="false">"SABC 祖鲁语广播 · 音乐及节目 · 外部收听"</string>
+    <string name="message_sabc_isizulu_radio_music_and_talk_external_list_en" formatted="false">"SABC isiZulu radio · Music and talk · External listening"</string>
+    <string name="message_discover_playable_maskandi_tracks" formatted="false">"探索 Maskandi 可播放曲目"</string>
+    <string name="message_discover_playable_maskandi_tracks_en" formatted="false">"Discover playable Maskandi tracks"</string>
+    <string name="message_keyword_candidates_not_verified_language_labels" formatted="false">"关键词候选，不是语言认证"</string>
+    <string name="message_keyword_candidates_not_verified_language_labels_en" formatted="false">"Keyword candidates, not verified language labels"</string>
+    <string name="message_playlists_may_contain_multiple_languages_keywor" formatted="false">"歌单可能含多语歌曲。尚无可靠逐曲语言标签，不将关键词结果标记为已验证语言。"</string>
+    <string name="message_playlists_may_contain_multiple_languages_keywor_en" formatted="false">"Playlists may contain multiple languages. Keyword matches are not verified song-language labels."</string>
+    <string name="message_search_candidates_by_language_keyword" formatted="false">"按语言关键词搜索候选歌曲"</string>
+    <string name="message_search_candidates_by_language_keyword_en" formatted="false">"Search candidates by language keyword"</string>
+    <string name="message_browse_south_african_music" formatted="false">"浏览南非官方音乐专区"</string>
+    <string name="message_browse_south_african_music_en" formatted="false">"Browse South African music"</string>
+    <string name="message_loading_apple_music_chart" formatted="false">" · 正在加载 Apple Music 榜单…"</string>
+    <string name="message_loading_apple_music_chart_en" formatted="false">" · Loading Apple Music chart…"</string>
+    <string name="message_open_official_chart_external" formatted="false">"打开官方音乐榜（外部）"</string>
+    <string name="message_open_official_chart_external_en" formatted="false">"Open official chart (external)"</string>
+    <string name="message_chinese_music_artists_and_albums" formatted="false">"华语歌手与专辑"</string>
+    <string name="message_chinese_music_artists_and_albums_en" formatted="false">"Chinese music artists and albums"</string>
+    <string name="message_andy_lau" formatted="false">"刘德华"</string>
+    <string name="message_andy_lau_en" formatted="false">"Andy Lau"</string>
+    <string name="message_jacky_cheung" formatted="false">"张学友"</string>
+    <string name="message_jacky_cheung_en" formatted="false">"Jacky Cheung"</string>
+    <string name="message_local_radio" formatted="false">"收听本地电台"</string>
+    <string name="message_local_radio_en" formatted="false">"Local radio"</string>
+    <string name="message_cached_not_current" formatted="false">" · 历史缓存"</string>
+    <string name="message_cached_not_current_en" formatted="false">" · Cached, not current"</string>
+    <string name="message_chart_metadata_full_playback_depends_on_access" formatted="false">"榜单资料，非全部用户统计；完整播放取决于授权。"</string>
+    <string name="message_chart_metadata_full_playback_depends_on_access_en" formatted="false">"Chart metadata; full playback depends on access."</string>
+    <string name="message_find_playable_tracks" formatted="false">"查找可播放歌曲"</string>
+    <string name="message_find_playable_tracks_en" formatted="false">"Find playable tracks"</string>
+    <string name="message_official_playback" formatted="false">"官方播放"</string>
+    <string name="message_official_playback_en" formatted="false">"Official playback"</string>
+    <string name="message_official_chart_unavailable" formatted="false">" · 官方榜单暂不可用"</string>
+    <string name="message_official_chart_unavailable_en" formatted="false">" · Official chart unavailable"</string>
+    <string name="message_retry_chart" formatted="false">"重新加载榜单"</string>
+    <string name="message_retry_chart_en" formatted="false">"Retry chart"</string>
+    <string name="message_network_error_or_unavailable_country" formatted="false">"网络失败或该地区未提供数据"</string>
+    <string name="message_network_error_or_unavailable_country_en" formatted="false">"Network error or unavailable country"</string>
+    <string name="message_discover_other_music" formatted="false">"探索其他音乐"</string>
+    <string name="message_discover_other_music_en" formatted="false">"Discover other music"</string>
+    <string name="message_separate_source_not_this_country_chart" formatted="false">"独立来源 · 不冒充此地区榜单"</string>
+    <string name="message_separate_source_not_this_country_chart_en" formatted="false">"Separate source · not this country chart"</string>
+    <string name="message_change_region" formatted="false">"切换地区"</string>
+    <string name="message_change_region_en" formatted="false">"Change region"</string>
+    <string name="message_loading_audius_trending" formatted="false">"正在加载 Audius 热门歌曲…"</string>
+    <string name="message_loading_audius_trending_en" formatted="false">"Loading Audius trending…"</string>
+    <string name="message_audius_trending_2" formatted="false">"Audius 热门歌曲 · "</string>
+    <string name="message_audius_trending_2_en" formatted="false">"Audius trending · "</string>
+    <string name="message_tracks_not_a_chinese_chart" formatted="false">" 首（非华语排行榜）"</string>
+    <string name="message_tracks_not_a_chinese_chart_en" formatted="false">" tracks (not a Chinese chart)"</string>
+    <string name="message_trending_unavailable" formatted="false">"热门加载失败"</string>
+    <string name="message_trending_unavailable_en" formatted="false">"Trending unavailable"</string>
+    <string name="message_artist_search" formatted="false">"歌手搜索"</string>
+    <string name="message_artist_search_en" formatted="false">"Artist search"</string>
+    <string name="message_searching_musicbrainz_artists" formatted="false">"正在查询 MusicBrainz 歌手资料…"</string>
+    <string name="message_searching_musicbrainz_artists_en" formatted="false">"Searching MusicBrainz artists…"</string>
+    <string name="message_artists_2" formatted="false">"歌手资料 · "</string>
+    <string name="message_artists_2_en" formatted="false">"Artists · "</string>
+    <string name="message_results_metadata_only" formatted="false">" 项（资料不等于可播放音源）"</string>
+    <string name="message_results_metadata_only_en" formatted="false">" results (metadata only)"</string>
+    <string name="message_view_albums" formatted="false">"查看专辑"</string>
+    <string name="message_view_albums_en" formatted="false">"View albums"</string>
+    <string name="message_recordings" formatted="false">"全部歌曲"</string>
+    <string name="message_recordings_en" formatted="false">"Recordings"</string>
+    <string name="message_artist_details" formatted="false">"歌手资料"</string>
+    <string name="message_artist_details_en" formatted="false">"Artist details"</string>
+    <string name="message_loading" formatted="false">"正在加载 "</string>
+    <string name="message_loading_en" formatted="false">"Loading "</string>
+    <string name="message_albums_3" formatted="false">" 的专辑资料…"</string>
+    <string name="message_albums_3_en" formatted="false">" albums…"</string>
+    <string name="message_albums_page" formatted="false">" · 专辑资料（第 "</string>
+    <string name="message_albums_page_en" formatted="false">" · Albums (page "</string>
+    <string name="message_playback_not_guaranteed" formatted="false">" 页，不保证有播放音源）"</string>
+    <string name="message_playback_not_guaranteed_en" formatted="false">", playback not guaranteed)"</string>
+    <string name="message_view_track_details" formatted="false">"查看曲目资料"</string>
+    <string name="message_view_track_details_en" formatted="false">"View track details"</string>
+    <string name="message_find_playable_songs" formatted="false">"查找可播放歌曲"</string>
+    <string name="message_find_playable_songs_en" formatted="false">"Find playable songs"</string>
+    <string name="message_album_lookup_failed_try_again" formatted="false">"专辑资料查询失败，请重试"</string>
+    <string name="message_album_lookup_failed_try_again_en" formatted="false">"Album lookup failed; try again"</string>
+    <string name="message_open" formatted="false">"打开"</string>
+    <string name="message_open_en" formatted="false">"Open"</string>
+    <string name="message_source_denied_access_authorization_or_regional" formatted="false">"来源拒绝访问（可能需授权或存在地区限制）"</string>
+    <string name="message_source_denied_access_authorization_or_regional_en" formatted="false">"Source denied access (authorization or regional restriction possible)"</string>
+    <string name="message_source_reports_a_legal_or_regional_restriction" formatted="false">"来源报告法律或地区限制"</string>
+    <string name="message_source_reports_a_legal_or_regional_restriction_en" formatted="false">"Source reports a legal or regional restriction"</string>
+    <string name="message_audio_link_expired_or_missing" formatted="false">"链接已失效"</string>
+    <string name="message_audio_link_expired_or_missing_en" formatted="false">"Audio link expired or missing"</string>
+    <string name="message_source_is_rate_limiting_requests" formatted="false">"音源请求过多，请稍后重试"</string>
+    <string name="message_source_is_rate_limiting_requests_en" formatted="false">"Source is rate limiting requests"</string>
+    <string name="message_unencrypted_http_blocked" formatted="false">"已阻止 HTTP 明文流"</string>
+    <string name="message_unencrypted_http_blocked_en" formatted="false">"Unencrypted HTTP blocked"</string>
+    <string name="message_source_connection_timed_out" formatted="false">"连接音源超时"</string>
+    <string name="message_source_connection_timed_out_en" formatted="false">"Source connection timed out"</string>
+    <string name="message_could_not_connect_to_source" formatted="false">"无法连接音源"</string>
+    <string name="message_could_not_connect_to_source_en" formatted="false">"Could not connect to source"</string>
+    <string name="message_no_permission_to_read_audio" formatted="false">"没有读取音频的权限"</string>
+    <string name="message_no_permission_to_read_audio_en" formatted="false">"No permission to read audio"</string>
+    <string name="message_switched_source" formatted="false">"已换源"</string>
+    <string name="message_switched_source_en" formatted="false">"Switched source"</string>
+    <string name="message_saved_to_favorites" formatted="false">"已收藏"</string>
+    <string name="message_saved_to_favorites_en" formatted="false">"Saved to favorites"</string>
+    <string name="message_add_to_playlist" formatted="false">"加入歌单"</string>
+    <string name="message_add_to_playlist_en" formatted="false">"Add to playlist"</string>
+    <string name="message_remove_from_list" formatted="false">"从此列表移除"</string>
+    <string name="message_remove_from_list_en" formatted="false">"Remove from list"</string>
+    <string name="message_source_and_rights" formatted="false">"来源及授权"</string>
+    <string name="message_source_and_rights_en" formatted="false">"Source and rights"</string>
+    <string name="message_original_page" formatted="false">"原始页面"</string>
+    <string name="message_original_page_en" formatted="false">"Original page"</string>
+    <string name="message_download_original" formatted="false">"下载原始文件"</string>
+    <string name="message_download_original_en" formatted="false">"Download original"</string>
+    <string name="message_retain_attribution_and_license_notices_when_sha" formatted="false">"\n再次分享时，请保留来源及许可证要求的署名。"</string>
+    <string name="message_retain_attribution_and_license_notices_when_sha_en" formatted="false">"\nRetain attribution and license notices when sharing."</string>
+    <string name="message_view_source" formatted="false">"查看来源"</string>
+    <string name="message_view_source_en" formatted="false">"View source"</string>
+    <string name="message_download" formatted="false">"下载"</string>
+    <string name="message_download_en" formatted="false">"Download"</string>
+    <string name="message_library" formatted="false">"音乐库"</string>
+    <string name="message_library_en" formatted="false">"Library"</string>
+    <string name="message_added_to_playlist" formatted="false">"已加入歌单"</string>
+    <string name="message_added_to_playlist_en" formatted="false">"Added to playlist"</string>
+    <string name="message_playlist_name" formatted="false">"歌单名称"</string>
+    <string name="message_playlist_name_en" formatted="false">"Playlist name"</string>
+    <string name="message_create" formatted="false">"创建"</string>
+    <string name="message_create_en" formatted="false">"Create"</string>
+    <string name="message_use_a_nonempty_unique_name" formatted="false">"请使用非空且未重复的名称"</string>
+    <string name="message_use_a_nonempty_unique_name_en" formatted="false">"Use a nonempty, unique name"</string>
+    <string name="message_you_can_also_use_open_file" formatted="false">"也可用「打开文件」选择音乐"</string>
+    <string name="message_you_can_also_use_open_file_en" formatted="false">"You can also use Open file"</string>
+    <string name="message_scanning_local_music" formatted="false">"正在扫描手机音乐…"</string>
+    <string name="message_scanning_local_music_en" formatted="false">"Scanning local music…"</string>
+    <string name="message_local_music" formatted="false">"本地音乐"</string>
+    <string name="message_local_music_en" formatted="false">"Local music"</string>
+    <string name="message_scan_failed_use_open_file" formatted="false">"扫描失败，可用「打开文件」选择音乐"</string>
+    <string name="message_scan_failed_use_open_file_en" formatted="false">"Scan failed; use Open file"</string>
+    <string name="message_local" formatted="false">"本地"</string>
+    <string name="message_local_en" formatted="false">"Local"</string>
+    <string name="message_this_file_only_permits_temporary_playback" formatted="false">"此文件来源只允许临时播放"</string>
+    <string name="message_this_file_only_permits_temporary_playback_en" formatted="false">"This file only permits temporary playback"</string>
+    <string name="message_lyrics_attached" formatted="false">"已关联歌词"</string>
+    <string name="message_lyrics_attached_en" formatted="false">"Lyrics attached"</string>
+    <string name="message_unable_to_read_lyrics" formatted="false">"歌词读取失败"</string>
+    <string name="message_unable_to_read_lyrics_en" formatted="false">"Unable to read lyrics"</string>
+    <string name="message_play_a_song_first" formatted="false">"请先播放歌曲"</string>
+    <string name="message_play_a_song_first_en" formatted="false">"Play a song first"</string>
+    <string name="message_import_authorized_utf_8_lrc_txt_lyrics" formatted="false">"导入你有权使用的 UTF-8 LRC / TXT 歌词。"</string>
+    <string name="message_import_authorized_utf_8_lrc_txt_lyrics_en" formatted="false">"Import authorized UTF-8 LRC / TXT lyrics."</string>
+    <string name="message_import_lyrics" formatted="false">"导入歌词"</string>
+    <string name="message_import_lyrics_en" formatted="false">"Import lyrics"</string>
+    <string name="message_downloads_3" formatted="false">"下载进度"</string>
+    <string name="message_downloads_3_en" formatted="false">"Downloads"</string>
+    <string name="message_check_updates" formatted="false">"检查更新"</string>
+    <string name="message_check_updates_en" formatted="false">"Check updates"</string>
+    <string name="message_download_started" formatted="false">"已开始下载"</string>
+    <string name="message_download_started_en" formatted="false">"Download started"</string>
+    <string name="message_unable_to_start_download" formatted="false">"无法开始下载："</string>
+    <string name="message_unable_to_start_download_en" formatted="false">"Unable to start download: "</string>
+    <string name="message_no_downloads_this_session_completed_files_are_i" formatted="false">"本次打开应用后还没有下载。已完成的文件在 Downloads。"</string>
+    <string name="message_no_downloads_this_session_completed_files_are_i_en" formatted="false">"No downloads this session. Completed files are in Downloads."</string>
+    <string name="message_complete" formatted="false">"已完成"</string>
+    <string name="message_complete_en" formatted="false">"Complete"</string>
+    <string name="message_failed" formatted="false">"失败 · "</string>
+    <string name="message_failed_en" formatted="false">"Failed · "</string>
+    <string name="message_downloading" formatted="false">"下载中"</string>
+    <string name="message_downloading_en" formatted="false">"Downloading"</string>
+    <string name="message_waiting" formatted="false">"等待中"</string>
+    <string name="message_waiting_en" formatted="false">"Waiting"</string>
+    <string name="message_unable_to_open_page" formatted="false">"无法打开网页"</string>
+    <string name="message_unable_to_open_page_en" formatted="false">"Unable to open page"</string>
+</resources>

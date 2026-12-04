@@ -41,6 +41,17 @@ public final class Track {
         return LICENSES.contains(license) && https(licenseUrl) && https(page) && https(audio);
     }
 
+    enum Kind { FULL, EXTERNAL, LIVE, LOCAL }
+
+    Kind kind() {
+        if (audio.isEmpty()) return Kind.EXTERNAL;
+        if (source.equals("Radio Paradise") || source.equals("Radio Browser")
+                || source.equals("Personal radio")) return Kind.LIVE;
+        return audio.startsWith("content:") ? Kind.LOCAL : Kind.FULL;
+    }
+
+    boolean playable() { return https(audio) || audio.startsWith("content:"); }
+
     public boolean canDownload() {
         return https(download) && https(page) && (source.equals("Wikimedia Commons") || eligible());
     }

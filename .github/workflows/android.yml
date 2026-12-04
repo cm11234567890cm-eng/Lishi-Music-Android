@@ -2,7 +2,7 @@ name: Android build and source checks
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, dev/global-music-audit]
   pull_request:
 permissions:
   contents: read
@@ -31,21 +31,22 @@ jobs:
       - name: Build and lint
         run: |
           sdkmanager 'platforms;android-35' 'build-tools;34.0.0'
-          gradle --no-daemon :app:assembleDebug :app:lintDebug
-      - name: Verify APK and generate checksum
+          gradle --no-daemon :app:assembleRelease :app:lintRelease
+      - name: Verify release build configuration
         run: |
-          mkdir -p out
-          cp app/build/outputs/apk/debug/app-debug.apk out/Global-Music-Android-0.4.0-alpha.apk
-          cd out
-          "${ANDROID_HOME}/build-tools/34.0.0/apksigner" verify --verbose Global-Music-Android-0.4.0-alpha.apk
-          sha256sum Global-Music-Android-0.4.0-alpha.apk | tee SHA256SUMS.txt
+          set -euo pipefail
+          tool="$ANDROID_HOME/build-tools/34.0.0/aapt"
+          "$tool" dump badging app/build/outputs/apk/release/app-release-unsigned.apk > release-manifest.txt
+          ! grep -q application-debuggable release-manifest.txt
+          sha256sum app/build/outputs/apk/release/app-release-unsigned.apk > unsigned-release-sha256.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: android-build-evidence
           path: |
-            out/
-            app/build/reports/lint-results-debug.*
+            release-manifest.txt
+            unsigned-release-sha256.txt
+            app/build/reports/lint-results-release.*
           if-no-files-found: warn
   music-sources:
     runs-on: ubuntu-latest

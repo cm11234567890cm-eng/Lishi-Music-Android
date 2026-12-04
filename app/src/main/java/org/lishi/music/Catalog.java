@@ -17,18 +17,22 @@ final class Catalog {
     private static final String AUDIUS_BASE = "https://api.audius.co/v1/";
 
     enum Source {
-        AUDIUS("Audius"), AUDIUS_ALBUMS("Audius 专辑"), COMMONS("Wikimedia Commons"), OPENVERSE("Openverse"), ARCHIVE("Internet Archive");
+        AUDIUS("Audius"), AUDIUS_ALBUMS("Audius 专辑"), COMMONS("Wikimedia Commons"), OPENVERSE("Openverse"), ARCHIVE("Internet Archive"), STORE("iTunes Store");
 
         final String label;
         Source(String label) { this.label = label; }
 
-        List<Track> search(String query) throws Exception {
+        List<Track> search(String query) throws Exception { return search(query, 0, "za"); }
+
+        List<Track> search(String query, int page, String region) throws Exception {
+            if (page < 0 || page > 4) throw new IOException("Page out of range");
             return switch (this) {
-                case AUDIUS -> audius(query);
-                case AUDIUS_ALBUMS -> audiusAlbums(query);
-                case COMMONS -> commons(query);
-                case OPENVERSE -> openverse(query);
-                case ARCHIVE -> PublicSources.archive(query);
+                case AUDIUS -> audius(query, page);
+                case AUDIUS_ALBUMS -> page == 0 ? audiusAlbums(query) : java.util.Collections.emptyList();
+                case COMMONS -> commons(query, page);
+                case OPENVERSE -> openverse(query, page);
+                case ARCHIVE -> PublicSources.archive(query, page);
+                case STORE -> page == 0 ? storeSongs(query, region) : java.util.Collections.emptyList();
             };
         }
     }
@@ -49,19 +53,23 @@ final class Catalog {
         try {
             int code = connection.getResponseCode();
             if (code != 200) throw new IOException("HTTP " + code);
-            ByteArrayOutputStream output = new ByteArrayOutputStream();
             try (InputStream input = connection.getInputStream()) {
-                byte[] chunk = new byte[8192];
-                int count;
-                while ((count = input.read(chunk)) != -1) {
-                    if (output.size() + count > 2_000_000) throw new IOException("响应过大");
-                    output.write(chunk, 0, count);
-                }
+                return new String(readBounded(input, 2_000_000), StandardCharsets.UTF_8);
             }
-            return new String(output.toByteArray(), StandardCharsets.UTF_8);
         } finally {
             connection.disconnect();
         }
+    }
+
+    static byte[] readBounded(InputStream input, int limit) throws IOException {
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        byte[] chunk = new byte[8192];
+        int count;
+        while ((count = input.read(chunk)) != -1) {
+            if (output.size() + count > limit) throw new IOException("Response exceeds byte limit");
+            output.write(chunk, 0, count);
+        }
+        return output.toByteArray();
     }
 
     private static String encode(String value) throws Exception {
@@ -69,16 +77,33 @@ final class Catalog {
     }
 
     // Bounded pagination: do not present fuzzy, unrelated matches as music results.
-    private static List<Track> audius(String query) throws Exception {
+    private static List<Track> audius(String query, int page) throws Exception {
         ArrayList<Track> result = new ArrayList<>();
-        for (int offset = 0; offset < 60; offset += 20) {
-            JSONArray rows = json(AUDIUS_BASE + "tracks/search?limit=20&offset=" + offset
-                    + "&query=" + encode(query)).getJSONArray("data");
-            for (Track track : audiusTracks(rows, "")) {
-                if (SearchMatch.matches(query, track.title, track.creator, track.album)
-                        && result.stream().noneMatch(t -> t.audio.equals(track.audio))) result.add(track);
-            }
-            if (rows.length() < 20) break;
+        String term = SearchMatch.lookupTerm(query);
+        JSONArray rows = json(AUDIUS_BASE + "tracks/search?limit=40&offset=" + (page * 40)
+                + "&query=" + encode(term)).getJSONArray("data");
+        for (Track track : audiusTracks(rows, "")) {
+            if (SearchMatch.matches(query, track.title, track.creator, track.album)) result.add(track);
+        }
+        return result;
+    }
+
+    private static List<Track> storeSongs(String query, String region) throws Exception {
+        if (!region.matches("[a-z]{2}")) throw new IOException("Invalid storefront");
+        String term = SearchMatch.lookupTerm(query);
+        JSONArray rows = json("https://itunes.apple.com/search?media=music&entity=song&limit=50&country="
+                + region + "&term=" + encode(term)
+                + (SearchMatch.artistQuery(query) ? "&attribute=artistTerm" : "")).getJSONArray("results");
+        ArrayList<Track> result = new ArrayList<>();
+        for (int i = 0; i < rows.length(); i++) {
+            JSONObject song = rows.optJSONObject(i);
+            if (song == null) continue;
+            String artist = song.optString("artistName"), title = song.optString("trackName");
+            String album = song.optString("collectionName"), page = song.optString("trackViewUrl");
+            if (title.isEmpty() || !Track.https(page)
+                    || !java.net.URI.create(page).getHost().matches("(music|itunes)\\.apple\\.com")
+                    || !SearchMatch.matches(query, title, artist, album)) continue;
+            result.add(new Track(title, artist, "iTunes Store", "", "", "", page, album, "", ""));
         }
         return result;
     }
@@ -175,6 +200,12 @@ final class Catalog {
                 .getJSONArray("artists");
     }
 
+    static JSONArray releaseGroups(String term) throws Exception {
+        String clean = term.replaceAll("[^\\p{L}\\p{N} ]", " ").trim();
+        return metadata("https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=30&query="
+                + encode("releasegroup:\"" + clean + "\"")).getJSONArray("release-groups");
+    }
+
     static JSONArray artistAlbums(String id, int offset) throws Exception {
         if (!id.matches("[0-9a-fA-F-]{36}")) throw new IOException("无效歌手编号");
         return metadata("https://musicbrainz.org/ws/2/release-group?fmt=json&limit=50&offset="
@@ -204,9 +235,9 @@ final class Catalog {
         return result;
     }
 
-    private static List<Track> commons(String query) throws Exception {
+    private static List<Track> commons(String query, int page) throws Exception {
         String address = "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2"
-                + "&generator=search&gsrnamespace=6&gsrlimit=15&prop=imageinfo"
+                + "&generator=search&gsrnamespace=6&gsrlimit=40&gsroffset=" + (page * 40) + "&prop=imageinfo"
                 + "&iiprop=url%7Cmime%7Cextmetadata&iiextmetadatafilter=LicenseShortName%7CLicenseUrl%7CArtist"
                 + "&gsrsearch=" + encode(query + " filetype:audio");
         JSONObject found = json(address).optJSONObject("query");
@@ -244,8 +275,8 @@ final class Catalog {
         return entry == null ? "" : entry.optString("value");
     }
 
-    private static List<Track> openverse(String query) throws Exception {
-        JSONArray rows = json("https://api.openverse.org/v1/audio/?category=music&page_size=15&q="
+    private static List<Track> openverse(String query, int page) throws Exception {
+        JSONArray rows = json("https://api.openverse.org/v1/audio/?category=music&page_size=40&page=" + (page + 1) + "&q="
                 + encode(query)).getJSONArray("results");
         ArrayList<Track> result = new ArrayList<>();
         for (int i = 0; i < rows.length(); i++) {

@@ -46,7 +46,7 @@ import java.util.concurrent.Executors;
 public final class MainActivity extends Activity {
     private static final int OPEN_AUDIO = 21, OPEN_LYRICS = 22, AUDIO_PERMISSION = 23;
     private static final String RELEASES = "https://github.com/cm11234567890cm-eng/Lishi-Music-Android/releases";
-    private final ExecutorService worker = Executors.newFixedThreadPool(4);
+    private final ExecutorService worker = Executors.newFixedThreadPool(7);
     private final ExecutorService artworkWorker = Executors.newSingleThreadExecutor();
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final ArrayList<Track> shown = new ArrayList<>();
@@ -55,6 +55,18 @@ public final class MainActivity extends Activity {
     private ListenableFuture<MediaController> controllerFuture;
     private MediaController controller;
     private LibraryStore library;
+    private DirectoryConfig directory;
+    private String currentScreen = "home";
+    private android.app.Dialog playerDialog;
+    private LinearLayout searchFooter;
+    private String searchWord = "", searchArtist = "";
+    private int searchPage, searchTab;
+    private final List<Track> searchCandidates = new ArrayList<>();
+    private final List<Track> playbackAlternates = new ArrayList<>();
+    private final java.util.Map<String, List<Track>> songCache = new java.util.LinkedHashMap<>();
+    private final java.util.Set<String> failedStreams = new java.util.HashSet<>();
+    private String retryTrace = "";
+    private List<Track> trendingCache = java.util.Collections.emptyList();
     private EditText query;
     private TextView status, now;
     private ImageView artwork;
@@ -72,20 +84,31 @@ public final class MainActivity extends Activity {
     }
     private void chooseLanguage() {
         String[] labels = {"简体中文", "English"};
-        new AlertDialog.Builder(this).setTitle(tr("界面语言", "App language"))
+        new AlertDialog.Builder(this).setTitle(word(R.string.message_app_language, R.string.message_app_language_en))
                 .setSingleChoiceItems(labels, english ? 1 : 0, (dialog, index) -> {
                     settings().edit().putBoolean("english", index == 1).apply();
                     dialog.dismiss();
                     recreate();
-                }).setNegativeButton(tr("取消", "Cancel"), null).show();
+                }).setNegativeButton(word(R.string.message_cancel, R.string.message_cancel_en), null).show();
     }
 
     @Override public void onCreate(Bundle saved) {
-        setTheme(android.R.style.Theme_Material_NoActionBar);
+        boolean light = getSharedPreferences("global_music_settings", MODE_PRIVATE)
+                .getString("theme", "system").equals("light");
+        String theme = getSharedPreferences("global_music_settings", MODE_PRIVATE).getString("theme", "system");
+        if (theme.equals("system")) light = (getResources().getConfiguration().uiMode
+                & android.content.res.Configuration.UI_MODE_NIGHT_MASK) != android.content.res.Configuration.UI_MODE_NIGHT_YES;
+        setTheme(light ? android.R.style.Theme_Material_Light_NoActionBar : android.R.style.Theme_Material_NoActionBar);
+        if (light) {
+            BG = 0xfffaf7f2; SURFACE = 0xfff0e8dc; INK = 0xff241920;
+            MUTED = 0xff62535d; GOLD = 0xff735018; WINE = 0xffeed9df;
+        }
         super.onCreate(saved);
         english = settings().getBoolean("english", !java.util.Locale.getDefault().getLanguage().equals("zh"));
         region = settings().getString("region", "za");
         library = new LibraryStore(this);
+        directory = new DirectoryConfig(this);
+        worker.execute(directory::refresh);
         if (saved != null) lyricTarget = saved.getString("lyricTarget", "");
         getWindow().setStatusBarColor(BG);
         getWindow().setNavigationBarColor(BG);
@@ -101,12 +124,11 @@ public final class MainActivity extends Activity {
         logo.setContentDescription("Global Music");
         LinearLayout.LayoutParams logoSize = new LinearLayout.LayoutParams(dp(42),dp(42));
         logoSize.setMarginEnd(dp(8)); header.addView(logo,logoSize);
-        TextView brand = text(tr("全球音乐", "Global Music"), 23);
+        TextView brand = text(word(R.string.message_global_music, R.string.message_global_music_en), 23);
         brand.setTextColor(GOLD);
         brand.setTypeface(null, android.graphics.Typeface.BOLD);
         header.addView(brand, new LinearLayout.LayoutParams(0, -2, 1));
-        header.addView(button("中文 / EN", this::chooseLanguage));
-        header.addView(button("⚙", this::showSettings));
+
         root.addView(header);
         LinearLayout searchBar = new LinearLayout(this);
         searchBar.setGravity(android.view.Gravity.CENTER_VERTICAL);
@@ -116,7 +138,7 @@ public final class MainActivity extends Activity {
         query.setBackground(panel(SURFACE, 12));
         query.setPadding(dp(12), dp(10), dp(12), dp(10));
         query.setSingleLine(true);
-        query.setHint(tr("搜索歌曲、歌手、专辑", "Search songs, artists, albums"));
+        query.setHint(word(R.string.message_search_songs_artists_albums, R.string.message_search_songs_artists_albums_en));
         query.setImeOptions(EditorInfo.IME_ACTION_SEARCH);
         query.setOnEditorActionListener((v, action, event) -> {
             if (action != EditorInfo.IME_ACTION_SEARCH) return false;
@@ -124,7 +146,7 @@ public final class MainActivity extends Activity {
             return true;
         });
         searchBar.addView(query, new LinearLayout.LayoutParams(0, -2, 1));
-        searchBar.addView(button(tr("搜索", "Search"), this::runSearch));
+        searchBar.addView(button(word(R.string.message_search, R.string.message_search_en), this::runSearch));
         root.addView(searchBar);
         status = text("", 13);
         status.setTextColor(MUTED);
@@ -141,11 +163,11 @@ public final class MainActivity extends Activity {
         mini.setPadding(dp(8), dp(5), dp(8), dp(5));
         LinearLayout current = new LinearLayout(this);
         current.setGravity(android.view.Gravity.CENTER_VERTICAL);
-        now = text(tr("尚未播放 · 点击打开播放器", "Not playing · Open player"), 14);
+        now = text(word(R.string.message_not_playing_open_player, R.string.message_not_playing_open_player_en), 14);
         now.setMaxLines(2);
         now.setEllipsize(android.text.TextUtils.TruncateAt.END);
         artwork = new ImageView(this);
-        artwork.setContentDescription(tr("专辑封面", "Album artwork"));
+        artwork.setContentDescription(word(R.string.message_album_artwork, R.string.message_album_artwork_en));
         artwork.setVisibility(android.view.View.GONE);
         artwork.setScaleType(ImageView.ScaleType.CENTER_CROP);
         LinearLayout.LayoutParams cover = new LinearLayout.LayoutParams(dp(44), dp(44));
@@ -154,18 +176,18 @@ public final class MainActivity extends Activity {
         current.addView(now, new LinearLayout.LayoutParams(0, -2, 1));
         now.setOnClickListener(v -> showPlayer());
         artwork.setOnClickListener(v -> showPlayer());
-        toggle = button("▶", this::togglePlayback);
+        toggle = iconButton(R.drawable.control_play, word(R.string.message_play, R.string.message_play_en), this::togglePlayback);
         current.addView(toggle);
-        current.addView(button("⏭", () -> withPlayer(Player::seekToNext)));
+        current.addView(iconButton(R.drawable.control_next, word(R.string.message_next_track, R.string.message_next_track_en), () -> withPlayer(Player::seekToNext)));
         mini.addView(current);
         miniSeek = seekBar();
         mini.addView(miniSeek, new LinearLayout.LayoutParams(-1, dp(22)));
         root.addView(mini);
         // Navigation remains visible on every browsing screen.
-        addRow(root, button(tr("⌂ 首页", "⌂ Home"), this::showHome),
-                button(tr("榜单", "Charts"), this::showChartsHub),
-                button(tr("场景", "Scenes"), this::showScenes),
-                button(tr("我的", "Library"), this::showLibraryHub));
+        addRow(root, button(word(R.string.nav_home, R.string.nav_home_en), this::showHome),
+                button(word(R.string.nav_search, R.string.nav_search_en), this::showSearchLanding),
+                button(word(R.string.nav_library, R.string.nav_library_en), this::showLibraryHub),
+                button(word(R.string.nav_more, R.string.nav_more_en), this::showMoreHub));
         repeat = button("", () -> withPlayer(p -> p.setRepeatMode((p.getRepeatMode() + 1) % 3)));
         shuffle = button("", () -> withPlayer(p -> p.setShuffleModeEnabled(!p.getShuffleModeEnabled())));
         setContentView(root);
@@ -181,10 +203,21 @@ public final class MainActivity extends Activity {
         }
         connect();
         showHome();
+        if (saved != null) {
+            query.setText(saved.getString("query", ""));
+            searchTab = saved.getInt("searchTab", 0);
+            switch (saved.getString("screen", "home")) {
+                case "search" -> showSearchLanding();
+                case "library" -> showLibraryHub();
+                case "more" -> showMoreHub();
+                default -> { }
+            }
+            if (saved.getBoolean("player")) showPlayer();
+        }
         handler.post(positionTick);
     }
 
-    private static final int BG = 0xff100f15, SURFACE = 0xff211f2b, INK = 0xfff7f0e5,
+    private int BG = 0xff100f15, SURFACE = 0xff211f2b, INK = 0xfff7f0e5,
             MUTED = 0xffbdb3bb, GOLD = 0xffefc36d, WINE = 0xff572333;
     private android.widget.SeekBar miniSeek;
     private boolean miniDragging;
@@ -229,16 +262,108 @@ public final class MainActivity extends Activity {
                 if (p.getPlaybackState() == Player.STATE_IDLE) p.prepare();
                 if (p.getPlaybackState() == Player.STATE_ENDED) p.seekToDefaultPosition();
                 p.play();
-            } else toast(tr("请先选择歌曲", "Choose a track first"));
+            } else toast(word(R.string.message_choose_a_track_first, R.string.message_choose_a_track_first_en));
         });
     }
     private void runSearch() {
         ((android.view.inputmethod.InputMethodManager)getSystemService(INPUT_METHOD_SERVICE))
                 .hideSoftInputFromWindow(query.getWindowToken(), 0);
-        search();
+        switch (searchTab) {
+            case 1 -> showArtistDirectory();
+            case 2 -> showAlbumSearch();
+            case 3 -> showRadio("", "", query.getText().toString().trim());
+            default -> search();
+        }
     }
+
+    private String word(int zh, int en) { return getString(english ? en : zh); }
+
+    private void showSearchLanding() {
+        if (!query.getText().toString().trim().isEmpty()) {
+            runSearch();
+            return;
+        }
+        clearPage(word(R.string.nav_search, R.string.nav_search_en));
+        currentScreen = "search";
+        showSearchTabs();
+        query.requestFocus();
+    }
+
+    private void showSearchTabs() {
+        String[] labels = {word(R.string.message_songs, R.string.message_songs_en), word(R.string.message_artists, R.string.message_artists_en), word(R.string.message_albums, R.string.message_albums_en), word(R.string.message_radio, R.string.message_radio_en)};
+        Button[] buttons = new Button[labels.length];
+        for (int index = 0; index < labels.length; index++) {
+            int selected = index;
+            buttons[index] = button(labels[index], () -> {
+                searchTab = selected;
+                if (query.getText().toString().trim().isEmpty()) showSearchLanding();
+                else runSearch();
+            });
+            if (index == searchTab) buttons[index].setTextColor(GOLD);
+        }
+        addRow(results, buttons);
+    }
+
+    private void showAlbumSearch() {
+        clearPage(word(R.string.message_album_search, R.string.message_album_search_en));
+        currentScreen = "search";
+        showSearchTabs();
+        String term = query.getText().toString().trim();
+        int request = requestNumber;
+        worker.execute(() -> {
+            try {
+                org.json.JSONArray rows = Catalog.releaseGroups(term);
+                runOnUiThread(() -> {
+                    if (request != requestNumber || isDestroyed()) return;
+                    status.setText("MusicBrainz · " + rows.length() + word(R.string.message_album_records, R.string.message_album_records_en));
+                    for (int i = 0; i < rows.length(); i++) {
+                        org.json.JSONObject row = rows.optJSONObject(i);
+                        if (row == null) continue;
+                        String title = row.optString("title"), id = row.optString("id");
+                        tile(title, word(R.string.metadata, R.string.metadata_en),
+                            () -> showRecordings("", id, title, 0), SURFACE);
+                    }
+                });
+            } catch (Exception e) { runOnUiThread(() -> {
+                if (request == requestNumber) retryPage(e, this::showAlbumSearch);
+            }); }
+        });
+    }
+
+    private void retryPage(Exception e, Runnable retry) {
+        status.setText(word(R.string.message_load_failed, R.string.message_load_failed_en) + reason(e));
+        results.addView(button(word(R.string.message_retry, R.string.message_retry_en), retry));
+    }
+
+    private String reason(Throwable e) {
+        String value = e.getMessage();
+        return value == null ? e.getClass().getSimpleName() : value;
+    }
+
+    private void showMoreHub() {
+        clearPage(word(R.string.nav_more, R.string.nav_more_en));
+        currentScreen = "more";
+        tile(word(R.string.message_discover, R.string.message_discover_en), word(R.string.message_charts_scenes_and_languages, R.string.message_charts_scenes_and_languages_en), this::showDiscover, WINE);
+        tile(word(R.string.message_settings, R.string.message_settings_en), word(R.string.message_language_appearance_and_sources, R.string.message_language_appearance_and_sources_en), this::showSettings, SURFACE);
+        tile(word(R.string.message_downloads, R.string.message_downloads_en), "", this::showDownloads, SURFACE);
+    }
+
+    private void showDiscover() {
+        clearPage(word(R.string.message_discover, R.string.message_discover_en));
+        tile(word(R.string.message_world_charts, R.string.message_world_charts_en), word(R.string.message_external_official_platforms, R.string.message_external_official_platforms_en), this::showChartsHub, WINE);
+        tile(word(R.string.message_scenes, R.string.message_scenes_en), "", this::showScenes, SURFACE);
+        tile(word(R.string.message_languages, R.string.message_languages_en), "", () -> selectRegion("za"), SURFACE);
+        tile(word(R.string.message_artist_metadata, R.string.message_artist_metadata_en), "", this::showArtistDirectory, SURFACE);
+    }
+
+    @Override public void onBackPressed() {
+        if (currentScreen.equals("home")) super.onBackPressed();
+        else if (currentScreen.equals("detail")) showMoreHub();
+        else showHome();
+    }
+
     private void clearPage(String title) {
-        ++requestNumber; displayedGroup = ""; shown.clear(); results.removeAllViews(); status.setText(title);
+        currentScreen = "detail"; ++requestNumber; displayedGroup = ""; shown.clear(); results.removeAllViews(); status.setText(title);
     }
     private void section(String title) {
         TextView view = text(title, 20); view.setTypeface(null, android.graphics.Typeface.BOLD); results.addView(view);
@@ -256,85 +381,104 @@ public final class MainActivity extends Activity {
         card.setOnClickListener(v -> action.run());
     }
     private void showHome() {
-        clearPage(tr("发现 · 世界无界，音乐无疆", "Discover · Music without borders"));
-        tile(tr("全球音乐榜", "World charts"), tr("国家和地区 · 官方榜单", "Countries and regions · Official charts"), this::showChartsHub, WINE);
-        tile(tr("全球音乐电台","World radio"),tr("按国家和语言探索电台 · 个人收听","Explore stations by country and language · personal listening"),()->showRadio(region,""),SURFACE);
-        addRow(results, button(tr("热门歌曲", "Trending"), this::showTrending),
-                button(tr("场景音乐", "Scenes"), this::showScenes),
-                button(tr("歌手专辑", "Artists"), this::showArtistDirectory));
+        clearPage(word(R.string.nav_home, R.string.nav_home_en));
+        currentScreen = "home";
+        addRow(results, button(word(R.string.message_radio, R.string.message_radio_en), () -> showRadio(region, "")),
+                button(word(R.string.nav_library, R.string.nav_library_en), this::showLibraryHub));
         List<Track> history = library.tracks(LibraryStore.HISTORY);
         if (!history.isEmpty()) {
-            section(tr("最近播放", "Recently played"));
+            section(word(R.string.message_recently_played, R.string.message_recently_played_en));
             for (Track t : history.subList(0, Math.min(3, history.size()))) { shown.add(t); addTrackRow(t); }
         }
-        section(tr("探索可播放音乐", "Discover playable music"));
+        section(word(R.string.message_discover_playable_music, R.string.message_discover_playable_music_en));
         int request = requestNumber;
         worker.execute(() -> {
             List<Track> tracks = new ArrayList<>();
-            try { tracks = Catalog.trending(); } catch (Exception ignored) {}
+            Exception failure = null;
+            try { tracks = Catalog.trending(); } catch (Exception e) { failure = e; }
+            boolean cached = tracks.isEmpty() && !trendingCache.isEmpty();
+            if (cached) tracks = trendingCache;
+            else if (!tracks.isEmpty()) trendingCache = tracks;
+            String cause = failure == null ? "" : reason(failure);
             if (tracks.isEmpty()) {
                 try { tracks = Catalog.Source.COMMONS.search("piano"); } catch (Exception ignored) {}
             }
             List<Track> found = tracks;
             runOnUiThread(() -> {
                 if (request != requestNumber || isDestroyed()) return;
+                if (!cause.isEmpty()) status.setText(cause + (cached ? word(R.string.message_cached_results_shown, R.string.message_cached_results_shown_en) : ""));
+                if (cached) results.addView(button(word(R.string.message_retry_2, R.string.message_retry_2_en), this::showHome));
                 if (found.isEmpty()) {
-                    tile(tr("暂时无法加载在线音乐", "Online music unavailable"),
-                         tr("重试或播放手机内音乐", "Retry or play local music"), this::showHome, SURFACE);
-                    addRow(results, button(tr("扫描本地", "Scan local"), this::requestScan),
-                        button(tr("打开文件", "Open file"), this::pickAudio));
+                    tile(word(R.string.message_online_music_unavailable, R.string.message_online_music_unavailable_en),
+                         word(R.string.message_retry_or_play_local_music, R.string.message_retry_or_play_local_music_en), this::showHome, SURFACE);
+                    addRow(results, button(word(R.string.message_scan_local, R.string.message_scan_local_en), this::requestScan),
+                        button(word(R.string.message_open_file, R.string.message_open_file_en), this::pickAudio));
                 } else for (Track t : found.subList(0, Math.min(12, found.size()))) {
                     if (shown.stream().noneMatch(x -> x.audio.equals(t.audio))) { shown.add(t); addTrackRow(t); }
                 }
             });
         });
     }
-    private void showRadio(String code, String language) {
-        clearPage(tr("全球电台","World radio"));
-        section(tr("可尝试直接收听 · 官方播放器预设","Try in-app listening · official player preset"));
+    private void showRadio(String code, String language) { showRadio(code, language, ""); }
+    private void showRadio(String code, String language, String term) {
+        clearPage(word(R.string.message_world_radio, R.string.message_world_radio_en));
+        if (!term.isEmpty()) { currentScreen = "search"; showSearchTabs(); }
+        section(word(R.string.message_try_in_app_listening_official_player_preset, R.string.message_try_in_app_listening_official_player_preset_en));
         for (Track t : PublicSources.radioParadise()) {
-            tile(t.title,tr("直播 · 非商用 · FLAC 高流量 · 不可下载","Live · personal listening · high-data FLAC · no download"),
+            tile(t.title,word(R.string.message_live_personal_listening_high_data_flac_no_downl, R.string.message_live_personal_listening_high_data_flac_no_downl_en),
                 ()->playTrack(t,java.util.Collections.singletonList(t)),WINE);
         }
-        addRow(results,button(tr("全球电台","All countries"),()->showRadio("","")),
-            button(tr("当前地区","Current region"),()->showRadio(region,"")),
-            button(tr("祖鲁语电台","Zulu radio"),()->showRadio("za","zulu")));
-        addRow(results,button(tr("中国","China"),()->showRadio("cn","")),
-            button(tr("南非","South Africa"),()->showRadio("za","")),
-            button(tr("美国","USA"),()->showRadio("us","")));
-        addRow(results,button(tr("科萨语","Xhosa"),()->showRadio("za","xhosa")),
+        addRow(results,button(word(R.string.message_all_countries, R.string.message_all_countries_en),()->showRadio("","")),
+            button(word(R.string.message_current_region, R.string.message_current_region_en),()->showRadio(region,"")),
+            button(word(R.string.message_zulu_radio, R.string.message_zulu_radio_en),()->showRadio("za","zulu")));
+        addRow(results,button(word(R.string.message_china, R.string.message_china_en),()->showRadio("cn","")),
+            button(word(R.string.message_south_africa, R.string.message_south_africa_en),()->showRadio("za","")),
+            button(word(R.string.message_usa, R.string.message_usa_en),()->showRadio("us","")));
+        addRow(results,button(word(R.string.message_xhosa, R.string.message_xhosa_en),()->showRadio("za","xhosa")),
             button("Afrikaans",()->showRadio("za","afrikaans")));
-        section(tr("电台目录 · 外部官方收听","Station directory · external listening"));
-        status.setText(tr("正在获取 Radio Browser 目录","Loading Radio Browser directory"));
+        section(word(R.string.message_station_directory_external_listening, R.string.message_station_directory_external_listening_en));
+        status.setText(word(R.string.message_loading_radio_browser_directory, R.string.message_loading_radio_browser_directory_en));
         int request = requestNumber;
         worker.execute(()->{
+            String key = "radio:" + code + ":" + language + ":" + term;
+            org.json.JSONArray rows;
+            String error = "";
             try {
-                org.json.JSONArray rows=PublicSources.stations(code,language);
-                runOnUiThread(()->{
-                    if(request!=requestNumber||isDestroyed())return;
-                    int count=0;
-                    for(int i=0;i<rows.length();i++){
-                        org.json.JSONObject r=rows.optJSONObject(i);if(r==null)continue;
-                        String id=r.optString("stationuuid");
-                        if(!id.matches("[0-9a-fA-F-]{36}"))continue;
-                        String name=r.optString("name").trim();if(name.isEmpty())continue;
-                        String subtitle=r.optString("country")+" · "+r.optString("language")+" · "+r.optString("tags");
-                        tile(name,subtitle+" · "+tr("查看电台资料及收听方式","Station information and listening options"),
-                            ()->open("https://www.radio-browser.info/history/"+id),SURFACE);
-                        count++;
-                    }
-                    status.setText("Radio Browser · "+count+tr(" 个电台目录结果（不保证可播放）"," directory results (playback not guaranteed)"));
-                    if(count==0)tile(tr("没有匹配电台","No matching stations"),tr("尝试全部地区","Try all countries"),()->showRadio("",""),SURFACE);
-                });
-            }catch(Exception e){runOnUiThread(()->{if(request!=requestNumber||isDestroyed())return;
-                status.setText(tr("电台目录加载失败：","Station directory unavailable: ")+e.getClass().getSimpleName());
-                tile(tr("重新加载","Retry"),"Radio Browser",()->showRadio(code,language),SURFACE);
-            });}
+                rows = PublicSources.stations(code, language, term);
+                if (rows.length() > 0) settings().edit().putString(key, rows.toString()).apply();
+            } catch (Exception e) {
+                error = reason(e);
+                try { rows = new org.json.JSONArray(settings().getString(key, "[]")); }
+                catch (org.json.JSONException ignored) { rows = new org.json.JSONArray(); }
+            }
+            org.json.JSONArray stations = rows;
+            String cause = error;
+            runOnUiThread(() -> {
+                if (request != requestNumber || isDestroyed()) return;
+                if (!cause.isEmpty()) {
+                    status.setText(word(R.string.message_directory_unavailable, R.string.message_directory_unavailable_en) + cause
+                            + (stations.length() > 0 ? word(R.string.message_last_results_shown, R.string.message_last_results_shown_en) : ""));
+                    results.addView(button(word(R.string.message_retry, R.string.message_retry_en), () -> showRadio(code, language, term)));
+                } else status.setText("Radio Browser · " + stations.length());
+                for (int i = 0; i < stations.length(); i++) {
+                    org.json.JSONObject station = stations.optJSONObject(i);
+                    if (station == null) continue;
+                    String id = station.optString("stationuuid"), title = station.optString("name").trim();
+                    if (!id.matches("[0-9a-fA-F-]{36}") || title.isEmpty()) continue;
+                    String stream = station.optString("url_resolved");
+                    String label = stream.startsWith("http:") ? word(R.string.message_http_blocked, R.string.message_http_blocked_en) : "";
+                    tile(title, label + station.optString("country") + " · " + station.optString("language")
+                            + " · " + word(R.string.external, R.string.external_en),
+                        () -> open("https://www.radio-browser.info/history/" + id), SURFACE);
+                }
+                if (stations.length() == 0 && cause.isEmpty()) tile(word(R.string.message_no_matching_stations, R.string.message_no_matching_stations_en),
+                        word(R.string.message_try_all_countries, R.string.message_try_all_countries_en), () -> showRadio("", ""), SURFACE);
+            });
         });
     }
 
     private void showChartsHub() {
-        clearPage(tr("全球榜单 · 选择地区", "World charts · Choose region"));
+        clearPage(word(R.string.message_world_charts_choose_region, R.string.message_world_charts_choose_region_en));
         String[][] regions = {{"cn","中国","China"},{"za","南非","South Africa"},{"us","美国","USA"},
             {"gb","英国","UK"},{"jp","日本","Japan"},{"kr","韩国","South Korea"},
             {"in","印度","India"},{"br","巴西","Brazil"}};
@@ -343,46 +487,92 @@ public final class MainActivity extends Activity {
             addRow(results, button(tr(a[1],a[2]), () -> selectRegion(a[0])),
                 button(tr(b[1],b[2]), () -> selectRegion(b[0])));
         }
-        tile(tr("所有国家与地区", "All countries and regions"), tr("选择其他地区", "Choose another region"), this::chooseRegion, SURFACE);
-        tile(tr("当前地区榜单", "Current region chart"), region.toUpperCase(java.util.Locale.ROOT), () -> showCountryChart(region), WINE);
-        tile(tr("Audius 热门音乐", "Audius trending"), tr("独立的可播放音乐来源，不是国家榜单", "Separate playable source, not a national chart"), this::showTrending, SURFACE);
+        tile(word(R.string.message_all_countries_and_regions, R.string.message_all_countries_and_regions_en), word(R.string.message_choose_another_region, R.string.message_choose_another_region_en), this::chooseRegion, SURFACE);
+        tile(word(R.string.message_current_region_chart, R.string.message_current_region_chart_en), region.toUpperCase(java.util.Locale.ROOT), () -> showCountryChart(region), WINE);
+        tile(word(R.string.message_audius_trending, R.string.message_audius_trending_en), word(R.string.message_separate_playable_source_not_a_national_chart, R.string.message_separate_playable_source_not_a_national_chart_en), this::showTrending, SURFACE);
     }
     private void selectRegion(String code) {
         region = code; settings().edit().putString("region", region).apply(); showCountryChart(region);
     }
     private void showLibraryHub() {
-        clearPage(tr("我的音乐", "My music"));
-        tile(tr("收藏", "Favorites"), library.tracks(LibraryStore.FAVORITES).size() + tr(" 首", " tracks"),
-            () -> render(tr("收藏", "Favorites"), library.tracks(LibraryStore.FAVORITES), LibraryStore.FAVORITES), WINE);
-        tile(tr("播放历史", "History"), library.tracks(LibraryStore.HISTORY).size() + tr(" 首", " tracks"),
-            () -> render(tr("播放历史", "History"), library.tracks(LibraryStore.HISTORY), LibraryStore.HISTORY), SURFACE);
-        addRow(results, button(tr("扫描本地", "Scan local"), this::requestScan), button(tr("打开文件", "Open file"), this::pickAudio));
-        addRow(results, button(tr("下载管理", "Downloads"), this::showDownloads), button(tr("新建歌单", "New playlist"), () -> newPlaylist(null)));
-        tile(tr("音源管理","Music sources"),tr("本地音乐、社区音源、全球电台","Local music, community sources, world radio"),this::showSourceCenter,SURFACE);
-        section(tr("我的歌单", "My playlists"));
-        for (String name : library.playlists()) tile(name, library.tracks(name).size() + tr(" 首", " tracks"), () -> render(name, library.tracks(name), name), SURFACE);
+        clearPage(word(R.string.message_my_music, R.string.message_my_music_en));
+        currentScreen = "library";
+        tile(word(R.string.message_favorites, R.string.message_favorites_en), library.tracks(LibraryStore.FAVORITES).size() + word(R.string.message_tracks, R.string.message_tracks_en),
+            () -> render(word(R.string.message_favorites, R.string.message_favorites_en), library.tracks(LibraryStore.FAVORITES), LibraryStore.FAVORITES), WINE);
+        tile(word(R.string.message_history, R.string.message_history_en), library.tracks(LibraryStore.HISTORY).size() + word(R.string.message_tracks, R.string.message_tracks_en),
+            () -> render(word(R.string.message_history, R.string.message_history_en), library.tracks(LibraryStore.HISTORY), LibraryStore.HISTORY), SURFACE);
+        addRow(results, button(word(R.string.message_scan_local, R.string.message_scan_local_en), this::requestScan), button(word(R.string.message_open_file, R.string.message_open_file_en), this::pickAudio));
+        addRow(results, button(word(R.string.message_downloads_2, R.string.message_downloads_2_en), this::showDownloads), button(word(R.string.message_new_playlist, R.string.message_new_playlist_en), () -> newPlaylist(null)));
+        tile(word(R.string.message_music_sources, R.string.message_music_sources_en),word(R.string.message_local_music_community_sources_world_radio, R.string.message_local_music_community_sources_world_radio_en),this::showSourceCenter,SURFACE);
+        section(word(R.string.message_my_playlists, R.string.message_my_playlists_en));
+        for (String name : library.playlists()) tile(name, library.tracks(name).size() + word(R.string.message_tracks, R.string.message_tracks_en), () -> render(name, library.tracks(name), name), SURFACE);
     }
     private void showSourceCenter() {
-        clearPage(tr("音源管理中心","Music source center"));
-        tile(tr("本地音乐","Local audio"),tr("只在本机使用","On this device"),this::pickAudio,WINE);
-        tile(tr("贡献公开音源","Contribute public sources"),tr("经审核后接入","Reviewed before integration"),this::showSourceContribution,SURFACE);
-        tile(tr("全球电台","World radio"),"Radio Browser · Radio Paradise",()->showRadio(region,""),SURFACE);
-        tile(tr("当前内置歌曲来源","Built-in music providers"),"Audius · Wikimedia Commons · Openverse · Internet Archive",()->{
-            new AlertDialog.Builder(this).setMessage(tr("只播放来源允许的内容。新增接口需审核并随版本更新。","Only permitted content is played. New providers require review and an app update.")).setPositiveButton("OK",null).show();
+        clearPage(word(R.string.message_music_source_center, R.string.message_music_source_center_en));
+        tile(word(R.string.message_local_audio, R.string.message_local_audio_en),word(R.string.message_on_this_device, R.string.message_on_this_device_en),this::pickAudio,WINE);
+        tile(word(R.string.message_add_a_personal_source, R.string.message_add_a_personal_source_en), "M3U · PLS · RSS · HTTPS", this::addPersonalSource, WINE);
+        tile(word(R.string.message_my_personal_sources, R.string.message_my_personal_sources_en), word(R.string.message_stored_on_this_device, R.string.message_stored_on_this_device_en),
+            () -> render(word(R.string.message_my_personal_sources, R.string.message_my_personal_sources_en), library.tracks(PersonalSources.GROUP), PersonalSources.GROUP), SURFACE);
+        tile(word(R.string.message_contribute_public_sources, R.string.message_contribute_public_sources_en),word(R.string.message_reviewed_before_integration, R.string.message_reviewed_before_integration_en),this::showSourceContribution,SURFACE);
+        tile(word(R.string.message_world_radio, R.string.message_world_radio_en),"Radio Browser · Radio Paradise",()->showRadio(region,""),SURFACE);
+        tile(word(R.string.message_built_in_music_providers, R.string.message_built_in_music_providers_en),"Audius · Wikimedia Commons · Openverse · Internet Archive",()->{
+            new AlertDialog.Builder(this).setMessage(word(R.string.message_only_permitted_content_is_played_new_providers, R.string.message_only_permitted_content_is_played_new_providers_en)).setPositiveButton("OK",null).show();
         },SURFACE);
-        tile(tr("报告失效或版权问题","Report unavailable source or rights issue"),tr("公开 GitHub 反馈","Public GitHub feedback"),this::showFeedback,SURFACE);
+        tile(word(R.string.message_report_unavailable_source_or_rights_issue, R.string.message_report_unavailable_source_or_rights_issue_en),word(R.string.message_public_github_feedback, R.string.message_public_github_feedback_en),this::showFeedback,SURFACE);
     }
 
     private void showSettings() {
-        clearPage(tr("设置与帮助", "Settings and help"));
-        addRow(results, button(tr("界面语言", "Language"), this::chooseLanguage), button(tr("选择地区", "Region"), this::chooseRegion));
-        addRow(results, button(tr("检查更新", "Updates"), () -> open(RELEASES)), button(tr("用户反馈", "Feedback"), this::showFeedback));
-        tile(tr("音源管理中心","Music source center"),tr("内置及社区来源","Built-in and community sources"),this::showSourceCenter,WINE);
-        tile(tr("贡献公开音源", "Contribute music sources"), tr("推荐授权平台、公开接口、电台或原创音乐", "Suggest authorized platforms, APIs, radio or original music"),
+        clearPage(word(R.string.message_settings_and_help, R.string.message_settings_and_help_en));
+        addRow(results, button(word(R.string.message_language, R.string.message_language_en), this::chooseLanguage), button(word(R.string.message_region, R.string.message_region_en), this::chooseRegion));
+        results.addView(button(word(R.string.message_appearance, R.string.message_appearance_en), this::chooseTheme));
+        addRow(results, button(word(R.string.message_updates, R.string.message_updates_en), () -> open(RELEASES)), button(word(R.string.message_feedback, R.string.message_feedback_en), this::showFeedback));
+        tile(word(R.string.message_music_source_center, R.string.message_music_source_center_en),word(R.string.message_built_in_and_community_sources, R.string.message_built_in_and_community_sources_en),this::showSourceCenter,WINE);
+        tile(word(R.string.message_contribute_music_sources, R.string.message_contribute_music_sources_en), word(R.string.message_suggest_authorized_platforms_apis_radio_or_orig, R.string.message_suggest_authorized_platforms_apis_radio_or_orig_en),
             this::showSourceContribution, WINE);
-        tile(tr("音源与授权", "Sources and rights"), "Audius · Wikimedia Commons · Openverse · Internet Archive · Radio Browser", () ->
-            new AlertDialog.Builder(this).setMessage(tr("只播放来源允许访问的内容；仅下载明确授权的文件。榜单资料不等于完整播放授权。", "Playback and downloads respect source permissions. Chart metadata is not playback authorization.")).setPositiveButton(tr("关闭", "Close"), null).show(), SURFACE);
+        tile(word(R.string.message_sources_and_rights, R.string.message_sources_and_rights_en), "Audius · Wikimedia Commons · Openverse · Internet Archive · Radio Browser", () ->
+            new AlertDialog.Builder(this).setMessage(word(R.string.message_playback_and_downloads_respect_source_permissio, R.string.message_playback_and_downloads_respect_source_permissio_en)).setPositiveButton(word(R.string.message_close, R.string.message_close_en), null).show(), SURFACE);
     }
+    private void chooseTheme() {
+        String[] values = {"system", "light", "dark"};
+        new AlertDialog.Builder(this).setTitle(word(R.string.message_appearance_2, R.string.message_appearance_2_en))
+            .setItems(new String[]{word(R.string.message_system, R.string.message_system_en), word(R.string.message_light, R.string.message_light_en), word(R.string.message_dark, R.string.message_dark_en)}, (dialog, index) -> {
+                settings().edit().putString("theme", values[index]).apply();
+                recreate();
+            }).show();
+    }
+
+    private void addPersonalSource() {
+        LinearLayout fields = new LinearLayout(this);
+        fields.setOrientation(LinearLayout.VERTICAL);
+        EditText title = new EditText(this), url = new EditText(this);
+        title.setHint(word(R.string.message_display_name, R.string.message_display_name_en));
+        url.setHint("https://");
+        url.setSingleLine(true);
+        url.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_VARIATION_URI);
+        android.widget.Spinner format = new android.widget.Spinner(this);
+        format.setAdapter(new android.widget.ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item,
+            new String[]{word(R.string.message_direct_audio, R.string.message_direct_audio_en), "M3U", "PLS", "Podcast RSS"}));
+        fields.addView(title); fields.addView(url); fields.addView(format);
+        new AlertDialog.Builder(this).setTitle(word(R.string.message_add_a_personal_source, R.string.message_add_a_personal_source_en))
+            .setMessage(word(R.string.message_add_https_links_you_may_use_entries_stay_on_thi, R.string.message_add_https_links_you_may_use_entries_stay_on_thi_en))
+            .setView(fields).setNegativeButton(word(R.string.message_cancel, R.string.message_cancel_en), null)
+            .setPositiveButton(word(R.string.message_import, R.string.message_import_en), (dialog, which) -> {
+                String label = title.getText().toString().trim(), address = url.getText().toString().trim();
+                PersonalSources.Format type = PersonalSources.Format.values()[format.getSelectedItemPosition()];
+                if (!Track.https(address)) { toast(word(R.string.message_enter_a_valid_https_link, R.string.message_enter_a_valid_https_link_en)); return; }
+                worker.execute(() -> {
+                    try {
+                        List<Track> tracks = PersonalSources.load(label, address, type);
+                        runOnUiThread(() -> {
+                            if (isDestroyed()) return;
+                            for (int i = tracks.size() - 1; i >= 0; i--) library.add(PersonalSources.GROUP, tracks.get(i));
+                            render(word(R.string.message_my_personal_sources, R.string.message_my_personal_sources_en), library.tracks(PersonalSources.GROUP), PersonalSources.GROUP);
+                        });
+                    } catch (Exception e) { runOnUiThread(() -> toast(reason(e))); }
+                });
+            }).show();
+    }
+
     private String clock(long ms) {
         if (ms < 0) return "--:--"; long seconds = ms/1000;
         return String.format(java.util.Locale.ROOT, "%d:%02d", seconds/60, seconds%60);
@@ -394,14 +584,19 @@ public final class MainActivity extends Activity {
         return null;
     }
     private void showQueue() {
-        if (controller == null || controller.getMediaItemCount() == 0) { toast(tr("播放队列为空", "Queue is empty")); return; }
+        if (controller == null || controller.getMediaItemCount() == 0) { toast(word(R.string.message_queue_is_empty, R.string.message_queue_is_empty_en)); return; }
         String[] labels = new String[controller.getMediaItemCount()];
         for (int i=0;i<labels.length;i++) labels[i] = String.valueOf(controller.getMediaItemAt(i).mediaMetadata.title);
-        new AlertDialog.Builder(this).setTitle(tr("播放队列", "Play queue")).setSingleChoiceItems(labels, controller.getCurrentMediaItemIndex(), (d,i) -> {
+        new AlertDialog.Builder(this).setTitle(word(R.string.message_play_queue, R.string.message_play_queue_en)).setSingleChoiceItems(labels, controller.getCurrentMediaItemIndex(), (d,i) -> {
             controller.seekToDefaultPosition(i); controller.prepare(); controller.play(); d.dismiss();
-        }).setNegativeButton(tr("关闭", "Close"), null).show();
+        }).setNegativeButton(word(R.string.message_close, R.string.message_close_en), null).show();
     }
+    private int getThemeDialog() {
+        return INK == 0xff241920 ? android.R.style.Theme_Material_Light_NoActionBar : android.R.style.Theme_Material_NoActionBar;
+    }
+
     private void showPlayer() {
+        if (playerDialog != null && playerDialog.isShowing()) return;
         LinearLayout page = new LinearLayout(this); page.setOrientation(LinearLayout.VERTICAL);
         page.setPadding(dp(20),dp(12),dp(20),dp(12)); page.setBackgroundColor(BG);
         ImageView large = new ImageView(this); large.setScaleType(ImageView.ScaleType.CENTER_CROP);
@@ -411,30 +606,42 @@ public final class MainActivity extends Activity {
         TextView artist = text("",15); artist.setTextColor(MUTED); page.addView(artist);
         android.widget.SeekBar progress = seekBar(); page.addView(progress);
         TextView time = text("",13); page.addView(time);
-        Button play = button("▶",this::togglePlayback);
-        addRow(page,button("⏮",()->withPlayer(Player::seekToPrevious)),play,button("⏭",()->withPlayer(Player::seekToNext)));
-        Button random = button("",()->withPlayer(p->p.setShuffleModeEnabled(!p.getShuffleModeEnabled())));
-        Button loop = button("",()->withPlayer(p->p.setRepeatMode((p.getRepeatMode()+1)%3)));
-        addRow(page,random,loop,button(tr("队列","Queue"),this::showQueue));
-        addRow(page,button(tr("歌词","Lyrics"),this::showLyrics),button(tr("收藏","Favorite"),()->{
-            Track t=activeTrack(); if(t!=null){library.add(LibraryStore.FAVORITES,t);toast(tr("已收藏","Saved"));}
-        }),button(tr("更多","More"),()->{Track t=activeTrack();if(t!=null)trackOptions(t);}));
+        Button play = iconButton(R.drawable.control_play, word(R.string.message_play, R.string.message_play_en), this::togglePlayback);
+        addRow(page,iconButton(R.drawable.control_previous, word(R.string.message_previous_track, R.string.message_previous_track_en), () -> withPlayer(Player::seekToPrevious)),
+                play, iconButton(R.drawable.control_next, word(R.string.message_next_track, R.string.message_next_track_en), () -> withPlayer(Player::seekToNext)));
+        Button random = iconButton(R.drawable.control_shuffle, word(R.string.message_shuffle, R.string.message_shuffle_en), () -> withPlayer(p -> p.setShuffleModeEnabled(!p.getShuffleModeEnabled())));
+        Button loop = iconButton(R.drawable.control_repeat, word(R.string.message_repeat, R.string.message_repeat_en), () -> withPlayer(p -> p.setRepeatMode((p.getRepeatMode()+1)%3)));
+        addRow(page,random,loop,button(word(R.string.message_queue, R.string.message_queue_en),this::showQueue));
+        addRow(page,button(word(R.string.message_lyrics, R.string.message_lyrics_en),this::showLyrics),button(word(R.string.message_favorite, R.string.message_favorite_en),()->{
+            Track t=activeTrack(); if(t!=null){library.add(LibraryStore.FAVORITES,t);toast(word(R.string.message_saved, R.string.message_saved_en));}
+        }),button(word(R.string.message_more, R.string.message_more_en),()->{Track t=activeTrack();if(t!=null)trackOptions(t);}));
         ScrollView scroll = new ScrollView(this);scroll.addView(page);
-        AlertDialog dialog = new AlertDialog.Builder(this).setTitle(tr("正在播放","Now playing")).setView(scroll)
-            .setPositiveButton(tr("关闭","Close"),null).create();
+        android.app.Dialog dialog = new android.app.Dialog(this, getThemeDialog());
+        page.addView(button(word(R.string.message_back, R.string.message_back_en), dialog::dismiss), 0);
+        dialog.setContentView(scroll);
+        playerDialog = dialog;
+        dialog.setOnDismissListener(d -> { if (playerDialog == dialog) playerDialog = null; });
         dialog.show();
+        if (dialog.getWindow() != null) dialog.getWindow().setLayout(-1, -1);
         Runnable update = new Runnable(){
             @Override public void run(){
                 if(!dialog.isShowing()||isDestroyed())return;
                 MediaItem item=controller==null?null:controller.getCurrentMediaItem();
-                song.setText(item==null?tr("尚未播放","Not playing"):item.mediaMetadata.title);
+                song.setText(item==null?word(R.string.message_not_playing, R.string.message_not_playing_en):item.mediaMetadata.title);
                 artist.setText(item==null?"":item.mediaMetadata.artist);
                 if(artwork.getDrawable()!=null)large.setImageDrawable(artwork.getDrawable());
                 else large.setImageResource(org.lishi.music.R.drawable.gm_king_icon);
                 if(!Boolean.TRUE.equals(progress.getTag()))syncSeek(progress);
                 time.setText(controller==null?"--:--":clock(controller.getCurrentPosition())+" / "+clock(controller.getDuration()));
-                play.setText(controller!=null&&controller.isPlaying()?"⏸":"▶");
-                random.setText(shuffle.getText());loop.setText(repeat.getText());
+                boolean playing = controller != null && controller.isPlaying();
+                setIcon(play, playing ? R.drawable.control_pause : R.drawable.control_play,
+                        playing ? word(R.string.message_pause, R.string.message_pause_en) : word(R.string.message_play, R.string.message_play_en), true);
+                boolean randomOn = controller != null && controller.getShuffleModeEnabled();
+                int mode = controller == null ? Player.REPEAT_MODE_OFF : controller.getRepeatMode();
+                setIcon(random, R.drawable.control_shuffle, randomOn ? word(R.string.message_turn_shuffle_off, R.string.message_turn_shuffle_off_en) :
+                        word(R.string.message_turn_shuffle_on, R.string.message_turn_shuffle_on_en), randomOn);
+                setIcon(loop, mode == Player.REPEAT_MODE_ONE ? R.drawable.control_repeat_one : R.drawable.control_repeat,
+                        repeat.getText().toString(), mode != Player.REPEAT_MODE_OFF);
                 handler.postDelayed(this,350);
             }
         };update.run();
@@ -451,13 +658,13 @@ public final class MainActivity extends Activity {
                     @Override public void onEvents(Player player, Player.Events events) { updatePlayback(); }
 
                     @Override public void onPlayerError(PlaybackException error) {
-                        if (!tryAlternate()) now.setText(tr("播放失败，请检查网络或试播其他结果（", "Playback failed; check your connection (")
-                                + error.getErrorCodeName() + tr("）", ")"));
+                        String cause = playbackReason(error);
+                        if (!tryAlternate(cause)) now.setText(word(R.string.message_playback_failed, R.string.message_playback_failed_en) + cause);
                     }
                 });
                 updatePlayback();
             } catch (Exception e) {
-                now.setText(tr("播放器连接失败", "Player connection failed"));
+                now.setText(word(R.string.message_player_connection_failed, R.string.message_player_connection_failed_en));
             }
         }, getMainExecutorCompat());
     }
@@ -465,30 +672,33 @@ public final class MainActivity extends Activity {
     private java.util.concurrent.Executor getMainExecutorCompat() { return this::runOnUiThread; }
 
     private void withPlayer(java.util.function.Consumer<MediaController> action) {
-        if (controller == null) toast(tr("播放器正在连接", "Connecting player"));
+        if (controller == null) toast(word(R.string.message_connecting_player, R.string.message_connecting_player_en));
         else action.accept(controller);
     }
 
     private void updatePlayback() {
         MediaItem item = controller.getCurrentMediaItem();
-        toggle.setText(controller.isPlaying() ? "⏸" : "▶");
-        shuffle.setText(controller.getShuffleModeEnabled() ? tr("随机开", "Shuffle on") : tr("随机关", "Shuffle off"));
+        boolean playing = controller.isPlaying();
+        setIcon(toggle, playing ? R.drawable.control_pause : R.drawable.control_play,
+                playing ? word(R.string.message_pause, R.string.message_pause_en) : word(R.string.message_play, R.string.message_play_en), true);
+        shuffle.setText(controller.getShuffleModeEnabled() ? word(R.string.message_shuffle_on, R.string.message_shuffle_on_en) : word(R.string.message_shuffle_off, R.string.message_shuffle_off_en));
         repeat.setText(switch (controller.getRepeatMode()) {
-            case Player.REPEAT_MODE_ONE -> tr("单曲循环", "Repeat one");
-            case Player.REPEAT_MODE_ALL -> tr("列表循环", "Repeat all");
-            case Player.REPEAT_MODE_OFF -> tr("顺序", "In order");
-            default -> tr("顺序", "In order");
+            case Player.REPEAT_MODE_ONE -> word(R.string.message_repeat_one, R.string.message_repeat_one_en);
+            case Player.REPEAT_MODE_ALL -> word(R.string.message_repeat_all, R.string.message_repeat_all_en);
+            case Player.REPEAT_MODE_OFF -> word(R.string.message_in_order, R.string.message_in_order_en);
+            default -> word(R.string.message_in_order, R.string.message_in_order_en);
         });
         updateArtwork(item == null ? null : item.mediaMetadata.artworkUri);
         if (controller.getPlayerError() != null) return;
         if (item == null) {
-            now.setText(tr("尚未播放", "Not playing"));
+            now.setText(word(R.string.message_not_playing, R.string.message_not_playing_en));
             return;
         }
-        String state = controller.getPlaybackState() == Player.STATE_BUFFERING ? tr("载入中", "Buffering")
-                : controller.isPlaying() ? tr("正在播放", "Playing")
-                : controller.getPlaybackState() == Player.STATE_ENDED ? tr("已播完", "Finished") : tr("已暂停", "Paused");
-        now.setText(state + " · " + item.mediaMetadata.title + " · " + item.mediaMetadata.artist);
+        String state = controller.getPlaybackState() == Player.STATE_BUFFERING ? word(R.string.message_buffering, R.string.message_buffering_en)
+                : controller.isPlaying() ? word(R.string.message_playing, R.string.message_playing_en)
+                : controller.getPlaybackState() == Player.STATE_ENDED ? word(R.string.message_finished, R.string.message_finished_en) : word(R.string.message_paused, R.string.message_paused_en);
+        now.setText(state + " · " + item.mediaMetadata.title + " · " + item.mediaMetadata.artist
+                + (retryTrace.isEmpty() ? "" : "\n" + retryTrace));
         if (controller.isPlaying() && !item.mediaId.equals(recordedMedia)) {
             recordedMedia = item.mediaId;
             playbackQueue.stream().filter(t -> t.audio.equals(item.mediaId)).findFirst()
@@ -547,54 +757,96 @@ public final class MainActivity extends Activity {
     }
 
     private void search() { search(""); }
+
     private void search(String expectedArtist) {
-        String word = query.getText().toString().trim();
-        if (word.isEmpty()) { toast(tr("请输入搜索词", "Enter a search term")); return; }
-        if (word.equalsIgnoreCase("isiZulu") || word.equalsIgnoreCase("Zulu") || word.equals("祖鲁语")) { showLanguageDiscovery("isiZulu"); return; }
-        int request = ++requestNumber;
-        displayedGroup = "";
-        shown.clear();
-        results.removeAllViews();
-        if (expectedArtist.isEmpty()) addCatalogSearch(word, request);
+        String term = query.getText().toString().trim();
+        if (term.isEmpty()) { showSearchLanding(); return; }
+        clearPage(word(R.string.message_song_search, R.string.message_song_search_en));
+        currentScreen = "search";
+        searchTab = 0;
+        showSearchTabs();
+        searchWord = term;
+        searchArtist = expectedArtist;
+        searchPage = 0;
+        searchCandidates.clear();
+        addPlatforms(results, expectedArtist.isEmpty() ? term : expectedArtist + " " + term, "");
+        String key = region + "|" + term + "|" + expectedArtist;
+        List<Track> cached = songCache.get(key);
+        if (cached != null) {
+            searchCandidates.addAll(cached);
+            for (Track track : cached) showSongMatch(track);
+        }
+        searchFooter = new LinearLayout(this);
+        searchFooter.setOrientation(LinearLayout.VERTICAL);
+        results.addView(searchFooter);
+        loadSongPage(key);
+    }
+
+    private void showSongMatch(Track track) {
+        if (shown.stream().anyMatch(x -> x.kind() == track.kind() && (x.audio.equals(track.audio)
+                && !track.audio.isEmpty() || x.page.equals(track.page) && !track.page.isEmpty()
+                || SearchMatch.sameRecording(x, track)))) return;
+        shown.add(track);
+        addTrackRow(track);
+    }
+
+    private void loadSongPage(String key) {
+        int request = requestNumber, page = searchPage;
+        String term = searchWord, artist = searchArtist, storefront = region;
         Catalog.Source[] sources = Catalog.Source.values();
         pendingSources = sources.length;
-        status.setText(tr("正在搜索 ", "Searching ") + pendingSources + tr(" 项…", " sources…"));
+        searchFooter.removeAllViews();
+        status.setText(word(R.string.message_searching_sources, R.string.message_searching_sources_en));
         ArrayList<String> reports = new ArrayList<>();
         for (Catalog.Source source : sources) {
             worker.execute(() -> {
-                List<Track> tracks;
-                String report;
+                List<Track> matches = java.util.Collections.emptyList();
+                String summary;
                 try {
-                    tracks = source.search(word);
-                    report = source.label + " " + tracks.size() + tr(" 首", " tracks");
-                } catch (Exception ex) {
-                    tracks = java.util.Collections.emptyList();
-                    report = source.label + "：" + (ex.getMessage() == null ?
-                            ex.getClass().getSimpleName() : ex.getMessage());
-                }
-                List<Track> received = tracks;
-                String summary = report;
+                    matches = source.search(term, page, storefront);
+                    summary = source.label + " " + matches.size();
+                } catch (Exception ex) { summary = source.label + " · " + reason(ex); }
+                List<Track> received = matches;
+                String message = summary;
                 runOnUiThread(() -> {
                     if (request != requestNumber || isDestroyed()) return;
-                    reports.add(summary);
-                    pendingSources--;
+                    reports.add(message);
                     for (Track track : received) {
-                        if (!expectedArtist.isEmpty() && !SearchMatch.sameArtist(expectedArtist, track.creator)) continue;
-                        if (shown.stream().noneMatch(t -> t.audio.equals(track.audio))) {
-                            shown.add(track);
-                            addTrackRow(track);
-                        }
+                        if (!artist.isEmpty() && !SearchMatch.sameArtist(artist, track.creator)) continue;
+                        if (searchCandidates.stream().noneMatch(x -> x.kind() == track.kind()
+                                && (x.playable() ? x.audio.equals(track.audio) : x.page.equals(track.page))))
+                            searchCandidates.add(track);
+                        results.removeView(searchFooter);
+                        showSongMatch(track);
+                        results.addView(searchFooter);
                     }
-                    status.setText((pendingSources == 0 ? (shown.isEmpty() ? tr("没有匹配的可播放歌曲，可查歌手 / 专辑资料", "No playable matches. Browse artist or album details.") : tr("共 ", "Found ") + shown.size() + tr(" 首匹配歌曲", " matching tracks")) : tr("继续搜索中", "Searching…"))
+                    if (--pendingSources != 0) return;
+                    if (!searchCandidates.isEmpty()) {
+                        if (songCache.size() >= 8 && !songCache.containsKey(key))
+                            songCache.remove(songCache.keySet().iterator().next());
+                        songCache.put(key, new ArrayList<>(searchCandidates));
+                    }
+                    long full = shown.stream().filter(Track::playable).count();
+                    status.setText(shown.size() + word(R.string.message_results_full_tracks, R.string.message_results_full_tracks_en) + full
                             + "\n" + String.join(" · ", reports));
-                    if (pendingSources == 0 && shown.isEmpty()) {
-                        tile(tr("查看歌手与专辑资料","Browse artist and album metadata"),tr("不保证完整播放授权","Playback availability not guaranteed"),this::showArtistDirectory,SURFACE);
-                        tile(tr("重试搜索","Retry search"),word,this::runSearch,WINE);
-                        tile(tr("浏览其他可播放音乐","Discover other playable music"),tr("独立音源","Independent sources"),this::showHome,SURFACE);
-                    }
+                    if (full == 0) searchFooter.addView(text(word(R.string.message_no_licensed_in_app_match_try_the_official_platf, R.string.message_no_licensed_in_app_match_try_the_official_platf_en), 14));
+                    if (page < 4) searchFooter.addView(button(word(R.string.message_load_more, R.string.message_load_more_en), () -> {
+                        searchPage++;
+                        loadSongPage(key);
+                    }));
+                    searchFooter.addView(button(word(R.string.message_retry_this_page, R.string.message_retry_this_page_en), () -> loadSongPage(key)));
                 });
             });
         }
+    }
+
+    private void addPlatforms(LinearLayout target, String term, String applePage) {
+        String escaped = Uri.encode(term);
+        addRow(target,
+                button("Apple Music", () -> open(Track.https(applePage) ? applePage :
+                        "https://music.apple.com/" + region + "/search?term=" + escaped)),
+                button("Spotify", () -> open("https://open.spotify.com/search/" + escaped)),
+                button("YouTube Music", () -> open("https://music.youtube.com/search?q=" + escaped)));
     }
 
     private static String knownArtist(String name) {
@@ -603,41 +855,6 @@ public final class MainActivity extends Activity {
         if(java.util.Arrays.asList("张学友","張學友","jackycheung","cheunghokyau").contains(key)) return "a2cab261-63cc-4ccf-8023-6b6e8588bb62";
         if(key.equals("busimhlongo"))return "dc37528a-4dad-40c9-9cf2-e36ba326606d";
         return "";
-    }
-
-    private void addCatalogSearch(String word, int request) {
-        String id=knownArtist(word);
-        LinearLayout directory=new LinearLayout(this);
-        directory.setOrientation(LinearLayout.VERTICAL);
-        results.addView(directory);
-        TextView message=text(tr("正在查询歌曲资料…","Finding song metadata…"),13);
-        directory.addView(message);
-        if(!id.isEmpty()) {
-            addRow(directory,button(tr("全部歌曲资料","All recordings"),()->showRecordings(id,"",word,0)),
-                button(tr("历年专辑","Albums"),()->showArtistAlbums(id,word,0)));
-        }
-        worker.execute(()->{
-            try {
-                org.json.JSONArray rows=Catalog.recordings(id,"",word,0);
-                runOnUiThread(()->{
-                    if(request!=requestNumber||isDestroyed())return;
-                    message.setText(tr("MusicBrainz 歌曲资料 · 非内置音源","MusicBrainz song metadata · not in-app audio"));
-                    int count=0;
-                    for(int i=0;i<rows.length()&&count<5;i++){
-                        org.json.JSONObject r=rows.optJSONObject(i);
-                        if(r==null||r.optString("title").isEmpty())continue;
-                        if(id.isEmpty()&&!SearchMatch.normalize(r.optString("title")).contains(SearchMatch.normalize(word)))continue;
-                        addRecordingRow(directory,r,id.isEmpty()?"":word);
-                        count++;
-                    }
-                    if(count==0)message.setText(tr("暂无精确歌曲资料 · 可查看歌手","No exact recording metadata · browse artists"));
-                    addRow(directory,button(tr("更多歌曲资料","More recordings"),()->showRecordings(id,"",word,0)),
-                        button(tr("查找歌手","Find artist"),this::showArtistDirectory));
-                });
-            }catch(Exception e){runOnUiThread(()->{
-                if(request==requestNumber&&!isDestroyed())message.setText(tr("资料查询暂不可用","Metadata unavailable")+" · "+e.getClass().getSimpleName());
-            });}
-        });
     }
 
     private String recordingArtist(org.json.JSONObject r,String fallback) {
@@ -653,16 +870,16 @@ public final class MainActivity extends Activity {
 
     private void addRecordingRow(LinearLayout parent,org.json.JSONObject r,String fallback) {
         String title=r.optString("title"), artist=recordingArtist(r,fallback), id=r.optString("id");
-        TextView info=text(title+" · "+artist,16);
+        TextView info=text(title+" · "+artist+" · "+word(R.string.metadata, R.string.metadata_en),16);
         parent.addView(info);
-        addRow(parent,button(tr("查找完整音源","Find full audio"),()->{query.setText(title);search(artist);}),
-            button(tr("官方平台搜索","Search music platform"),()->open("https://music.apple.com/"+region+"/search?term="+Uri.encode(artist+" "+title))));
+        parent.addView(button(word(R.string.message_find_full_audio, R.string.message_find_full_audio_en),()->{query.setText(title);search(artist);}));
+        addPlatforms(parent, artist + " " + title, "");
         if(id.matches("[0-9a-fA-F-]{36}")) info.setOnClickListener(v->open("https://musicbrainz.org/recording/"+id));
     }
 
     private void showRecordings(String artistId,String group,String title,int offset) {
-        clearPage(title+tr(" · 歌曲资料（非播放清单）"," · Recordings (metadata only)"));
-        if(!artistId.isEmpty())results.addView(button(tr("查看专辑","Albums"),()->showArtistAlbums(artistId,title,0)));
+        clearPage(title+word(R.string.message_recordings_metadata_only, R.string.message_recordings_metadata_only_en));
+        if(!artistId.isEmpty())results.addView(button(word(R.string.message_albums_2, R.string.message_albums_2_en),()->showArtistAlbums(artistId,title,0)));
         int request=requestNumber;
         worker.execute(()->{
             try {
@@ -676,35 +893,33 @@ public final class MainActivity extends Activity {
                         if(artistId.isEmpty()&&group.isEmpty()&&!SearchMatch.normalize(r.optString("title")).contains(SearchMatch.normalize(title)))continue;
                         addRecordingRow(results,r,artistId.isEmpty()?"":title);count++;
                     }
-                    status.setText(title+" · MusicBrainz · "+count+tr(" 条资料，不保证完整播放"," records, full playback not guaranteed"));
-                    if(offset>0)results.addView(button(tr("上一页","Previous page"),()->showRecordings(artistId,group,title,offset-50)));
-                    if(rows.length()==50&&offset<10000)results.addView(button(tr("下一页","Next page"),()->showRecordings(artistId,group,title,offset+50)));
+                    status.setText(title+" · MusicBrainz · "+count+word(R.string.message_records_full_playback_not_guaranteed, R.string.message_records_full_playback_not_guaranteed_en));
+                    if(offset>0)results.addView(button(word(R.string.message_previous_page, R.string.message_previous_page_en),()->showRecordings(artistId,group,title,offset-50)));
+                    if(rows.length()==50&&offset<10000)results.addView(button(word(R.string.message_next_page, R.string.message_next_page_en),()->showRecordings(artistId,group,title,offset+50)));
                 });
-            }catch(Exception e){runOnUiThread(()->{if(request==requestNumber&&!isDestroyed())status.setText(tr("歌曲资料加载失败","Recording lookup failed")+" · "+e.getClass().getSimpleName());});}
+            }catch(Exception e){runOnUiThread(()->{if(request==requestNumber&&!isDestroyed())status.setText(word(R.string.message_recording_lookup_failed, R.string.message_recording_lookup_failed_en)+" · "+e.getClass().getSimpleName());});}
         });
     }
 
     private void showSourceContribution() {
         new AlertDialog.Builder(this)
-                .setTitle(tr("社区音源贡献", "Community music sources"))
-                .setMessage(tr("提交官网、授权说明、国家、语言与音乐分类。审核通过后才会接入；请勿公开私人链接、密码、令牌或未经授权的音乐文件。",
-                        "Submit an official source, permission evidence, country, language and genre. Sources are enabled only after review. Never post private links, credentials, tokens or unauthorized audio files."))
-                .setPositiveButton(tr("提交公开音源", "Submit public source"), (d,w) ->
+                .setTitle(word(R.string.message_community_music_sources, R.string.message_community_music_sources_en))
+                .setMessage(word(R.string.message_submit_an_official_source_permission_evidence_c, R.string.message_submit_an_official_source_permission_evidence_c_en))
+                .setPositiveButton(word(R.string.message_submit_public_source, R.string.message_submit_public_source_en), (d,w) ->
                     open("https://github.com/cm11234567890cm-eng/Lishi-Music-Android/issues/new?template=music_source.md"))
-                .setNeutralButton(tr("查看贡献说明", "Contribution guide"), (d,w) ->
+                .setNeutralButton(word(R.string.message_contribution_guide, R.string.message_contribution_guide_en), (d,w) ->
                     open("https://github.com/cm11234567890cm-eng/Lishi-Music-Android/blob/dev/v0.3-search-quality/docs/SOURCE-CONTRIBUTIONS.md"))
-                .setNegativeButton(tr("取消", "Cancel"), null).show();
+                .setNegativeButton(word(R.string.message_cancel, R.string.message_cancel_en), null).show();
     }
 
     private void showFeedback() {
-        new AlertDialog.Builder(this).setTitle(tr("全球音乐 · 用户反馈", "Global Music · Feedback"))
-                .setMessage(tr("欢迎报告错误、建议新功能、申请语言及地区音乐。GitHub Issues 为公开内容，请勿提交密码、私人资料或受版权保护的文件。",
-                        "Report bugs, suggest features, or request languages and regions. GitHub issues are public; do not include passwords, personal information or copyrighted files."))
-                .setPositiveButton(tr("提交反馈", "Submit feedback"), (d, w) ->
+        new AlertDialog.Builder(this).setTitle(word(R.string.message_global_music_feedback, R.string.message_global_music_feedback_en))
+                .setMessage(word(R.string.message_report_bugs_suggest_features_or_request_languag, R.string.message_report_bugs_suggest_features_or_request_languag_en))
+                .setPositiveButton(word(R.string.message_submit_feedback, R.string.message_submit_feedback_en), (d, w) ->
                         open("https://github.com/cm11234567890cm-eng/Lishi-Music-Android/issues/new/choose"))
-                .setNeutralButton(tr("查看已有建议", "Browse suggestions"), (d, w) ->
+                .setNeutralButton(word(R.string.message_browse_suggestions, R.string.message_browse_suggestions_en), (d, w) ->
                         open("https://github.com/cm11234567890cm-eng/Lishi-Music-Android/issues"))
-                .setNegativeButton(tr("关闭", "Close"), null).show();
+                .setNegativeButton(word(R.string.message_close, R.string.message_close_en), null).show();
     }
 
     private void showScenes() {
@@ -712,7 +927,7 @@ public final class MainActivity extends Activity {
         displayedGroup = "";
         shown.clear();
         results.removeAllViews();
-        status.setText(tr("场景音乐 · 选择使用环境", "Music for every moment · Choose an activity"));
+        status.setText(word(R.string.message_music_for_every_moment_choose_an_activity, R.string.message_music_for_every_moment_choose_an_activity_en));
         String[][] modes = {
             {"驾驶", "Driving", "road trip", "acoustic"},
             {"家庭", "Home", "acoustic", "piano"},
@@ -733,19 +948,18 @@ public final class MainActivity extends Activity {
             addRow(results, button(tr(a[0], a[1]), () -> showScene(a)),
                     button(tr(b[0], b[1]), () -> showScene(b)));
         }
-        results.addView(button(tr("返回地区榜单", "Back to regional chart"), () -> showCountryChart(region)));
     }
 
     private void saveScene(String[] mode) {
-        if(shown.isEmpty()){toast(tr("没有可保存歌曲","No tracks to save"));return;}
+        if(shown.isEmpty()){toast(word(R.string.message_no_tracks_to_save, R.string.message_no_tracks_to_save_en));return;}
         ArrayList<Track> snapshot=new ArrayList<>(shown);
         EditText name=new EditText(this);name.setSingleLine(true);name.setText(tr(mode[0],mode[1]));
-        new AlertDialog.Builder(this).setTitle(tr("保存场景歌单","Save scene playlist")).setView(name)
-            .setNegativeButton(tr("取消","Cancel"),null).setPositiveButton(tr("保存","Save"),(d,w)->{
+        new AlertDialog.Builder(this).setTitle(word(R.string.message_save_scene_playlist, R.string.message_save_scene_playlist_en)).setView(name)
+            .setNegativeButton(word(R.string.message_cancel, R.string.message_cancel_en),null).setPositiveButton(word(R.string.message_save, R.string.message_save_en),(d,w)->{
                 String n=name.getText().toString().trim();
-                if(!library.create(n)){toast(tr("名称为空或已经存在","Empty or existing name"));return;}
+                if(!library.create(n)){toast(word(R.string.message_empty_or_existing_name, R.string.message_empty_or_existing_name_en));return;}
                 for(Track t:snapshot)library.add(n,t);
-                toast(tr("已保存歌单","Playlist saved"));
+                toast(word(R.string.message_playlist_saved, R.string.message_playlist_saved_en));
             }).show();
     }
 
@@ -754,30 +968,28 @@ public final class MainActivity extends Activity {
         displayedGroup = "";
         shown.clear();
         results.removeAllViews();
-        status.setText(tr(mode[0], mode[1]) + tr(" · 场景探索", " · Scene discovery"));
-        results.addView(button(tr("返回场景", "Back to scenes"), this::showScenes));
+        status.setText(tr(mode[0], mode[1]) + word(R.string.message_scene_discovery, R.string.message_scene_discovery_en));
         if (mode[1].equals("Business") || mode[1].equals("Dining")) {
-            results.addView(text(tr("营业场所须确认公开播放许可；个人播放许可不等于商业许可。仅选择你有权公开播放的本地文件。",
-                    "Public performance requires appropriate permission. Personal listening access is not a business license. Use only local files you are authorized to play publicly."), 16));
-            results.addView(button(tr("选择已获授权的本地文件", "Choose licensed local file"), this::pickAudio));
-            results.addView(button(tr("浏览本地音乐（自行核实许可）", "Browse local music (verify rights)"), this::requestScan));
+            results.addView(text(word(R.string.message_public_performance_requires_appropriate_permiss, R.string.message_public_performance_requires_appropriate_permiss_en), 16));
+            results.addView(button(word(R.string.message_choose_licensed_local_file, R.string.message_choose_licensed_local_file_en), this::pickAudio));
+            results.addView(button(word(R.string.message_browse_local_music_verify_rights, R.string.message_browse_local_music_verify_rights_en), this::requestScan));
             return;
         }
         if (mode[1].equals("Driving")) {
-            results.addView(text(tr("请停车后选歌，驾驶中使用车载或系统媒体控件。", "Choose music while parked. Use vehicle or system media controls when driving."), 14));
-            Button play = button(tr("播放 / 暂停", "Play / pause"), () -> withPlayer(p -> {
+            results.addView(text(word(R.string.message_choose_music_while_parked_use_vehicle_or_system, R.string.message_choose_music_while_parked_use_vehicle_or_system_en), 14));
+            Button play = button(word(R.string.message_play_pause, R.string.message_play_pause_en), () -> withPlayer(p -> {
                 if (p.isPlaying()) p.pause();
                 else if (p.getMediaItemCount() > 0) p.play();
             }));
             play.setMinHeight(dp(64));
             results.addView(play);
-            Button next = button(tr("下一首", "Next"), () -> withPlayer(Player::seekToNext));
+            Button next = button(word(R.string.message_next, R.string.message_next_en), () -> withPlayer(Player::seekToNext));
             next.setMinHeight(dp(64));
             results.addView(next);
         }
         if (mode[1].equals("Children")) {
-            results.addView(text(tr("尚无可靠内容分级，请家长先试听。","Content ratings are not verified; parents should review tracks first."),14));
-            results.addView(button(tr("选择本地儿歌","Choose local children's music"),this::pickAudio));
+            results.addView(text(word(R.string.message_content_ratings_are_not_verified_parents_should, R.string.message_content_ratings_are_not_verified_parents_should_en),14));
+            results.addView(button(word(R.string.message_choose_local_children_s_music, R.string.message_choose_local_children_s_music_en),this::pickAudio));
             return;
         }
         String[] genres = switch(mode[1]) {
@@ -792,9 +1004,9 @@ public final class MainActivity extends Activity {
             default -> new String[]{};
         };
         if(genres.length>0){
-            results.addView(text(tr("按音乐风格自动加载候选歌单 · Audius 来源，不保证场景适合性","Auto-loaded genre picks · Audius, not verified for every setting"),14));
-            addRow(results,button(tr("播放全部","Play all"),()->{if(shown.isEmpty())toast(tr("歌单尚未加载","Playlist not loaded"));else playTrack(shown.get(0),shown);}),
-                button(tr("保存歌单","Save playlist"),()->saveScene(mode)));
+            results.addView(text(word(R.string.message_auto_loaded_genre_picks_audius_not_verified_for, R.string.message_auto_loaded_genre_picks_audius_not_verified_for_en),14));
+            addRow(results,button(word(R.string.message_play_all, R.string.message_play_all_en),()->{if(shown.isEmpty())toast(word(R.string.message_playlist_not_loaded, R.string.message_playlist_not_loaded_en));else playTrack(shown.get(0),shown);}),
+                button(word(R.string.message_save_playlist, R.string.message_save_playlist_en),()->saveScene(mode)));
             int request=requestNumber;
             worker.execute(()->{
                 ArrayList<Track> tracks=new ArrayList<>();
@@ -803,16 +1015,16 @@ public final class MainActivity extends Activity {
                 }
                 runOnUiThread(()->{
                     if(request!=requestNumber||isDestroyed())return;
-                    status.setText(tr(mode[0],mode[1])+" · Audius · "+tracks.size()+tr(" 首候选"," candidates"));
+                    status.setText(tr(mode[0],mode[1])+" · Audius · "+tracks.size()+word(R.string.message_candidates, R.string.message_candidates_en));
                     for(Track t:tracks){shown.add(t);addTrackRow(t);}
-                    if(tracks.isEmpty())tile(tr("暂时没有可用歌单","No playlist available"),tr("重试","Retry"),()->showScene(mode),WINE);
+                    if(tracks.isEmpty())tile(word(R.string.message_no_playlist_available, R.string.message_no_playlist_available_en),word(R.string.message_retry, R.string.message_retry_en),()->showScene(mode),WINE);
                 });
             });
         }else {
-            results.addView(text(tr("节日音乐尚无经核实的自动歌单","No verified automatic festival playlist yet"),14));
+            results.addView(text(word(R.string.message_no_verified_automatic_festival_playlist_yet, R.string.message_no_verified_automatic_festival_playlist_yet_en),14));
             for(int i=2;i<mode.length;i++){String term=mode[i];results.addView(button(term,()->{query.setText(term);runSearch();}));}
         }
-        results.addView(button(tr("我的音乐库", "My library"), this::showLibraryHub));
+        results.addView(button(word(R.string.message_my_library, R.string.message_my_library_en), this::showLibraryHub));
     }
 
     private void chooseRegion() {
@@ -823,12 +1035,12 @@ public final class MainActivity extends Activity {
         String[] names = new String[codes.length];
         for (int i = 0; i < codes.length; i++)
             names[i] = new java.util.Locale("", codes[i]).getDisplayCountry(locale) + " (" + codes[i] + ")";
-        new AlertDialog.Builder(this).setTitle(tr("选择国家或地区", "Select a country or region"))
+        new AlertDialog.Builder(this).setTitle(word(R.string.message_select_a_country_or_region, R.string.message_select_a_country_or_region_en))
                 .setItems(names, (dialog, index) -> {
                     region = codes[index].toLowerCase(java.util.Locale.ROOT);
                     settings().edit().putString("region", region).apply();
                     showCountryChart(region);
-                }).setNegativeButton(tr("取消", "Cancel"), null).show();
+                }).setNegativeButton(word(R.string.message_cancel, R.string.message_cancel_en), null).show();
     }
 
     private String chartPage(String code) {
@@ -842,7 +1054,7 @@ public final class MainActivity extends Activity {
     }
 
     private void addSouthAfricaSections() {
-        results.addView(text(tr("南非音乐 · 按语言和文化探索", "South Africa · Languages and cultures"), 20));
+        results.addView(text(word(R.string.message_south_africa_languages_and_cultures, R.string.message_south_africa_languages_and_cultures_en), 20));
         String[][] languages = {
             {"祖鲁语", "isiZulu"}, {"科萨语", "isiXhosa"}, {"南非荷兰语", "Afrikaans"},
             {"英语", "English"}, {"塞索托语", "Sesotho"}, {"茨瓦纳语", "Setswana"},
@@ -857,16 +1069,13 @@ public final class MainActivity extends Activity {
                 addRow(results, first, button(tr(b[0], b[1]), () -> showLanguageDiscovery(b[1])));
             } else addRow(results, first);
         }
-        results.addView(text(tr("精选歌单 · 官方外部播放", "Curated playlists · external playback"), 18));
-        addRow(results,
-                button("Afrikaanse Treffers", () -> open("https://music.apple.com/za/playlist/afrikaanse-treffers/pl.d53562a8140e48169fb85dcebe61b1b0")),
-                button("Maskandi Hits", () -> open("https://music.apple.com/za/playlist/maskandi-hits/pl.1b3f12458535471d97fc6891a7487b07")));
-        addRow(results,
-                button("Amapiano Lifestyle", () -> open("https://music.apple.com/us/playlist/amapiano-lifestyle/pl.c636d9c5362c49da8e3eb3834ebb0924")),
-                button("Mzansi Gospel", () -> open("https://music.apple.com/za/playlist/mzansi-gospel/pl.8331724dbff7470b998d3f3efb4f151f")));
-        results.addView(button(tr("更多南非风格榜单（Frequency）", "More SA genre charts (Frequency)"),
-                () -> open("https://freq.co.za/charts/")));
-        results.addView(text(tr("南非 Top 100 · Apple Music", "South Africa Top 100 · Apple Music"), 20));
+        results.addView(text(word(R.string.message_curated_playlists_external_playback, R.string.message_curated_playlists_external_playback_en), 18));
+        org.json.JSONArray playlists = directory.playlists();
+        for (int i = 0; i < playlists.length(); i++) {
+            org.json.JSONObject row = playlists.optJSONObject(i);
+            if (row != null) results.addView(button(row.optString("title"), () -> open(row.optString("url"))));
+        }
+        results.addView(text(word(R.string.message_south_africa_top_100_apple_music, R.string.message_south_africa_top_100_apple_music_en), 20));
     }
 
     private void showLanguageDiscovery(String language) {
@@ -874,36 +1083,34 @@ public final class MainActivity extends Activity {
         displayedGroup = "";
         shown.clear();
         results.removeAllViews();
-        status.setText(language + tr(" · 语言探索（非已核实语言排行榜）", " · Language discovery (not a verified language chart)"));
-        results.addView(button(tr("返回南非音乐", "Back to South Africa"), () -> showCountryChart("za")));
+        status.setText(language + word(R.string.message_language_discovery_not_a_verified_language_char, R.string.message_language_discovery_not_a_verified_language_char_en));
         if (language.equals("Afrikaans")) {
             results.addView(button("Apple Music Afrikaans", () -> open("https://music.apple.com/za/curator/apple-music-afrikaans/982300891")));
         } else if (language.equals("isiZulu")) {
-            tile(tr("祖鲁传统风格：Maskandi 热门歌单","Maskandi Hits"),tr("Apple Music 官方歌单 · 外部播放","Apple Music playlist · External playback"),
+            tile(word(R.string.message_maskandi_hits, R.string.message_maskandi_hits_en),word(R.string.message_apple_music_playlist_external_playback, R.string.message_apple_music_playlist_external_playback_en),
                 () -> open("https://music.apple.com/za/playlist/maskandi-hits/pl.1b3f12458535471d97fc6891a7487b07"),WINE);
-            tile(tr("Maskandi 经典歌单","Maskandi Essentials"),tr("Apple Music 官方歌单 · 外部播放","Apple Music playlist · External playback"),
+            tile(word(R.string.message_maskandi_essentials, R.string.message_maskandi_essentials_en),word(R.string.message_apple_music_playlist_external_playback, R.string.message_apple_music_playlist_external_playback_en),
                 () -> open("https://music.apple.com/za/playlist/maskandi-essentials/pl.4fe0473b939e4e5e884c9fcc4db57d0f"),SURFACE);
-            tile(tr("祖鲁语电台目录","Zulu radio directory"),"Radio Browser",()->showRadio("za","zulu"),SURFACE);
-            section(tr("Maskandi 代表音乐人","Maskandi artist discovery"));
-            results.addView(text(tr("来自 Apple Music 的 Maskandi & Mbaqanga 专区；不代表每首歌曲均为祖鲁语。","Artists from Apple Music Maskandi & Mbaqanga; song languages may vary."),13));
+            tile(word(R.string.message_zulu_radio_directory, R.string.message_zulu_radio_directory_en),"Radio Browser",()->showRadio("za","zulu"),SURFACE);
+            section(word(R.string.message_maskandi_artist_discovery, R.string.message_maskandi_artist_discovery_en));
+            results.addView(text(word(R.string.message_artists_from_apple_music_maskandi_mbaqanga_song, R.string.message_artists_from_apple_music_maskandi_mbaqanga_song_en),13));
             for(String artist:new String[]{"Khuzani","Mthandeni SK","Phuzekhemisi","Busi Mhlongo","Shwi no Mtekhala","Bhekumuzi Luthuli"}){
                 addRow(results,button(artist,()->{query.setText(artist);showArtistDirectory();}),
-                    button(tr("官方音乐搜索","Official music search"),()->open("https://music.apple.com/za/search?term="+Uri.encode(artist))));
+                    button(word(R.string.message_official_music_search, R.string.message_official_music_search_en),()->open("https://music.apple.com/za/search?term="+Uri.encode(artist))));
             }
-            tile("Ukhozi FM",tr("SABC 祖鲁语广播 · 音乐及节目 · 外部收听","SABC isiZulu radio · Music and talk · External listening"),
+            tile("Ukhozi FM",word(R.string.message_sabc_isizulu_radio_music_and_talk_external_list, R.string.message_sabc_isizulu_radio_music_and_talk_external_list_en),
                 () -> open("https://sabc-plus.com/radio/332/Ukhozi-FM"),SURFACE);
-            tile(tr("探索 Maskandi 可播放曲目","Discover playable Maskandi tracks"),tr("关键词候选，不是语言认证","Keyword candidates, not verified language labels"),
+            tile(word(R.string.message_discover_playable_maskandi_tracks, R.string.message_discover_playable_maskandi_tracks_en),word(R.string.message_keyword_candidates_not_verified_language_labels, R.string.message_keyword_candidates_not_verified_language_labels_en),
                 () -> { query.setText("Maskandi"); runSearch(); },SURFACE);
         } else if (language.equals("isiXhosa")) {
             results.addView(button("Yanga Chief Essentials · Xhosa rap", () -> open("https://music.apple.com/za/playlist/yanga-chief-essentials/pl.5f0c43436d11493e8f94124e2e2a4e5f")));
         }
-        results.addView(text(tr("歌单可能含多语歌曲。尚无可靠逐曲语言标签，不将关键词结果标记为已验证语言。",
-                "Playlists may contain multiple languages. Keyword matches are not verified song-language labels."), 14));
-        if (!language.equals("isiZulu")) results.addView(button(tr("按语言关键词搜索候选歌曲", "Search candidates by language keyword"), () -> {
+        results.addView(text(word(R.string.message_playlists_may_contain_multiple_languages_keywor, R.string.message_playlists_may_contain_multiple_languages_keywor_en), 14));
+        if (!language.equals("isiZulu")) results.addView(button(word(R.string.message_search_candidates_by_language_keyword, R.string.message_search_candidates_by_language_keyword_en), () -> {
             query.setText(language);
             search();
         }));
-        results.addView(button(tr("浏览南非官方音乐专区", "Browse South African music"), () -> open("https://music.apple.com/za/new")));
+        results.addView(button(word(R.string.message_browse_south_african_music, R.string.message_browse_south_african_music_en), () -> open("https://music.apple.com/za/new")));
     }
 
     private void showCountryChart(String code) {
@@ -913,15 +1120,15 @@ public final class MainActivity extends Activity {
         results.removeAllViews();
         String name = new java.util.Locale("", code.toUpperCase(java.util.Locale.ROOT))
                 .getDisplayCountry(english ? java.util.Locale.ENGLISH : java.util.Locale.SIMPLIFIED_CHINESE);
-        status.setText(name + tr(" · 正在加载 Apple Music 榜单…", " · Loading Apple Music chart…"));
-        results.addView(button(tr("打开官方音乐榜（外部）", "Open official chart (external)"),
+        status.setText(name + word(R.string.message_loading_apple_music_chart, R.string.message_loading_apple_music_chart_en));
+        results.addView(button(word(R.string.message_open_official_chart_external, R.string.message_open_official_chart_external_en),
                 () -> open(chartPage(code))));
         if (code.equals("za")) addSouthAfricaSections();
         if (code.equals("cn")) {
-            section(tr("华语歌手与专辑","Chinese music artists and albums"));
-            addRow(results,button(tr("刘德华","Andy Lau"),()->showRecordings(knownArtist("Andy Lau"),"",tr("刘德华","Andy Lau"),0)),button(tr("张学友","Jacky Cheung"),()->showRecordings(knownArtist("Jacky Cheung"),"",tr("张学友","Jacky Cheung"),0)));
+            section(word(R.string.message_chinese_music_artists_and_albums, R.string.message_chinese_music_artists_and_albums_en));
+            addRow(results,button(word(R.string.message_andy_lau, R.string.message_andy_lau_en),()->showRecordings(knownArtist("Andy Lau"),"",word(R.string.message_andy_lau, R.string.message_andy_lau_en),0)),button(word(R.string.message_jacky_cheung, R.string.message_jacky_cheung_en),()->showRecordings(knownArtist("Jacky Cheung"),"",word(R.string.message_jacky_cheung, R.string.message_jacky_cheung_en),0)));
         }
-        results.addView(button(tr("收听本地电台","Local radio"),()->showRadio(code,"")));
+        results.addView(button(word(R.string.message_local_radio, R.string.message_local_radio_en),()->showRadio(code,"")));
         worker.execute(() -> {
             try {
                 org.json.JSONObject loaded;
@@ -942,8 +1149,8 @@ public final class MainActivity extends Activity {
                 org.json.JSONArray songs = feed.getJSONArray("results");
                 runOnUiThread(() -> {
                     if (request != requestNumber || isDestroyed()) return;
-                    status.setText(name + " · Apple Music · " + songs.length() + "/100" + (fromCache ? tr(" · 历史缓存"," · Cached, not current") : "") + "\n" + feed.optString("updated") + "\n"
-                            + tr("榜单资料，非全部用户统计；完整播放取决于授权。", "Chart metadata; full playback depends on access."));
+                    status.setText(name + " · Apple Music · " + songs.length() + "/100" + (fromCache ? word(R.string.message_cached_not_current, R.string.message_cached_not_current_en) : "") + "\n" + feed.optString("updated") + "\n"
+                            + word(R.string.message_chart_metadata_full_playback_depends_on_access, R.string.message_chart_metadata_full_playback_depends_on_access_en));
                     for (int i = 0; i < songs.length(); i++) {
                         org.json.JSONObject song = songs.optJSONObject(i);
                         if (song == null) continue;
@@ -953,20 +1160,19 @@ public final class MainActivity extends Activity {
                         TextView heading = text((i + 1) + ". " + title, 17); heading.setTypeface(null, android.graphics.Typeface.BOLD);
                         results.addView(heading);
                         TextView subtitle = text(artist, 13); subtitle.setTextColor(MUTED); results.addView(subtitle);
-                        addRow(results, button(tr("查找可播放歌曲", "Find playable tracks"), () -> {
+                        addRow(results, button(word(R.string.message_find_playable_tracks, R.string.message_find_playable_tracks_en), () -> {
                             query.setText(title);
                             search(artist);
-                        }), button(tr("官方播放", "Official playback"), () -> open(url)));
+                        }), button(word(R.string.message_official_playback, R.string.message_official_playback_en), () -> open(url)));
                     }
                 });
             } catch (Exception ex) {
                 runOnUiThread(() -> {
                     if (request != requestNumber || isDestroyed()) return;
-                    status.setText(name + tr(" · 官方榜单暂不可用", " · Official chart unavailable") + "\n" + ex.getClass().getSimpleName() + (ex.getMessage() == null ? "" : " · " + ex.getMessage()));
-                    tile(tr("重新加载榜单","Retry chart"),tr("网络失败或该地区未提供数据","Network error or unavailable country"),()->showCountryChart(code),WINE);
-                    tile(tr("探索其他音乐","Discover other music"),tr("独立来源 · 不冒充此地区榜单","Separate source · not this country chart"),this::showTrending,SURFACE);
-                    addRow(results,button(tr("切换地区","Change region"),this::showChartsHub),
-                        button(tr("返回首页","Home"),this::showHome));
+                    status.setText(name + word(R.string.message_official_chart_unavailable, R.string.message_official_chart_unavailable_en) + "\n" + ex.getClass().getSimpleName() + (ex.getMessage() == null ? "" : " · " + ex.getMessage()));
+                    tile(word(R.string.message_retry_chart, R.string.message_retry_chart_en),word(R.string.message_network_error_or_unavailable_country, R.string.message_network_error_or_unavailable_country_en),()->showCountryChart(code),WINE);
+                    tile(word(R.string.message_discover_other_music, R.string.message_discover_other_music_en),word(R.string.message_separate_source_not_this_country_chart, R.string.message_separate_source_not_this_country_chart_en),this::showTrending,SURFACE);
+                    results.addView(button(word(R.string.message_change_region, R.string.message_change_region_en),this::showChartsHub));
                 });
             }
         });
@@ -977,7 +1183,7 @@ public final class MainActivity extends Activity {
         displayedGroup = "";
         shown.clear();
         results.removeAllViews();
-        status.setText(tr("正在加载 Audius 热门歌曲…", "Loading Audius trending…"));
+        status.setText(word(R.string.message_loading_audius_trending, R.string.message_loading_audius_trending_en));
         worker.execute(() -> {
             try {
                 List<Track> tracks = Catalog.trending();
@@ -985,14 +1191,13 @@ public final class MainActivity extends Activity {
                     if (request != requestNumber || isDestroyed()) return;
                     shown.addAll(tracks);
                     for (Track track : shown) addTrackRow(track);
-                    status.setText(tr("Audius 热门歌曲 · ", "Audius trending · ") + shown.size() + tr(" 首（非华语排行榜）", " tracks (not a Chinese chart)"));
+                    status.setText(word(R.string.message_audius_trending_2, R.string.message_audius_trending_2_en) + shown.size() + word(R.string.message_tracks_not_a_chinese_chart, R.string.message_tracks_not_a_chinese_chart_en));
                 });
             } catch (Exception ex) {
                 runOnUiThread(() -> {
                     if (request == requestNumber && !isDestroyed()) {
-                        status.setText(tr("热门加载失败","Trending unavailable"));
-                        tile(tr("重试","Retry"),"Audius",this::showTrending,WINE);
-                        tile(tr("返回发现","Discover"),tr("其他在线来源及本地音乐","Other sources and local music"),this::showHome,SURFACE);
+                        status.setText(word(R.string.message_trending_unavailable, R.string.message_trending_unavailable_en));
+                        tile(word(R.string.message_retry, R.string.message_retry_en),"Audius",this::showTrending,WINE);
                     }
                 });
             }
@@ -1001,20 +1206,20 @@ public final class MainActivity extends Activity {
 
     private void showArtistDirectory() {
         String word = query.getText().toString().trim();
-        String known=knownArtist(word);
-        if(!known.isEmpty()){showRecordings(known,"",word,0);return;}
-        if (word.isEmpty()) { query.requestFocus(); toast(tr("请输入歌手名称后点击歌手专辑", "Enter an artist name, then tap Artists")); return; }
-        int request = ++requestNumber;
-        displayedGroup = "";
-        shown.clear();
-        results.removeAllViews();
-        status.setText(tr("正在查询 MusicBrainz 歌手资料…", "Searching MusicBrainz artists…"));
+        searchTab = 1;
+        if (word.isEmpty()) { showSearchLanding(); return; }
+        clearPage(word(R.string.message_artist_search, R.string.message_artist_search_en));
+        currentScreen = "search";
+        showSearchTabs();
+        addPlatforms(results, word, "");
+        int request = requestNumber;
+        status.setText(word(R.string.message_searching_musicbrainz_artists, R.string.message_searching_musicbrainz_artists_en));
         worker.execute(() -> {
             try {
                 org.json.JSONArray rows = Catalog.artistDirectory(word);
                 runOnUiThread(() -> {
                     if (request != requestNumber || isDestroyed()) return;
-                    status.setText(tr("歌手资料 · ", "Artists · ") + rows.length() + tr(" 项（资料不等于可播放音源）", " results (metadata only)"));
+                    status.setText(word(R.string.message_artists_2, R.string.message_artists_2_en) + rows.length() + word(R.string.message_results_metadata_only, R.string.message_results_metadata_only_en));
                     for (int i = 0; i < rows.length(); i++) {
                         org.json.JSONObject row = rows.optJSONObject(i);
                         if (row == null) continue;
@@ -1022,14 +1227,14 @@ public final class MainActivity extends Activity {
                         String id = row.optString("id");
                         if (!id.matches("[0-9a-fA-F-]{36}")) continue;
                         results.addView(text(name + " " + row.optString("disambiguation"), 18));
-                        addRow(results, button(tr("查看专辑", "View albums"), () -> showArtistAlbums(id, name, 0)),
-                                button(tr("全部歌曲", "Recordings"), () -> showRecordings(id,"",name,0)),
-                                button(tr("歌手资料", "Artist details"), () -> open("https://musicbrainz.org/artist/" + id)));
+                        addRow(results, button(word(R.string.message_view_albums, R.string.message_view_albums_en), () -> showArtistAlbums(id, name, 0)),
+                                button(word(R.string.message_recordings, R.string.message_recordings_en), () -> showRecordings(id,"",name,0)),
+                                button(word(R.string.message_artist_details, R.string.message_artist_details_en), () -> open("https://musicbrainz.org/artist/" + id)));
                     }
                 });
             } catch (Exception ex) {
                 runOnUiThread(() -> {
-                    if (request == requestNumber && !isDestroyed()) status.setText(tr("歌手资料查询失败，请重试", "Artist lookup failed; try again"));
+                    if (request == requestNumber && !isDestroyed()) retryPage(ex, this::showArtistDirectory);
                 });
             }
         });
@@ -1040,13 +1245,13 @@ public final class MainActivity extends Activity {
         displayedGroup = "";
         shown.clear();
         results.removeAllViews();
-        status.setText(tr("正在加载 ", "Loading ") + name + tr(" 的专辑资料…", " albums…"));
+        status.setText(word(R.string.message_loading, R.string.message_loading_en) + name + word(R.string.message_albums_3, R.string.message_albums_3_en));
         worker.execute(() -> {
             try {
                 org.json.JSONArray rows = Catalog.artistAlbums(id, offset);
                 runOnUiThread(() -> {
                     if (request != requestNumber || isDestroyed()) return;
-                    status.setText(name + tr(" · 专辑资料（第 ", " · Albums (page ") + (offset / 50 + 1) + tr(" 页，不保证有播放音源）", ", playback not guaranteed)"));
+                    status.setText(name + word(R.string.message_albums_page, R.string.message_albums_page_en) + (offset / 50 + 1) + word(R.string.message_playback_not_guaranteed, R.string.message_playback_not_guaranteed_en));
                     for (int i = 0; i < rows.length(); i++) {
                         org.json.JSONObject row = rows.optJSONObject(i);
                         if (row == null) continue;
@@ -1054,16 +1259,15 @@ public final class MainActivity extends Activity {
                         String albumId = row.optString("id");
                         if (!albumId.matches("[0-9a-fA-F-]{36}")) continue;
                         results.addView(text(album + " · " + row.optString("first-release-date"), 18));
-                        addRow(results, button(tr("查看曲目资料", "View track details"), () -> showRecordings("",albumId,album,0)),
-                                button(tr("查找可播放歌曲", "Find playable songs"), () -> { query.setText(album); search(); }));
+                        addRow(results, button(word(R.string.message_view_track_details, R.string.message_view_track_details_en), () -> showRecordings("",albumId,album,0)),
+                                button(word(R.string.message_find_playable_songs, R.string.message_find_playable_songs_en), () -> { query.setText(album); search(); }));
                     }
-                    if (offset > 0) results.addView(button(tr("上一页", "Previous page"), () -> showArtistAlbums(id, name, offset - 50)));
-                    if (rows.length() == 50) results.addView(button(tr("下一页", "Next page"), () -> showArtistAlbums(id, name, offset + 50)));
-                    results.addView(button(tr("返回歌手搜索", "Back to artists"), this::showArtistDirectory));
+                    if (offset > 0) results.addView(button(word(R.string.message_previous_page, R.string.message_previous_page_en), () -> showArtistAlbums(id, name, offset - 50)));
+                    if (rows.length() == 50) results.addView(button(word(R.string.message_next_page, R.string.message_next_page_en), () -> showArtistAlbums(id, name, offset + 50)));
                 });
             } catch (Exception ex) {
                 runOnUiThread(() -> {
-                    if (request == requestNumber && !isDestroyed()) status.setText(tr("专辑资料查询失败，请重试", "Album lookup failed; try again"));
+                    if (request == requestNumber && !isDestroyed()) status.setText(word(R.string.message_album_lookup_failed_try_again, R.string.message_album_lookup_failed_try_again_en));
                 });
             }
         });
@@ -1071,9 +1275,8 @@ public final class MainActivity extends Activity {
 
     private void addTrackRow(Track track) {
         TextView title = text(track.title, 18);
-        title.setOnClickListener(v -> playTrack(track, shown));
-        results.addView(title);
-        results.removeView(title);
+        Runnable action = track.playable() ? () -> playTrack(track, shown) : () -> showExternalTrack(track);
+        title.setOnClickListener(v -> action.run());
         LinearLayout row = new LinearLayout(this);
         row.setGravity(android.view.Gravity.CENTER_VERTICAL);
         row.setBackground(panel(SURFACE,12));
@@ -1082,17 +1285,41 @@ public final class MainActivity extends Activity {
         note.setBackground(panel(WINE,10)); row.addView(note,new LinearLayout.LayoutParams(dp(44),dp(44)));
         LinearLayout info=new LinearLayout(this);info.setOrientation(LinearLayout.VERTICAL);info.setPadding(dp(9),0,0,0);
         title.setMaxLines(2);title.setTextSize(16);info.addView(title);
-        TextView detail=text(track.creator + (track.album.isEmpty() ? "" : " · " + track.album) + " · " + track.source,12);
+        String kind = switch (track.kind()) {
+            case EXTERNAL -> word(R.string.external, R.string.external_en);
+            case LIVE -> word(R.string.live_audio, R.string.live_audio_en);
+            default -> word(R.string.full_audio, R.string.full_audio_en);
+        };
+        TextView detail=text(track.creator + (track.album.isEmpty() ? "" : " · " + track.album) + " · " + track.source + " · " + kind,12);
         detail.setTextColor(MUTED);detail.setMaxLines(2);info.addView(detail);
         row.addView(info,new LinearLayout.LayoutParams(0,-2,1));
-        row.addView(button("▶",()->playTrack(track,shown)));row.addView(button("⋯",()->trackOptions(track)));
+        if (track.playable()) row.addView(iconButton(R.drawable.control_play, word(R.string.message_play, R.string.message_play_en), action));
+        else row.addView(button(word(R.string.message_open, R.string.message_open_en), action));
+        if (track.playable()) row.addView(button("⋯",()->trackOptions(track)));
         LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2);lp.setMargins(0,dp(3),0,dp(3));results.addView(row,lp);
-        info.setOnClickListener(v->playTrack(track,shown));
+        info.setOnClickListener(v -> action.run());
+    }
+
+    private void showExternalTrack(Track track) {
+        LinearLayout choices = new LinearLayout(this);
+        choices.setOrientation(LinearLayout.VERTICAL);
+        choices.addView(text(track.creator + " · " + track.source + " · " + word(R.string.external, R.string.external_en), 15));
+        addPlatforms(choices, track.creator + " " + track.title, track.page);
+        new AlertDialog.Builder(this).setTitle(track.title).setView(choices)
+                .setNegativeButton(word(R.string.message_close, R.string.message_close_en), null).show();
     }
 
     private void playTrack(Track track, List<Track> queue) {
+        if (!track.playable()) { showExternalTrack(track); return; }
         withPlayer(p -> {
-            List<Track> snapshot = new ArrayList<>(queue);
+            List<Track> snapshot = new ArrayList<>();
+            for (Track candidate : queue) if (candidate.playable()) snapshot.add(candidate);
+            if (!snapshot.contains(track)) snapshot.add(0, track);
+            failedStreams.clear();
+            retryTrace = "";
+            playbackAlternates.clear();
+            playbackAlternates.addAll(searchCandidates);
+            playbackAlternates.addAll(snapshot);
             playbackQueue.clear();
             playbackQueue.addAll(snapshot);
             int index = snapshot.indexOf(track);
@@ -1111,21 +1338,45 @@ public final class MainActivity extends Activity {
                 .setMediaMetadata(metadata.build()).build();
     }
 
-    private boolean tryAlternate() {
+    @androidx.annotation.OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)
+    private String playbackReason(PlaybackException error) {
+        for (Throwable cause = error; cause != null; cause = cause.getCause()) {
+            if (cause instanceof androidx.media3.datasource.HttpDataSource.InvalidResponseCodeException response) {
+                return switch (response.responseCode) {
+                    case 401, 403 -> word(R.string.message_source_denied_access_authorization_or_regional, R.string.message_source_denied_access_authorization_or_regional_en) + " · HTTP " + response.responseCode;
+                    case 451 -> word(R.string.message_source_reports_a_legal_or_regional_restriction, R.string.message_source_reports_a_legal_or_regional_restriction_en) + " · HTTP 451";
+                    case 404, 410 -> word(R.string.message_audio_link_expired_or_missing, R.string.message_audio_link_expired_or_missing_en) + " · HTTP " + response.responseCode;
+                    case 429 -> word(R.string.message_source_is_rate_limiting_requests, R.string.message_source_is_rate_limiting_requests_en) + " · HTTP 429";
+                    default -> "HTTP " + response.responseCode;
+                };
+            }
+        }
+        return switch (error.errorCode) {
+            case PlaybackException.ERROR_CODE_IO_CLEARTEXT_NOT_PERMITTED -> word(R.string.message_unencrypted_http_blocked, R.string.message_unencrypted_http_blocked_en);
+            case PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT -> word(R.string.message_source_connection_timed_out, R.string.message_source_connection_timed_out_en);
+            case PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED -> word(R.string.message_could_not_connect_to_source, R.string.message_could_not_connect_to_source_en);
+            case PlaybackException.ERROR_CODE_IO_NO_PERMISSION -> word(R.string.message_no_permission_to_read_audio, R.string.message_no_permission_to_read_audio_en);
+            default -> error.getErrorCodeName();
+        };
+    }
+
+    private boolean tryAlternate(String cause) {
         int index = controller.getCurrentMediaItemIndex();
         if (index < 0 || index >= playbackQueue.size()) return false;
         Track previous = playbackQueue.get(index);
-        if (previous.creator.trim().isEmpty()) return false;
-        for (int i = index + 1; i < playbackQueue.size(); i++) {
-            Track alternative = playbackQueue.get(i);
-            if (!previous.source.equals(alternative.source) && previous.title.equalsIgnoreCase(alternative.title)
-                    && previous.creator.equalsIgnoreCase(alternative.creator)) {
-                controller.seekToDefaultPosition(i);
-                controller.prepare();
-                controller.play();
-                toast(tr("切换至 ", "Switched to ") + alternative.source);
-                return true;
-            }
+        failedStreams.add(previous.audio);
+        for (Track alternative : playbackAlternates) {
+            if (alternative.kind() != Track.Kind.FULL || failedStreams.contains(alternative.audio)
+                    || previous.source.equals(alternative.source)
+                    || !SearchMatch.sameRecording(previous, alternative)) continue;
+            playbackQueue.set(index, alternative);
+            retryTrace = cause + " · " + word(R.string.message_switched_source, R.string.message_switched_source_en) + " → " + alternative.source;
+            toast(retryTrace);
+            controller.replaceMediaItem(index, mediaItem(alternative));
+            controller.seekToDefaultPosition(index);
+            controller.prepare();
+            controller.play();
+            return true;
         }
         return false;
     }
@@ -1133,29 +1384,29 @@ public final class MainActivity extends Activity {
     private void trackOptions(Track track) {
         ArrayList<String> labels = new ArrayList<>();
         ArrayList<Runnable> actions = new ArrayList<>();
-        labels.add(tr("收藏", "Favorites"));
-        actions.add(() -> { library.add(LibraryStore.FAVORITES, track); toast(tr("已收藏", "Saved to favorites")); });
-        labels.add(tr("加入歌单", "Add to playlist"));
+        labels.add(word(R.string.message_favorites, R.string.message_favorites_en));
+        actions.add(() -> { library.add(LibraryStore.FAVORITES, track); toast(word(R.string.message_saved_to_favorites, R.string.message_saved_to_favorites_en)); });
+        labels.add(word(R.string.message_add_to_playlist, R.string.message_add_to_playlist_en));
         actions.add(() -> choosePlaylist(track));
         if (!displayedGroup.isEmpty()) {
             String group = displayedGroup;
-            labels.add(tr("从此列表移除", "Remove from list"));
+            labels.add(word(R.string.message_remove_from_list, R.string.message_remove_from_list_en));
             actions.add(() -> { library.remove(group, track); render(group, library.tracks(group), group); });
         }
         if (Track.https(track.page)) {
-            labels.add(tr("来源及授权", "Source and rights"));
+            labels.add(word(R.string.message_source_and_rights, R.string.message_source_and_rights_en));
             actions.add(() -> new AlertDialog.Builder(this).setTitle(track.title)
                     .setMessage(track.creator + "\n" + track.source + "\n" + track.license + "\n" + track.licenseUrl)
-                    .setNeutralButton(tr("原始页面", "Original page"), (d, w) -> open(track.page))
-                    .setPositiveButton(tr("关闭", "Close"), null).show());
+                    .setNeutralButton(word(R.string.message_original_page, R.string.message_original_page_en), (d, w) -> open(track.page))
+                    .setPositiveButton(word(R.string.message_close, R.string.message_close_en), null).show());
         }
         if (track.canDownload()) {
-            labels.add(tr("下载原始文件", "Download original"));
+            labels.add(word(R.string.message_download_original, R.string.message_download_original_en));
             actions.add(() -> new AlertDialog.Builder(this).setTitle(track.title)
                     .setMessage(track.creator + "\n" + track.license + "\n" + track.licenseUrl
-                            + tr("\n再次分享时，请保留来源及许可证要求的署名。", "\nRetain attribution and license notices when sharing."))
-                    .setNeutralButton(tr("查看来源", "View source"), (d, w) -> open(track.page))
-                    .setNegativeButton(tr("取消", "Cancel"), null).setPositiveButton(tr("下载", "Download"), (d, w) -> startDownload(track)).show());
+                            + word(R.string.message_retain_attribution_and_license_notices_when_sha, R.string.message_retain_attribution_and_license_notices_when_sha_en))
+                    .setNeutralButton(word(R.string.message_view_source, R.string.message_view_source_en), (d, w) -> open(track.page))
+                    .setNegativeButton(word(R.string.message_cancel, R.string.message_cancel_en), null).setPositiveButton(word(R.string.message_download, R.string.message_download_en), (d, w) -> startDownload(track)).show());
         }
         new AlertDialog.Builder(this).setTitle(track.title).setItems(labels.toArray(new String[0]),
                 (dialog, index) -> actions.get(index).run()).show();
@@ -1164,28 +1415,28 @@ public final class MainActivity extends Activity {
     private void showLibraryMenu() {
         ArrayList<String> groups = new ArrayList<>(java.util.Arrays.asList(LibraryStore.FAVORITES, LibraryStore.HISTORY));
         groups.addAll(library.playlists());
-        new AlertDialog.Builder(this).setTitle(tr("音乐库", "Library")).setItems(groups.stream().map(g -> g.equals(LibraryStore.FAVORITES) ? tr("收藏", "Favorites") : g.equals(LibraryStore.HISTORY) ? tr("播放历史", "History") : g).toArray(String[]::new),
+        new AlertDialog.Builder(this).setTitle(word(R.string.message_library, R.string.message_library_en)).setItems(groups.stream().map(g -> g.equals(LibraryStore.FAVORITES) ? word(R.string.message_favorites, R.string.message_favorites_en) : g.equals(LibraryStore.HISTORY) ? word(R.string.message_history, R.string.message_history_en) : g).toArray(String[]::new),
                 (dialog, index) -> {
                     String group = groups.get(index);
                     render(group, library.tracks(group), group);
-                }).setPositiveButton(tr("新建歌单", "New playlist"), (d, w) -> newPlaylist(null)).show();
+                }).setPositiveButton(word(R.string.message_new_playlist, R.string.message_new_playlist_en), (d, w) -> newPlaylist(null)).show();
     }
 
     private void choosePlaylist(Track track) {
         List<String> names = library.playlists();
-        new AlertDialog.Builder(this).setTitle(tr("加入歌单", "Add to playlist")).setItems(names.toArray(new String[0]),
-                (dialog, index) -> { library.add(names.get(index), track); toast(tr("已加入歌单", "Added to playlist")); })
-                .setPositiveButton(tr("新建歌单", "New playlist"), (dialog, which) -> newPlaylist(track)).show();
+        new AlertDialog.Builder(this).setTitle(word(R.string.message_add_to_playlist, R.string.message_add_to_playlist_en)).setItems(names.toArray(new String[0]),
+                (dialog, index) -> { library.add(names.get(index), track); toast(word(R.string.message_added_to_playlist, R.string.message_added_to_playlist_en)); })
+                .setPositiveButton(word(R.string.message_new_playlist, R.string.message_new_playlist_en), (dialog, which) -> newPlaylist(track)).show();
     }
 
     private void newPlaylist(Track track) {
         EditText name = new EditText(this);
         name.setSingleLine();
-        name.setHint(tr("歌单名称", "Playlist name"));
-        new AlertDialog.Builder(this).setTitle(tr("新建歌单", "New playlist")).setView(name).setNegativeButton(tr("取消", "Cancel"), null)
-                .setPositiveButton(tr("创建", "Create"), (d, w) -> {
+        name.setHint(word(R.string.message_playlist_name, R.string.message_playlist_name_en));
+        new AlertDialog.Builder(this).setTitle(word(R.string.message_new_playlist, R.string.message_new_playlist_en)).setView(name).setNegativeButton(word(R.string.message_cancel, R.string.message_cancel_en), null)
+                .setPositiveButton(word(R.string.message_create, R.string.message_create_en), (d, w) -> {
                     String value = name.getText().toString().trim();
-                    if (!library.create(value)) { toast(tr("请使用非空且未重复的名称", "Use a nonempty, unique name")); return; }
+                    if (!library.create(value)) { toast(word(R.string.message_use_a_nonempty_unique_name, R.string.message_use_a_nonempty_unique_name_en)); return; }
                     if (track != null) library.add(value, track);
                     render(value, library.tracks(value), value);
                 }).show();
@@ -1202,24 +1453,24 @@ public final class MainActivity extends Activity {
         super.onRequestPermissionsResult(code, permissions, grants);
         if (code != AUDIO_PERMISSION) return;
         if (grants.length > 0 && grants[0] == PackageManager.PERMISSION_GRANTED) scan();
-        else toast(tr("也可用「打开文件」选择音乐", "You can also use Open file"));
+        else toast(word(R.string.message_you_can_also_use_open_file, R.string.message_you_can_also_use_open_file_en));
     }
 
     private void scan() {
         int request = ++requestNumber;
-        status.setText(tr("正在扫描手机音乐…", "Scanning local music…"));
+        status.setText(word(R.string.message_scanning_local_music, R.string.message_scanning_local_music_en));
         worker.execute(() -> {
             ArrayList<Track> tracks = new ArrayList<>();
             Uri collection = MediaStore.Audio.Media.EXTERNAL_CONTENT_URI;
             String[] fields = {MediaStore.Audio.Media._ID, MediaStore.Audio.Media.TITLE,
                     MediaStore.Audio.Media.ARTIST, MediaStore.Audio.Media.ALBUM};
-            String label = tr("本地音乐", "Local music");
+            String label = word(R.string.message_local_music, R.string.message_local_music_en);
             try (Cursor rows = getContentResolver().query(collection, fields,
                     MediaStore.Audio.Media.IS_MUSIC + "!=0", null, MediaStore.Audio.Media.TITLE + " ASC")) {
                 while (rows != null && rows.moveToNext()) tracks.add(local(rows.getString(1), rows.getString(2),
                         rows.getString(3), ContentUris.withAppendedId(collection, rows.getLong(0))));
             } catch (RuntimeException e) {
-                label = tr("扫描失败，可用「打开文件」选择音乐", "Scan failed; use Open file");
+                label = word(R.string.message_scan_failed_use_open_file, R.string.message_scan_failed_use_open_file_en);
             }
             String message = label;
             runOnUiThread(() -> {
@@ -1234,13 +1485,13 @@ public final class MainActivity extends Activity {
         shown.clear();
         shown.addAll(tracks);
         results.removeAllViews();
-        status.setText(label + " · " + tracks.size() + tr(" 首", " tracks"));
+        status.setText(label + " · " + tracks.size() + word(R.string.message_tracks, R.string.message_tracks_en));
         for (Track track : tracks) addTrackRow(track);
     }
 
     private Track local(String title, String artist, String album, Uri uri) {
-        return new Track(title == null ? tr("本地音乐", "Local music") : title, artist == null ? "" : artist,
-                tr("本地", "Local"), "", "", uri.toString(), "", album == null ? "" : album, "", "");
+        return new Track(title == null ? word(R.string.message_local_music, R.string.message_local_music_en) : title, artist == null ? "" : artist,
+                word(R.string.message_local, R.string.message_local_en), "", "", uri.toString(), "", album == null ? "" : album, "", "");
     }
 
     private void pickAudio() { pick("audio/*", OPEN_AUDIO); }
@@ -1258,14 +1509,14 @@ public final class MainActivity extends Activity {
         if (request == OPEN_AUDIO) {
             try {
                 getContentResolver().takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION);
-            } catch (SecurityException e) { toast(tr("此文件来源只允许临时播放", "This file only permits temporary playback")); }
-            String title = tr("本地音乐", "Local music");
+            } catch (SecurityException e) { toast(word(R.string.message_this_file_only_permits_temporary_playback, R.string.message_this_file_only_permits_temporary_playback_en)); }
+            String title = word(R.string.message_local_music, R.string.message_local_music_en);
             try (Cursor row = getContentResolver().query(uri, new String[]{OpenableColumns.DISPLAY_NAME},
                     null, null, null)) {
                 if (row != null && row.moveToFirst()) title = row.getString(0);
             }
             Track track = local(title, "", "", uri);
-            render(tr("打开文件", "Open file"), java.util.Collections.singletonList(track), "");
+            render(word(R.string.message_open_file, R.string.message_open_file_en), java.util.Collections.singletonList(track), "");
             playTrack(track, shown);
         } else if (request == OPEN_LYRICS && !lyricTarget.isEmpty()) {
             String target = lyricTarget;
@@ -1280,9 +1531,9 @@ public final class MainActivity extends Activity {
                         buffer.write(chunk, 0, bytes);
                     }
                     library.setLyrics(target, new String(buffer.toByteArray(), StandardCharsets.UTF_8));
-                    runOnUiThread(() -> toast(tr("已关联歌词", "Lyrics attached")));
+                    runOnUiThread(() -> toast(word(R.string.message_lyrics_attached, R.string.message_lyrics_attached_en)));
                 } catch (Exception ex) {
-                    runOnUiThread(() -> toast(tr("歌词读取失败", "Unable to read lyrics")));
+                    runOnUiThread(() -> toast(word(R.string.message_unable_to_read_lyrics, R.string.message_unable_to_read_lyrics_en)));
                 }
             });
         }
@@ -1290,7 +1541,7 @@ public final class MainActivity extends Activity {
 
     private void showLyrics() {
         MediaItem item = controller == null ? null : controller.getCurrentMediaItem();
-        if (item == null) { toast(tr("请先播放歌曲", "Play a song first")); return; }
+        if (item == null) { toast(word(R.string.message_play_a_song_first, R.string.message_play_a_song_first_en)); return; }
         final String id = item.mediaId;
         String content = library.lyrics(id);
         LinearLayout body = new LinearLayout(this); body.setOrientation(LinearLayout.VERTICAL);
@@ -1312,7 +1563,7 @@ public final class MainActivity extends Activity {
         order.sort(java.util.Comparator.comparingLong(times::get));
         ArrayList<TextView> views=new ArrayList<>();
         ScrollView scroll = new ScrollView(this);
-        if(order.isEmpty())body.addView(text(content.isEmpty()?tr("导入你有权使用的 UTF-8 LRC / TXT 歌词。","Import authorized UTF-8 LRC / TXT lyrics."):content,16));
+        if(order.isEmpty())body.addView(text(content.isEmpty()?word(R.string.message_import_authorized_utf_8_lrc_txt_lyrics, R.string.message_import_authorized_utf_8_lrc_txt_lyrics_en):content,16));
         else for(int i:order){
             TextView line=text(lyrics.get(i),18);line.setTextColor(MUTED);
             body.addView(line);views.add(line);
@@ -1320,8 +1571,8 @@ public final class MainActivity extends Activity {
         }
         scroll.addView(body);
         AlertDialog dialog=new AlertDialog.Builder(this).setTitle(item.mediaMetadata.title).setView(scroll)
-                .setNeutralButton(tr("导入歌词","Import lyrics"),(d,w)->{lyricTarget=id;pick("*/*",OPEN_LYRICS);})
-                .setPositiveButton(tr("关闭","Close"),null).create();
+                .setNeutralButton(word(R.string.message_import_lyrics, R.string.message_import_lyrics_en),(d,w)->{lyricTarget=id;pick("*/*",OPEN_LYRICS);})
+                .setPositiveButton(word(R.string.message_close, R.string.message_close_en),null).create();
         dialog.show();
         Runnable sync=new Runnable(){
             int previous=-1;
@@ -1342,7 +1593,7 @@ public final class MainActivity extends Activity {
     }
 
     private void showMore() {
-        new AlertDialog.Builder(this).setTitle(tr("更多", "More")).setItems(new String[]{tr("下载进度", "Downloads"), tr("检查更新", "Check updates")},
+        new AlertDialog.Builder(this).setTitle(word(R.string.message_more, R.string.message_more_en)).setItems(new String[]{word(R.string.message_downloads_3, R.string.message_downloads_3_en), word(R.string.message_check_updates, R.string.message_check_updates_en)},
                 (d, i) -> { if (i == 0) showDownloads(); else open(RELEASES); }).show();
     }
 
@@ -1369,8 +1620,8 @@ public final class MainActivity extends Activity {
                 request.setDestinationInExternalFilesDir(this, Environment.DIRECTORY_DOWNLOADS, filename);
             }
             downloads.add(new DownloadJob(downloadManager().enqueue(request), track));
-            toast(tr("已开始下载", "Download started"));
-        } catch (RuntimeException e) { toast(tr("无法开始下载：", "Unable to start download: ") + e.getClass().getSimpleName()); }
+            toast(word(R.string.message_download_started, R.string.message_download_started_en));
+        } catch (RuntimeException e) { toast(word(R.string.message_unable_to_start_download, R.string.message_unable_to_start_download_en) + e.getClass().getSimpleName()); }
     }
 
     private void showDownloads() {
@@ -1379,13 +1630,13 @@ public final class MainActivity extends Activity {
         list.setPadding(dp(20), dp(12), dp(20), dp(12));
         ScrollView scroll = new ScrollView(this);
         scroll.addView(list);
-        AlertDialog dialog = new AlertDialog.Builder(this).setTitle(tr("下载进度", "Downloads")).setView(scroll)
-                .setPositiveButton(tr("关闭", "Close"), null).create();
+        AlertDialog dialog = new AlertDialog.Builder(this).setTitle(word(R.string.message_downloads_3, R.string.message_downloads_3_en)).setView(scroll)
+                .setPositiveButton(word(R.string.message_close, R.string.message_close_en), null).create();
         Runnable refresh = new Runnable() {
             @Override public void run() {
                 if (!dialog.isShowing() || isDestroyed()) return;
                 list.removeAllViews();
-                if (downloads.isEmpty()) list.addView(text(tr("本次打开应用后还没有下载。已完成的文件在 Downloads。", "No downloads this session. Completed files are in Downloads."), 15));
+                if (downloads.isEmpty()) list.addView(text(word(R.string.message_no_downloads_this_session_completed_files_are_i, R.string.message_no_downloads_this_session_completed_files_are_i_en), 15));
                 for (DownloadJob job : new ArrayList<>(downloads)) showDownloadRow(list, job);
                 handler.postDelayed(this, 1200);
             }
@@ -1401,14 +1652,14 @@ public final class MainActivity extends Activity {
             long bytes = row.getLong(row.getColumnIndexOrThrow(DownloadManager.COLUMN_BYTES_DOWNLOADED_SO_FAR));
             long total = row.getLong(row.getColumnIndexOrThrow(DownloadManager.COLUMN_TOTAL_SIZE_BYTES));
             String label = switch (state) {
-                case DownloadManager.STATUS_SUCCESSFUL -> tr("已完成", "Complete");
-                case DownloadManager.STATUS_FAILED -> tr("失败 · ", "Failed · ")
+                case DownloadManager.STATUS_SUCCESSFUL -> word(R.string.message_complete, R.string.message_complete_en);
+                case DownloadManager.STATUS_FAILED -> word(R.string.message_failed, R.string.message_failed_en)
                         + row.getInt(row.getColumnIndexOrThrow(DownloadManager.COLUMN_REASON));
-                case DownloadManager.STATUS_RUNNING -> tr("下载中", "Downloading");
-                default -> tr("等待中", "Waiting");
+                case DownloadManager.STATUS_RUNNING -> word(R.string.message_downloading, R.string.message_downloading_en);
+                default -> word(R.string.message_waiting, R.string.message_waiting_en);
             };
             list.addView(text(job.track().title + " · " + label, 15));
-            if (state == DownloadManager.STATUS_FAILED) list.addView(button(tr("重试", "Retry"), () -> {
+            if (state == DownloadManager.STATUS_FAILED) list.addView(button(word(R.string.message_retry, R.string.message_retry_en), () -> {
                 startDownload(job.track());
             }));
             if (state == DownloadManager.STATUS_RUNNING) {
@@ -1423,7 +1674,7 @@ public final class MainActivity extends Activity {
     private void open(String url) {
         if (!Track.https(url)) return;
         try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); }
-        catch (RuntimeException ex) { toast(tr("无法打开网页", "Unable to open page")); }
+        catch (RuntimeException ex) { toast(word(R.string.message_unable_to_open_page, R.string.message_unable_to_open_page_en)); }
     }
 
     private int dp(int size) { return Math.round(size * getResources().getDisplayMetrics().density); }
@@ -1443,12 +1694,30 @@ public final class MainActivity extends Activity {
         button.setAllCaps(false);
         button.setTextColor(INK);
         button.setTextSize(12);
+        button.setMinHeight(dp(48));
+        button.setMinimumHeight(dp(48));
         button.setMinWidth(0);
         button.setMinimumWidth(0);
         button.setPadding(dp(8),dp(7),dp(8),dp(7));
         button.setBackground(panel(SURFACE,10));
         button.setOnClickListener(v -> action.run());
         return button;
+    }
+
+    private Button iconButton(int icon, String label, Runnable action) {
+        Button view = button("", action);
+        view.setMinimumWidth(dp(48));
+        setIcon(view, icon, label, true);
+        return view;
+    }
+
+    private void setIcon(Button view, int icon, String label, boolean active) {
+        android.graphics.drawable.Drawable image = getDrawable(icon).mutate();
+        image.setTint(active ? GOLD : INK);
+        image.setBounds(0, 0, dp(24), dp(24));
+        view.setCompoundDrawables(null, image, null, null);
+        view.setContentDescription(label);
+        view.setSelected(active);
     }
 
     private void addRow(LinearLayout parent, Button... buttons) {
@@ -1464,11 +1733,16 @@ public final class MainActivity extends Activity {
 
     @Override protected void onSaveInstanceState(Bundle out) {
         out.putString("lyricTarget", lyricTarget);
+        out.putString("screen", currentScreen);
+        out.putString("query", query.getText().toString());
+        out.putInt("searchTab", searchTab);
+        out.putBoolean("player", playerDialog != null && playerDialog.isShowing());
         super.onSaveInstanceState(out);
     }
 
     @Override protected void onDestroy() {
         requestNumber++;
+        if (playerDialog != null) playerDialog.dismiss();
         worker.shutdownNow();
         artworkWorker.shutdownNow();
         handler.removeCallbacksAndMessages(null);

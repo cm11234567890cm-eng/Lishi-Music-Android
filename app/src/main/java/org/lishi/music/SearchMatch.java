@@ -4,13 +4,34 @@ import java.text.Normalizer;
 import java.util.Locale;
 
 final class SearchMatch {
-    private static final String[][] ARTISTS = {
+    private static volatile String[][] artists = {
         {"刘德华", "劉德華", "Andy Lau", "Lau Tak Wah"},
         {"张学友", "張學友", "Jacky Cheung", "Cheung Hok Yau"},
         {"邓丽君", "鄧麗君", "Teresa Teng"},
         {"周杰伦", "周杰倫", "Jay Chou"},
         {"Beyond"}
     };
+
+    static void setArtists(String[][] groups) { artists = groups; }
+
+    static String lookupTerm(String value) {
+        String key = normalize(value);
+        for (String[] group : artists) {
+            for (String alias : group) {
+                if (!key.equals(normalize(alias))) continue;
+                for (String alternative : group)
+                    if (alternative.matches("[A-Za-z].*")) return alternative;
+                return value;
+            }
+        }
+        return value;
+    }
+
+    static boolean sameRecording(Track first, Track second) {
+        String title = normalize(first.title);
+        return !title.isEmpty() && title.equals(normalize(second.title))
+                && sameArtist(first.creator, second.creator);
+    }
 
     static String normalize(String value) {
         return Normalizer.normalize(value == null ? "" : value, Normalizer.Form.NFKC)
@@ -19,7 +40,7 @@ final class SearchMatch {
 
     static boolean artistQuery(String query) {
         String q = normalize(query);
-        for (String[] group : ARTISTS) for (String alias : group)
+        for (String[] group : artists) for (String alias : group)
             if (q.equals(normalize(alias))) return true;
         return false;
     }
@@ -33,7 +54,7 @@ final class SearchMatch {
         String q = normalize(query);
         if (q.isEmpty()) return false;
         String artist = normalize(creator);
-        for (String[] group : ARTISTS) {
+        for (String[] group : artists) {
             for (String alias : group) {
                 if (!q.equals(normalize(alias))) continue;
                 for (String candidate : group)
