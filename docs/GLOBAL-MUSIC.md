@@ -36,9 +36,9 @@ Apple Marketing Tools 的公开地区榜单 feed（最多 100 条）用于展示
 - macOS Intel/Apple Silicon：Electron .app 预览，未公证，正式分发需合规签名。
 - Linux x64：桌面预览，额外兼容目标。
 - iPhone/iPad：先通过 HTTPS 网页和添加主屏幕体验；原生签名和公开 App Store 分发另行验收，Apple Developer Program 通常 USD99/年，未经用户同意不得付费。
-- Android TV/Google TV：独立 TvActivity、Leanback launcher、遥控器焦点及大按钮，现有 Media3 播放器和榜单查询；TV 专属搜索、分类、焦点和实体设备待验收。
+- Android TV/Google TV/安卓电视盒子：统一 APK，兼容符合要求的 Android 设备；独立 TvActivity、Leanback launcher、遥控器焦点及大按钮，现有 Media3 播放器和榜单查询；TV 专属搜索、分类、焦点和实体设备待验收。
 - Apple TV：tvOS 独立原生目标，签名及商店审核尚未完成；不假设 Safari/PWA 可直接安装在 Apple TV。
-- Samsung Tizen TV、LG webOS：可复用网页界面，但需要各自 SDK、遥控器兼容、签名、封装及商店审核；尚未完成原生封装。
+- 排除范围（用户明确要求）：不开发 Samsung Tizen TV、LG webOS 或其他电视平台，不为其新增 SDK、封装、构建、测试或商店发布任务。电视开发范围仅 Android TV、Google TV、安卓电视盒子和 Apple TV。三星/LG 手机、电脑及已有非电视平台计划不受此条影响。
 - TV 目标：大字体、方向键/确认键/返回键、连续播放、家庭/派对/商业场景、适配大屏；商用公开播放需相应许可，不提供未经许可的音乐。跨平台共同验收榜单来源、语言切换、真实音频、安装/更新、断网表现及安全性。先验证可运行成品再扩展。
 CI: .github/workflows/cross-platform-preview.yml；产物仅测试预览，未证实生成前不得称已发布。当前没有实际跨设备账号同步，不承诺收藏自动同步。所有平台不得擅自新增费用。
-参考：https://developer.apple.com/programs/ ; https://developer.android.com/training/tv/get-started/create ; https://developer.samsung.com/smarttv/develop ; https://webostv.developer.lge.com/develop/getting-started/developer-workflow 。
+参考：https://developer.apple.com/programs/ ; https://developer.android.com/training/tv/get-started/create 。
