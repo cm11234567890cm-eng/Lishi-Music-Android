@@ -489,6 +489,7 @@ public final class MainActivity extends Activity {
     private void search() {
         String word = query.getText().toString().trim();
         if (word.isEmpty()) { toast(tr("请输入搜索词", "Enter a search term")); return; }
+        if (word.equalsIgnoreCase("isiZulu") || word.equalsIgnoreCase("Zulu") || word.equals("祖鲁语")) { showLanguageDiscovery("isiZulu"); return; }
         int request = ++requestNumber;
         displayedGroup = "";
         shown.clear();
@@ -631,7 +632,7 @@ public final class MainActivity extends Activity {
         return switch (code) {
             case "us" -> "https://music.apple.com/us/playlist/top-100-usa/pl.606afcbb70264d2eb2b51d8dbcfa6a12";
             case "za" -> "https://music.apple.com/za/playlist/top-100-south-africa/pl.447bd05172824b89bd745628f7f54c18";
-            case "cn" -> "https://music.apple.com/cn/new";
+            case "cn" -> "https://music.apple.com/cn/playlist/pl.939cf56e73c44970b81fd9648f859223";
             case "jp" -> "https://music.apple.com/jp/playlist/top-100-japan/pl.043a2c9876114d95a4659988497567be";
             default -> "https://music.apple.com/" + code + "/new";
         };
@@ -675,14 +676,20 @@ public final class MainActivity extends Activity {
         if (language.equals("Afrikaans")) {
             results.addView(button("Apple Music Afrikaans", () -> open("https://music.apple.com/za/curator/apple-music-afrikaans/982300891")));
         } else if (language.equals("isiZulu")) {
-            results.addView(button(tr("祖鲁传统风格：Maskandi", "Zulu folk style: Maskandi"),
-                    () -> open("https://music.apple.com/za/playlist/maskandi-hits/pl.1b3f12458535471d97fc6891a7487b07")));
+            tile(tr("祖鲁传统风格：Maskandi 热门歌单","Maskandi Hits"),tr("Apple Music 官方歌单 · 外部播放","Apple Music playlist · External playback"),
+                () -> open("https://music.apple.com/za/playlist/maskandi-hits/pl.1b3f12458535471d97fc6891a7487b07"),WINE);
+            tile(tr("Maskandi 经典歌单","Maskandi Essentials"),tr("Apple Music 官方歌单 · 外部播放","Apple Music playlist · External playback"),
+                () -> open("https://music.apple.com/za/playlist/maskandi-essentials/pl.4fe0473b939e4e5e884c9fcc4db57d0f"),SURFACE);
+            tile("Ukhozi FM",tr("SABC 祖鲁语广播 · 音乐及节目 · 外部收听","SABC isiZulu radio · Music and talk · External listening"),
+                () -> open("https://sabc-plus.com/radio/332/Ukhozi-FM"),SURFACE);
+            tile(tr("探索 Maskandi 可播放曲目","Discover playable Maskandi tracks"),tr("关键词候选，不是语言认证","Keyword candidates, not verified language labels"),
+                () -> { query.setText("Maskandi"); runSearch(); },SURFACE);
         } else if (language.equals("isiXhosa")) {
             results.addView(button("Yanga Chief Essentials · Xhosa rap", () -> open("https://music.apple.com/za/playlist/yanga-chief-essentials/pl.5f0c43436d11493e8f94124e2e2a4e5f")));
         }
         results.addView(text(tr("歌单可能含多语歌曲。尚无可靠逐曲语言标签，不将关键词结果标记为已验证语言。",
                 "Playlists may contain multiple languages. Keyword matches are not verified song-language labels."), 14));
-        results.addView(button(tr("按语言关键词搜索候选歌曲", "Search candidates by language keyword"), () -> {
+        if (!language.equals("isiZulu")) results.addView(button(tr("按语言关键词搜索候选歌曲", "Search candidates by language keyword"), () -> {
             query.setText(language);
             search();
         }));
@@ -740,7 +747,7 @@ public final class MainActivity extends Activity {
             } catch (Exception ex) {
                 runOnUiThread(() -> {
                     if (request != requestNumber || isDestroyed()) return;
-                    status.setText(name + tr(" · 官方榜单暂不可用", " · Official chart unavailable"));
+                    status.setText(name + tr(" · 官方榜单暂不可用", " · Official chart unavailable") + "\n" + ex.getClass().getSimpleName() + (ex.getMessage() == null ? "" : " · " + ex.getMessage()));
                     tile(tr("重新加载榜单","Retry chart"),tr("网络失败或该地区未提供数据","Network error or unavailable country"),()->showCountryChart(code),WINE);
                     tile(tr("探索其他音乐","Discover other music"),tr("独立来源 · 不冒充此地区榜单","Separate source · not this country chart"),this::showTrending,SURFACE);
                     addRow(results,button(tr("切换地区","Change region"),this::showChartsHub),
