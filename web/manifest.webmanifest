@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "Global Music · 全球音乐",
+  "short_name": "Global Music",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#102b35",
+  "theme_color": "#102b35",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
