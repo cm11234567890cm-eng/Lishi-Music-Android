@@ -1,0 +1,5 @@
+0.2.1-alpha release candidate
+8/8 policy and URL checks passed.
+Cloud Gradle assembleDebug and lintDebug succeeded; lint 0 errors, 6 warnings.
+APK v2 signature verification passed.
+See docs/VALIDATION.md for source, device and GitHub Actions evidence.

@@ -1,0 +1,162 @@
+package org.lishi.music;
+
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.List;
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+final class Catalog {
+    static final String AGENT = "LishiMusicAndroid/0.2 (https://github.com/cm11234567890cm-eng/Lishi-Music-Android)";
+    private static final String AUDIUS_BASE = "https://api.audius.co/v1/";
+
+    enum Source {
+        AUDIUS("Audius"), AUDIUS_ALBUMS("Audius 专辑"), COMMONS("Wikimedia Commons"), OPENVERSE("Openverse");
+
+        final String label;
+        Source(String label) { this.label = label; }
+
+        List<Track> search(String query) throws Exception {
+            return switch (this) {
+                case AUDIUS -> audius(query);
+                case AUDIUS_ALBUMS -> audiusAlbums(query);
+                case COMMONS -> commons(query);
+                case OPENVERSE -> openverse(query);
+            };
+        }
+    }
+
+    private static JSONObject json(String address) throws Exception {
+        HttpURLConnection connection = (HttpURLConnection) new URL(address).openConnection();
+        connection.setInstanceFollowRedirects(false);
+        connection.setConnectTimeout(8000);
+        connection.setReadTimeout(8000);
+        connection.setRequestProperty("User-Agent", AGENT);
+        connection.setRequestProperty("Accept", "application/json");
+        try {
+            int code = connection.getResponseCode();
+            if (code != 200) throw new IOException("HTTP " + code);
+            ByteArrayOutputStream output = new ByteArrayOutputStream();
+            try (InputStream input = connection.getInputStream()) {
+                byte[] chunk = new byte[8192];
+                int count;
+                while ((count = input.read(chunk)) != -1) {
+                    if (output.size() + count > 2_000_000) throw new IOException("响应过大");
+                    output.write(chunk, 0, count);
+                }
+            }
+            return new JSONObject(new String(output.toByteArray(), StandardCharsets.UTF_8));
+        } finally {
+            connection.disconnect();
+        }
+    }
+
+    private static String encode(String value) throws Exception {
+        return URLEncoder.encode(value, "UTF-8");
+    }
+
+    private static List<Track> audius(String query) throws Exception {
+        JSONArray rows = json(AUDIUS_BASE + "tracks/search?limit=15&query=" + encode(query)).getJSONArray("data");
+        return audiusTracks(rows, "");
+    }
+
+    private static List<Track> audiusAlbums(String query) throws Exception {
+        JSONArray albums = json(AUDIUS_BASE + "search/full?query=" + encode(query))
+                .getJSONObject("data").getJSONArray("albums");
+        for (int i = 0; i < albums.length(); i++) {
+            JSONObject album = albums.getJSONObject(i);
+            String id = album.optString("id");
+            if (!album.optBoolean("is_album") || album.optBoolean("is_private")
+                    || album.optBoolean("is_stream_gated") || !id.matches("[A-Za-z0-9]+")) continue;
+            JSONObject access = album.optJSONObject("access");
+            if (access != null && !access.optBoolean("stream", true)) continue;
+            JSONArray songs = json(AUDIUS_BASE + "playlists/" + id + "/tracks?limit=15").getJSONArray("data");
+            return audiusTracks(songs, album.optString("playlist_name"));
+        }
+        return java.util.Collections.emptyList();
+    }
+
+    private static List<Track> audiusTracks(JSONArray rows, String album) throws Exception {
+        ArrayList<Track> result = new ArrayList<>();
+        for (int i = 0; i < rows.length(); i++) {
+            JSONObject song = rows.getJSONObject(i);
+            JSONObject streamConditions = song.optJSONObject("stream_conditions");
+            JSONObject access = song.optJSONObject("access");
+            if (song.optBoolean("is_stream_gated") || song.optBoolean("is_unlisted")
+                    || !song.optBoolean("is_available", true)
+                    || (access != null && !access.optBoolean("stream", true))
+                    || (streamConditions != null && streamConditions.length() > 0)) continue;
+            String id = song.optString("id");
+            String permalink = song.optString("permalink");
+            if (!id.matches("[A-Za-z0-9]+") || !permalink.startsWith("/") || permalink.startsWith("//")) continue;
+            JSONObject user = song.optJSONObject("user");
+            JSONObject art = song.optJSONObject("artwork");
+            result.add(new Track(song.optString("title"), user == null ? "" : user.optString("name"),
+                    "Audius", "公开在线播放", "", AUDIUS_BASE + "tracks/" + id + "/stream",
+                    "https://audius.co" + permalink, album,
+                    art == null ? "" : art.optString("150x150"), ""));
+        }
+        return result;
+    }
+
+    private static List<Track> commons(String query) throws Exception {
+        String address = "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2"
+                + "&generator=search&gsrnamespace=6&gsrlimit=15&prop=imageinfo"
+                + "&iiprop=url%7Cmime%7Cextmetadata&iiextmetadatafilter=LicenseShortName%7CLicenseUrl%7CArtist"
+                + "&gsrsearch=" + encode(query + " filetype:audio");
+        JSONObject found = json(address).optJSONObject("query");
+        JSONArray rows = found == null ? null : found.optJSONArray("pages");
+        ArrayList<Track> result = new ArrayList<>();
+        if (rows == null) return result;
+        boolean chineseQuery = java.util.regex.Pattern.compile("\\p{IsHan}").matcher(query).find();
+        List<JSONObject> ordered = new ArrayList<>();
+        for (int i = 0; i < rows.length(); i++) ordered.add(rows.getJSONObject(i));
+        ordered.sort(java.util.Comparator.comparingInt(row -> row.optInt("index")));
+        for (JSONObject row : ordered) {
+            JSONArray infos = row.optJSONArray("imageinfo");
+            if (infos == null || infos.length() == 0) continue;
+            JSONObject info = infos.getJSONObject(0);
+            String mime = info.optString("mime");
+            if (!mime.startsWith("audio/") && !mime.equals("application/ogg")) continue;
+            JSONObject metadata = info.optJSONObject("extmetadata");
+            String license = meta(metadata, "LicenseShortName");
+            String licenseUrl = meta(metadata, "LicenseUrl");
+            String page = info.optString("descriptionurl");
+            String audio = info.optString("url");
+            if (!Track.https(audio) || !Track.https(page) || !Track.https(licenseUrl)
+                    || !license.matches("(?i)(CC BY(?:-SA)? [1-4]\\.[05]|CC0(?: 1\\.0)?|Public domain)")) continue;
+            String title = row.optString("title").replaceFirst("^File:", "").replaceFirst("\\.[^.]+$", "");
+            String artist = android.text.Html.fromHtml(meta(metadata, "Artist"),
+                    android.text.Html.FROM_HTML_MODE_LEGACY).toString().trim();
+            if (chineseQuery && !title.contains(query) && !artist.contains(query)) continue;
+            result.add(new Track(title, artist, "Wikimedia Commons", license, licenseUrl, audio, page,
+                    "", "", audio));
+        }
+        return result;
+    }
+
+    private static String meta(JSONObject metadata, String name) {
+        JSONObject entry = metadata == null ? null : metadata.optJSONObject(name);
+        return entry == null ? "" : entry.optString("value");
+    }
+
+    private static List<Track> openverse(String query) throws Exception {
+        JSONArray rows = json("https://api.openverse.org/v1/audio/?category=music&page_size=15&q="
+                + encode(query)).getJSONArray("results");
+        ArrayList<Track> result = new ArrayList<>();
+        for (int i = 0; i < rows.length(); i++) {
+            JSONObject row = rows.getJSONObject(i);
+            Track track = new Track(row.optString("title"), row.optString("creator"), "Openverse",
+                    row.optString("license"), row.optString("license_url"), row.optString("url"),
+                    row.optString("foreign_landing_url"), "", row.optString("thumbnail"), "");
+            if (track.eligible()) result.add(track);
+        }
+        return result;
+    }
+}

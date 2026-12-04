@@ -1,0 +1,29 @@
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=<workspace>/android-runtime/tmp
+Info: Parsing <cloud-tools>/sdk/build-tools/34.0.0/package.xml
+Info: Parsing legacy package: <cloud-tools>/sdk/cmdline-tools/latest
+Info: Parsing <cloud-tools>/sdk/emulator/package.xml
+Info: Parsing <cloud-tools>/sdk/platform-tools/package.xml
+Info: Parsing <cloud-tools>/sdk/platforms/android-35/package.xml
+                                                                                Info: Preparing "Install Google APIs Intel x86_64 Atom System Image API 35 (revision 9)".
+                                                                                Warning: An error occurred while preparing SDK package Google APIs Intel x86_64 Atom System Image: No space left on device.
+java.io.IOException: No space left on device
+	at java.base/sun.nio.ch.UnixFileDispatcherImpl.write0(Native Method)
+	at java.base/sun.nio.ch.UnixFileDispatcherImpl.write(UnixFileDispatcherImpl.java:65)
+	at java.base/sun.nio.ch.IOUtil.writeFromNativeBuffer(IOUtil.java:137)
+	at java.base/sun.nio.ch.IOUtil.write(IOUtil.java:102)
+	at java.base/sun.nio.ch.IOUtil.write(IOUtil.java:72)
+	at java.base/sun.nio.ch.FileChannelImpl.write(FileChannelImpl.java:300)
+	at java.base/sun.nio.ch.ChannelOutputStream.writeFully(ChannelOutputStream.java:68)
+	at java.base/sun.nio.ch.ChannelOutputStream.write(ChannelOutputStream.java:105)
+	at java.base/java.io.BufferedOutputStream.implWrite(BufferedOutputStream.java:217)
+	at java.base/java.io.BufferedOutputStream.write(BufferedOutputStream.java:200)
+	at com.android.repository.util.InstallerUtil.readZipEntry(InstallerUtil.java:190)
+	at com.android.repository.util.InstallerUtil.unzip(InstallerUtil.java:146)
+	at com.android.repository.impl.installer.BasicInstaller.doPrepare(BasicInstaller.java:91)
+	at com.android.repository.impl.installer.AbstractPackageOperation.prepare(AbstractPackageOperation.java:340)
+	at com.android.sdklib.tool.sdkmanager.SdkPackagesAction.applyPackageOperation(SdkPackagesAction.java:38)
+	at com.android.sdklib.tool.sdkmanager.InstallAction.execute(InstallAction.java:96)
+	at com.android.sdklib.tool.sdkmanager.SdkManagerCli.run(SdkManagerCli.java:104)
+	at com.android.sdklib.tool.sdkmanager.SdkManagerCli.main(SdkManagerCli.java:81)
+	at com.android.sdklib.tool.sdkmanager.SdkManagerCli.main(SdkManagerCli.java:48)
+                                                                                Info: "Install Google APIs Intel x86_64 Atom System Image API 35 (revision 9)" failed.

@@ -1,0 +1,341 @@
+{
+  "utc": "2026-12-04T06:13:41.075067+00:00",
+  "scope": "Cloud runner only. Search responses and decoded audio samples. No Android or geographic validation.",
+  "observations": [
+    {
+      "source": "Audius",
+      "query": "piano",
+      "search": {
+        "http": 200,
+        "ms": 4968,
+        "mime": "application/json",
+        "error": "",
+        "curl_exit": 0
+      },
+      "samples": [
+        {
+          "title": "Piano Fala",
+          "license": "公开在线播放",
+          "http": 206,
+          "ms": 13683,
+          "mime": "audio/mpeg",
+          "error": "",
+          "curl_exit": 0,
+          "decoded": true
+        },
+        {
+          "title": "Z Piano Medley",
+          "license": "公开在线播放",
+          "http": 206,
+          "ms": 14371,
+          "mime": "audio/mpeg",
+          "error": "",
+          "curl_exit": 0,
+          "decoded": true
+        }
+      ],
+      "eligible_results": 15
+    },
+    {
+      "source": "Audius",
+      "query": "Mozart",
+      "search": {
+        "http": 200,
+        "ms": 5088,
+        "mime": "application/json",
+        "error": "",
+        "curl_exit": 0
+      },
+      "samples": [
+        {
+          "title": "Classical music. Tchaikovsky, Mozart, Vivaldi",
+          "license": "公开在线播放",
+          "http": 206,
+          "ms": 13576,
+          "mime": "audio/mpeg",
+          "error": "",
+          "curl_exit": 0,
+          "decoded": true
+        },
+        {
+          "title": "Mozart - Piano concerto No. 24 - Electric guitar/bass version",
+          "license": "公开在线播放",
+          "http": 206,
+          "ms": 14380,
+          "mime": "audio/mpeg",
+          "error": "",
+          "curl_exit": 0,
+          "decoded": true
+        }
+      ],
+      "eligible_results": 15
+    },
+    {
+      "source": "Audius",
+      "query": "春江花月夜",
+      "search": {
+        "http": 200,
+        "ms": 5020,
+        "mime": "application/json",
+        "error": "",
+        "curl_exit": 0
+      },
+      "samples": [
+        {
+          "title": "春江花月夜",
+          "license": "公开在线播放",
+          "http": 206,
+          "ms": 13633,
+          "mime": "audio/mpeg",
+          "error": "",
+          "curl_exit": 0,
+          "decoded": true
+        },
+        {
+          "title": "七月の冒険 _ Adventures in July",
+          "license": "公开在线播放",
+          "http": 206,
+          "ms": 14411,
+          "mime": "audio/mpeg",
+          "error": "",
+          "curl_exit": 0,
+          "decoded": true
+        }
+      ],
+      "eligible_results": 11
+    },
+    {
+      "source": "Audius",
+      "query": "钢琴",
+      "search": {
+        "http": 200,
+        "ms": 5050,
+        "mime": "application/json",
+        "error": "",
+        "curl_exit": 0
+      },
+      "samples": [
+        {
+          "title": "钢琴",
+          "license": "公开在线播放",
+          "http": 206,
+          "ms": 13574,
+          "mime": "audio/mpeg",
+          "error": "",
+          "curl_exit": 0,
+          "decoded": true
+        },
+        {
+          "title": "50钢琴诗人",
+          "license": "公开在线播放",
+          "http": 206,
+          "ms": 14445,
+          "mime": "audio/mpeg",
+          "error": "",
+          "curl_exit": 0,
+          "decoded": true
+        }
+      ],
+      "eligible_results": 15
+    },
+    {
+      "source": "Wikimedia Commons",
+      "query": "piano",
+      "search": {
+        "http": 200,
+        "ms": 4370,
+        "mime": "application/json; charset=utf-8",
+        "error": "",
+        "curl_exit": 0
+      },
+      "samples": [
+        {
+          "title": "File:Outing- Chinese kids' Piano Song - Junjun's edition (selected from real piano lesson).ogg",
+          "license": "CC BY-SA 4.0",
+          "http": 206,
+          "ms": 4820,
+          "mime": "application/ogg",
+          "error": "",
+          "curl_exit": 0,
+          "decoded": true
+        },
+        {
+          "title": "File:Cole Porter’s “I Love You” - JMC, Han's Piano Edition.ogg",
+          "license": "CC BY-SA 4.0",
+          "http": 206,
+          "ms": 3674,
+          "mime": "application/ogg",
+          "error": "",
+          "curl_exit": 0,
+          "decoded": true
+        }
+      ],
+      "eligible_results": 12
+    },
+    {
+      "source": "Wikimedia Commons",
+      "query": "Mozart",
+      "search": {
+        "http": 200,
+        "ms": 4802,
+        "mime": "application/json; charset=utf-8",
+        "error": "",
+        "curl_exit": 0
+      },
+      "samples": [
+        {
+          "title": "File:Mozart - Eine kleine Nachtmusik - 1. Allegro.ogg",
+          "license": "CC BY-SA 2.0",
+          "http": 206,
+          "ms": 4393,
+          "mime": "application/ogg",
+          "error": "",
+          "curl_exit": 0,
+          "decoded": true
+        },
+        {
+          "title": "File:Turkey March for Mozart and Memory JMC, Han.ogg",
+          "license": "CC BY-SA 4.0",
+          "http": 206,
+          "ms": 3694,
+          "mime": "application/ogg",
+          "error": "",
+          "curl_exit": 0,
+          "decoded": true
+        }
+      ],
+      "eligible_results": 10
+    },
+    {
+      "source": "Wikimedia Commons",
+      "query": "春江花月夜",
+      "search": {
+        "http": 200,
+        "ms": 4387,
+        "mime": "application/json; charset=utf-8",
+        "error": "",
+        "curl_exit": 0
+      },
+      "samples": [],
+      "eligible_results": 0
+    },
+    {
+      "source": "Wikimedia Commons",
+      "query": "钢琴",
+      "search": {
+        "http": 200,
+        "ms": 4764,
+        "mime": "application/json; charset=utf-8",
+        "error": "",
+        "curl_exit": 0
+      },
+      "samples": [
+        {
+          "title": "File:LL-Q9186 (yue)-Luilui6666-弹钢琴.wav",
+          "license": "CC BY-SA 4.0",
+          "http": 206,
+          "ms": 4340,
+          "mime": "audio/x-wav",
+          "error": "",
+          "curl_exit": 0,
+          "decoded": true
+        }
+      ],
+      "eligible_results": 1
+    },
+    {
+      "source": "Openverse",
+      "query": "piano",
+      "search": {
+        "http": 200,
+        "ms": 3445,
+        "mime": "application/json",
+        "error": "",
+        "curl_exit": 0
+      },
+      "samples": [
+        {
+          "title": "Old Movie Ragtime Piano",
+          "license": "by-nc-nd",
+          "http": 206,
+          "ms": 4875,
+          "mime": "audio/mpeg",
+          "error": "",
+          "curl_exit": 0,
+          "decoded": true
+        },
+        {
+          "title": "Inspiring Cinematic Piano (Version 1)",
+          "license": "by-nc-nd",
+          "http": 206,
+          "ms": 5032,
+          "mime": "audio/mpeg",
+          "error": "",
+          "curl_exit": 0,
+          "decoded": true
+        }
+      ],
+      "eligible_results": 15
+    },
+    {
+      "source": "Openverse",
+      "query": "Mozart",
+      "search": {
+        "http": 200,
+        "ms": 4095,
+        "mime": "application/json",
+        "error": "",
+        "curl_exit": 0
+      },
+      "samples": [
+        {
+          "title": "Mozart, W.A.: Sonata No. 16 in C Major, K. 545 - II. Andante",
+          "license": "by-nc-sa",
+          "http": 206,
+          "ms": 5209,
+          "mime": "audio/mpeg",
+          "error": "",
+          "curl_exit": 0,
+          "decoded": true
+        },
+        {
+          "title": "W.A. Mozart - Quartet in G minor, KV 478 - I. Allegro - Quartetto Avos",
+          "license": "by-nc-nd",
+          "http": 206,
+          "ms": 6255,
+          "mime": "audio/mpeg",
+          "error": "",
+          "curl_exit": 0,
+          "decoded": true
+        }
+      ],
+      "eligible_results": 15
+    },
+    {
+      "source": "Openverse",
+      "query": "春江花月夜",
+      "search": {
+        "http": 200,
+        "ms": 210,
+        "mime": "application/json",
+        "error": "",
+        "curl_exit": 0
+      },
+      "samples": [],
+      "eligible_results": 0
+    },
+    {
+      "source": "Openverse",
+      "query": "钢琴",
+      "search": {
+        "http": 200,
+        "ms": 225,
+        "mime": "application/json",
+        "error": "",
+        "curl_exit": 0
+      },
+      "samples": [],
+      "eligible_results": 0
+    }
+  ]
+}
