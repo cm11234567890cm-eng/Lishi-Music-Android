@@ -69,7 +69,8 @@ final class PersonalSources {
 
     private static void rss(List<Track> results, byte[] input, String base) throws Exception {
         XmlPullParser parser = Xml.newPullParser();
-        parser.setFeature(XmlPullParser.FEATURE_PROCESS_DOCDECL, false);
+        if (parser.getFeature(XmlPullParser.FEATURE_PROCESS_DOCDECL))
+            parser.setFeature(XmlPullParser.FEATURE_PROCESS_DOCDECL, false);
         parser.setInput(new ByteArrayInputStream(input), null);
         int depth = -1;
         String title = "", audio = "";
