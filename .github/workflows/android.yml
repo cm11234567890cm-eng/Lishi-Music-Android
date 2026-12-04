@@ -35,10 +35,10 @@ jobs:
       - name: Verify APK and generate checksum
         run: |
           mkdir -p out
-          cp app/build/outputs/apk/debug/app-debug.apk out/Lishi-Music-Android-0.2.1-alpha.apk
+          cp app/build/outputs/apk/debug/app-debug.apk out/Global-Music-Android-0.4.0-alpha.apk
           cd out
-          "${ANDROID_HOME}/build-tools/34.0.0/apksigner" verify --verbose Lishi-Music-Android-0.2.1-alpha.apk
-          sha256sum Lishi-Music-Android-0.2.1-alpha.apk | tee SHA256SUMS.txt
+          "${ANDROID_HOME}/build-tools/34.0.0/apksigner" verify --verbose Global-Music-Android-0.4.0-alpha.apk
+          sha256sum Global-Music-Android-0.4.0-alpha.apk | tee SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
