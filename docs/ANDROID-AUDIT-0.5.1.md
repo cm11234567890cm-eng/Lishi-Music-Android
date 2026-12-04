@@ -25,6 +25,8 @@
 - JVM 策略在两版均为 8/8。匹配检查从 13/13 到 17/17。深色次要文字在背景、普通面板、强调面板上的理论对比度分别为 9.38:1、7.97:1、6.10:1。浅色为 6.74:1、5.93:1、5.36:1。计算基于源色，不代表已测完禁用状态、混合颜色和读屏流程。 个人音源另做了 JVM 解析测试，HTTPS 直链、M3U、PLS、RSS、明文过滤和拒绝文档声明共 8/8。首次 KXml 测试暴露了对已关闭的特性再次设置的问题，修复后复测通过。
 - [Linux 模拟器尝试](https://github.com/cm11234567890cm-eng/Lishi-Music-Android/actions/runs/47322635800)在 KVM 权限检查失败，未开始执行设备脚本。未将构建通过算作模拟器安装成功。
 - [Intel macOS 模拟器运行](https://github.com/cm11234567890cm-eng/Lishi-Music-Android/actions/runs/47323029017)已经启动 API 35，但 adb install 超过旧脚本的 30 秒上限，界面及音频测试未运行。复试增加核心、内存和安装时限。
+- [Intel 再试](https://github.com/cm11234567890cm-eng/Lishi-Music-Android/actions/runs/47325181479)已装入测试 APK，进入前台启动检查后 am start -W 返回 Status: timeout。没有通过界面、播放或恢复检查。其运行器 AndroidRuntime 日志无输出，暂无证据将超时归因为应用崩溃。
+- [最终源码的模拟器复测](https://github.com/cm11234567890cm-eng/Lishi-Music-Android/actions/runs/47325433810)启动 API 35 并装入测试 APK，前台启动命令返回 224。构建产物内的 AndroidRuntime 日志记录到模拟器系统进程和 SystemUI 的 DeadSystemException，未取得应用界面或播放通过证据。
 - 蓝牙耳机键、来电打断、实际手机锁屏和通知栏、音频从点击到出声仍需 S23 Ultra。设备强制停止不可能保持正在出声，交付的恢复策略是记住队列和位置，重新打开后暂停等待用户。
 
 ## 20 词改前／改后实测
