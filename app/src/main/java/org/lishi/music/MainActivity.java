@@ -258,6 +258,7 @@ public final class MainActivity extends Activity {
     private void showHome() {
         clearPage(tr("发现 · 世界无界，音乐无疆", "Discover · Music without borders"));
         tile(tr("全球音乐榜", "World charts"), tr("国家和地区 · 官方榜单", "Countries and regions · Official charts"), this::showChartsHub, WINE);
+        tile(tr("全球音乐电台","World radio"),tr("按国家和语言探索电台 · 个人收听","Explore stations by country and language · personal listening"),()->showRadio(region,""),SURFACE);
         addRow(results, button(tr("热门歌曲", "Trending"), this::showTrending),
                 button(tr("场景音乐", "Scenes"), this::showScenes),
                 button(tr("歌手专辑", "Artists"), this::showArtistDirectory));
@@ -288,6 +289,50 @@ public final class MainActivity extends Activity {
             });
         });
     }
+    private void showRadio(String code, String language) {
+        clearPage(tr("全球电台","World radio"));
+        section(tr("可尝试直接收听 · 官方播放器预设","Try in-app listening · official player preset"));
+        for (Track t : PublicSources.radioParadise()) {
+            tile(t.title,tr("直播 · 非商用 · FLAC 高流量 · 不可下载","Live · personal listening · high-data FLAC · no download"),
+                ()->playTrack(t,java.util.Collections.singletonList(t)),WINE);
+        }
+        addRow(results,button(tr("全球电台","All countries"),()->showRadio("","")),
+            button(tr("当前地区","Current region"),()->showRadio(region,"")),
+            button(tr("祖鲁语电台","Zulu radio"),()->showRadio("za","zulu")));
+        addRow(results,button(tr("中国","China"),()->showRadio("cn","")),
+            button(tr("南非","South Africa"),()->showRadio("za","")),
+            button(tr("美国","USA"),()->showRadio("us","")));
+        addRow(results,button(tr("科萨语","Xhosa"),()->showRadio("za","xhosa")),
+            button("Afrikaans",()->showRadio("za","afrikaans")));
+        section(tr("电台目录 · 外部官方收听","Station directory · external listening"));
+        status.setText(tr("正在获取 Radio Browser 目录","Loading Radio Browser directory"));
+        int request = requestNumber;
+        worker.execute(()->{
+            try {
+                org.json.JSONArray rows=PublicSources.stations(code,language);
+                runOnUiThread(()->{
+                    if(request!=requestNumber||isDestroyed())return;
+                    int count=0;
+                    for(int i=0;i<rows.length();i++){
+                        org.json.JSONObject r=rows.optJSONObject(i);if(r==null)continue;
+                        String id=r.optString("stationuuid");
+                        if(!id.matches("[0-9a-fA-F-]{36}"))continue;
+                        String name=r.optString("name").trim();if(name.isEmpty())continue;
+                        String subtitle=r.optString("country")+" · "+r.optString("language")+" · "+r.optString("tags");
+                        tile(name,subtitle+" · "+tr("查看电台资料及收听方式","Station information and listening options"),
+                            ()->open("https://www.radio-browser.info/history/"+id),SURFACE);
+                        count++;
+                    }
+                    status.setText("Radio Browser · "+count+tr(" 个电台目录结果（不保证可播放）"," directory results (playback not guaranteed)"));
+                    if(count==0)tile(tr("没有匹配电台","No matching stations"),tr("尝试全部地区","Try all countries"),()->showRadio("",""),SURFACE);
+                });
+            }catch(Exception e){runOnUiThread(()->{if(request!=requestNumber||isDestroyed())return;
+                status.setText(tr("电台目录加载失败：","Station directory unavailable: ")+e.getClass().getSimpleName());
+                tile(tr("重新加载","Retry"),"Radio Browser",()->showRadio(code,language),SURFACE);
+            });}
+        });
+    }
+
     private void showChartsHub() {
         clearPage(tr("全球榜单 · 选择地区", "World charts · Choose region"));
         String[][] regions = {{"cn","中国","China"},{"za","南非","South Africa"},{"us","美国","USA"},
@@ -322,7 +367,7 @@ public final class MainActivity extends Activity {
         addRow(results, button(tr("检查更新", "Updates"), () -> open(RELEASES)), button(tr("用户反馈", "Feedback"), this::showFeedback));
         tile(tr("贡献公开音源", "Contribute music sources"), tr("推荐授权平台、公开接口、电台或原创音乐", "Suggest authorized platforms, APIs, radio or original music"),
             this::showSourceContribution, WINE);
-        tile(tr("音源与授权", "Sources and rights"), "Audius · Wikimedia Commons · Openverse", () ->
+        tile(tr("音源与授权", "Sources and rights"), "Audius · Wikimedia Commons · Openverse · Internet Archive · Radio Browser", () ->
             new AlertDialog.Builder(this).setMessage(tr("只播放来源允许访问的内容；仅下载明确授权的文件。榜单资料不等于完整播放授权。", "Playback and downloads respect source permissions. Chart metadata is not playback authorization.")).setPositiveButton(tr("关闭", "Close"), null).show(), SURFACE);
     }
     private String clock(long ms) {
@@ -694,6 +739,7 @@ public final class MainActivity extends Activity {
                 () -> open("https://music.apple.com/za/playlist/maskandi-hits/pl.1b3f12458535471d97fc6891a7487b07"),WINE);
             tile(tr("Maskandi 经典歌单","Maskandi Essentials"),tr("Apple Music 官方歌单 · 外部播放","Apple Music playlist · External playback"),
                 () -> open("https://music.apple.com/za/playlist/maskandi-essentials/pl.4fe0473b939e4e5e884c9fcc4db57d0f"),SURFACE);
+            tile(tr("祖鲁语电台目录","Zulu radio directory"),"Radio Browser",()->showRadio("za","zulu"),SURFACE);
             tile("Ukhozi FM",tr("SABC 祖鲁语广播 · 音乐及节目 · 外部收听","SABC isiZulu radio · Music and talk · External listening"),
                 () -> open("https://sabc-plus.com/radio/332/Ukhozi-FM"),SURFACE);
             tile(tr("探索 Maskandi 可播放曲目","Discover playable Maskandi tracks"),tr("关键词候选，不是语言认证","Keyword candidates, not verified language labels"),
@@ -721,6 +767,7 @@ public final class MainActivity extends Activity {
         results.addView(button(tr("打开官方音乐榜（外部）", "Open official chart (external)"),
                 () -> open(chartPage(code))));
         if (code.equals("za")) addSouthAfricaSections();
+        results.addView(button(tr("收听本地电台","Local radio"),()->showRadio(code,"")));
         worker.execute(() -> {
             try {
                 org.json.JSONObject loaded;
