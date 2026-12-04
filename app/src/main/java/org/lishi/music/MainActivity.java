@@ -320,6 +320,8 @@ public final class MainActivity extends Activity {
         clearPage(tr("设置与帮助", "Settings and help"));
         addRow(results, button(tr("界面语言", "Language"), this::chooseLanguage), button(tr("选择地区", "Region"), this::chooseRegion));
         addRow(results, button(tr("检查更新", "Updates"), () -> open(RELEASES)), button(tr("用户反馈", "Feedback"), this::showFeedback));
+        tile(tr("贡献公开音源", "Contribute music sources"), tr("推荐授权平台、公开接口、电台或原创音乐", "Suggest authorized platforms, APIs, radio or original music"),
+            this::showSourceContribution, WINE);
         tile(tr("音源与授权", "Sources and rights"), "Audius · Wikimedia Commons · Openverse", () ->
             new AlertDialog.Builder(this).setMessage(tr("只播放来源允许访问的内容；仅下载明确授权的文件。榜单资料不等于完整播放授权。", "Playback and downloads respect source permissions. Chart metadata is not playback authorization.")).setPositiveButton(tr("关闭", "Close"), null).show(), SURFACE);
     }
@@ -532,6 +534,18 @@ public final class MainActivity extends Activity {
                 });
             });
         }
+    }
+
+    private void showSourceContribution() {
+        new AlertDialog.Builder(this)
+                .setTitle(tr("社区音源贡献", "Community music sources"))
+                .setMessage(tr("提交官网、授权说明、国家、语言与音乐分类。审核通过后才会接入；请勿公开私人链接、密码、令牌或未经授权的音乐文件。",
+                        "Submit an official source, permission evidence, country, language and genre. Sources are enabled only after review. Never post private links, credentials, tokens or unauthorized audio files."))
+                .setPositiveButton(tr("提交公开音源", "Submit public source"), (d,w) ->
+                    open("https://github.com/cm11234567890cm-eng/Lishi-Music-Android/issues/new?template=music_source.md"))
+                .setNeutralButton(tr("查看贡献说明", "Contribution guide"), (d,w) ->
+                    open("https://github.com/cm11234567890cm-eng/Lishi-Music-Android/blob/dev/v0.3-search-quality/docs/SOURCE-CONTRIBUTIONS.md"))
+                .setNegativeButton(tr("取消", "Cancel"), null).show();
     }
 
     private void showFeedback() {
