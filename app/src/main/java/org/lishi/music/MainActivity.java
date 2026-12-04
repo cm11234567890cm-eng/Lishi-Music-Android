@@ -81,6 +81,7 @@ public final class MainActivity extends Activity {
     }
 
     @Override public void onCreate(Bundle saved) {
+        setTheme(android.R.style.Theme_Material_NoActionBar);
         super.onCreate(saved);
         english = settings().getBoolean("english", !java.util.Locale.getDefault().getLanguage().equals("zh"));
         region = settings().getString("region", "za");
@@ -95,7 +96,12 @@ public final class MainActivity extends Activity {
         root.setPadding(dp(16), dp(12), dp(16), dp(8));
         LinearLayout header = new LinearLayout(this);
         header.setGravity(android.view.Gravity.CENTER_VERTICAL);
-        TextView brand = text("♛  " + tr("全球音乐", "Global Music"), 25);
+        ImageView logo = new ImageView(this);
+        logo.setImageResource(org.lishi.music.R.drawable.gm_king_icon);
+        logo.setContentDescription("Global Music");
+        LinearLayout.LayoutParams logoSize = new LinearLayout.LayoutParams(dp(42),dp(42));
+        logoSize.setMarginEnd(dp(8)); header.addView(logo,logoSize);
+        TextView brand = text(tr("全球音乐", "Global Music"), 23);
         brand.setTextColor(GOLD);
         brand.setTypeface(null, android.graphics.Typeface.BOLD);
         header.addView(brand, new LinearLayout.LayoutParams(0, -2, 1));
@@ -339,7 +345,7 @@ public final class MainActivity extends Activity {
         LinearLayout page = new LinearLayout(this); page.setOrientation(LinearLayout.VERTICAL);
         page.setPadding(dp(20),dp(12),dp(20),dp(12)); page.setBackgroundColor(BG);
         ImageView large = new ImageView(this); large.setScaleType(ImageView.ScaleType.CENTER_CROP);
-        large.setBackground(panel(WINE, 20)); large.setImageResource(org.lishi.music.R.drawable.ic_music);
+        large.setBackground(panel(WINE, 20)); large.setImageResource(org.lishi.music.R.drawable.gm_king_icon);
         page.addView(large, new LinearLayout.LayoutParams(-1,dp(220)));
         TextView song = text("",22); song.setTypeface(null, android.graphics.Typeface.BOLD); page.addView(song);
         TextView artist = text("",15); artist.setTextColor(MUTED); page.addView(artist);
@@ -364,7 +370,7 @@ public final class MainActivity extends Activity {
                 song.setText(item==null?tr("尚未播放","Not playing"):item.mediaMetadata.title);
                 artist.setText(item==null?"":item.mediaMetadata.artist);
                 if(artwork.getDrawable()!=null)large.setImageDrawable(artwork.getDrawable());
-                else large.setImageResource(org.lishi.music.R.drawable.ic_music);
+                else large.setImageResource(org.lishi.music.R.drawable.gm_king_icon);
                 if(!Boolean.TRUE.equals(progress.getTag()))syncSeek(progress);
                 time.setText(controller==null?"--:--":clock(controller.getCurrentPosition())+" / "+clock(controller.getDuration()));
                 play.setText(controller!=null&&controller.isPlaying()?"⏸":"▶");
@@ -517,6 +523,11 @@ public final class MainActivity extends Activity {
                     }
                     status.setText((pendingSources == 0 ? (shown.isEmpty() ? tr("没有匹配的可播放歌曲，可查歌手 / 专辑资料", "No playable matches. Browse artist or album details.") : tr("共 ", "Found ") + shown.size() + tr(" 首匹配歌曲", " matching tracks")) : tr("继续搜索中", "Searching…"))
                             + "\n" + String.join(" · ", reports));
+                    if (pendingSources == 0 && shown.isEmpty()) {
+                        tile(tr("查看歌手与专辑资料","Browse artist and album metadata"),tr("不保证完整播放授权","Playback availability not guaranteed"),this::showArtistDirectory,SURFACE);
+                        tile(tr("重试搜索","Retry search"),word,this::runSearch,WINE);
+                        tile(tr("浏览其他可播放音乐","Discover other playable music"),tr("独立音源","Independent sources"),this::showHome,SURFACE);
+                    }
                 });
             });
         }
@@ -721,7 +732,7 @@ public final class MainActivity extends Activity {
                         results.addView(heading);
                         TextView subtitle = text(artist, 13); subtitle.setTextColor(MUTED); results.addView(subtitle);
                         addRow(results, button(tr("查找可播放歌曲", "Find playable tracks"), () -> {
-                            query.setText(title + " " + artist);
+                            query.setText(title);
                             search();
                         }), button(tr("官方播放", "Official playback"), () -> open(url)));
                     }
@@ -768,7 +779,7 @@ public final class MainActivity extends Activity {
 
     private void showArtistDirectory() {
         String word = query.getText().toString().trim();
-        if (word.isEmpty()) { toast(tr("请先输入歌手名称", "Enter an artist name first")); return; }
+        if (word.isEmpty()) { query.requestFocus(); toast(tr("请输入歌手名称后点击歌手专辑", "Enter an artist name, then tap Artists")); return; }
         int request = ++requestNumber;
         displayedGroup = "";
         shown.clear();
