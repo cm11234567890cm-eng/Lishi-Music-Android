@@ -172,6 +172,37 @@ def probe_added_sources():
     return results
 
 
+def probe_v05():
+    evidence = {}
+    with tempfile.TemporaryDirectory() as tmp:
+        path = pathlib.Path(tmp) / "data"
+        for name, ident in (("Andy Lau", "f738bc44-5806-4013-aee4-5469c0c2ec30"),
+                            ("Jacky Cheung", "a2cab261-63cc-4ccf-8023-6b6e8588bb62"),
+                            ("Busi Mhlongo", "dc37528a-4dad-40c9-9cf2-e36ba326606d")):
+            try:
+                status = request("https://musicbrainz.org/ws/2/recording/?fmt=json&limit=50&artist=" + ident, path, follow=False)
+                data = json.loads(path.read_bytes()) if status["http"] == 200 else {}
+                evidence[name] = {"response": status, "recording_count": data.get("recording-count"), "page_count": len(data.get("recordings", [])), "metadata_only": True}
+            except Exception as exc:
+                evidence[name] = {"error": str(exc)}
+            time.sleep(1.1)
+        for genre in ("Pop", "Rock", "House", "Ambient", "Acoustic", "Devotional"):
+            try:
+                status = request(AUDIUS + "tracks/trending?limit=25&genre=" + urllib.parse.quote(genre), path, follow=False)
+                data = json.loads(path.read_bytes()) if status["http"] == 200 else {}
+                songs = [song for song in data.get("data", []) if song.get("genre", "").lower() == genre.lower()]
+                eligible = list(candidates("Audius", {"data": songs}, genre))
+                sample = {"response": status, "genre_matches": len(songs), "eligible": len(eligible), "decoded": False}
+                if eligible:
+                    title, audio, _ = eligible[0]
+                    proc = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", audio, "-t", "3", "-f", "s16le", "-"], capture_output=True, timeout=20)
+                    sample.update({"title": title, "decoded": proc.returncode == 0 and bool(proc.stdout)})
+                evidence["genre_" + genre] = sample
+            except Exception as exc:
+                evidence["genre_" + genre] = {"error": str(exc), "decoded": False}
+    return evidence
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", default="source-test.json")
@@ -187,6 +218,7 @@ def main():
         "scope": "Cloud runner only. Search responses and decoded audio samples. No Android or geographic validation.",
         "observations": observations,
         "added_sources": probe_added_sources(),
+        "v05": probe_v05(),
         "chart_observations": charts,
         "warning": "Source eligibility probes are not the same as exact artist/language matching or Android playback.",
     }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

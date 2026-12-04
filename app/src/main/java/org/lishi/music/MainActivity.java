@@ -601,6 +601,7 @@ public final class MainActivity extends Activity {
         String key=SearchMatch.normalize(name);
         if(java.util.Arrays.asList("刘德华","劉德華","andylau","lautakwah").contains(key)) return "f738bc44-5806-4013-aee4-5469c0c2ec30";
         if(java.util.Arrays.asList("张学友","張學友","jackycheung","cheunghokyau").contains(key)) return "a2cab261-63cc-4ccf-8023-6b6e8588bb62";
+        if(key.equals("busimhlongo"))return "dc37528a-4dad-40c9-9cf2-e36ba326606d";
         return "";
     }
 
@@ -883,6 +884,12 @@ public final class MainActivity extends Activity {
             tile(tr("Maskandi 经典歌单","Maskandi Essentials"),tr("Apple Music 官方歌单 · 外部播放","Apple Music playlist · External playback"),
                 () -> open("https://music.apple.com/za/playlist/maskandi-essentials/pl.4fe0473b939e4e5e884c9fcc4db57d0f"),SURFACE);
             tile(tr("祖鲁语电台目录","Zulu radio directory"),"Radio Browser",()->showRadio("za","zulu"),SURFACE);
+            section(tr("Maskandi 代表音乐人","Maskandi artist discovery"));
+            results.addView(text(tr("来自 Apple Music 的 Maskandi & Mbaqanga 专区；不代表每首歌曲均为祖鲁语。","Artists from Apple Music Maskandi & Mbaqanga; song languages may vary."),13));
+            for(String artist:new String[]{"Khuzani","Mthandeni SK","Phuzekhemisi","Busi Mhlongo","Shwi no Mtekhala","Bhekumuzi Luthuli"}){
+                addRow(results,button(artist,()->{query.setText(artist);showArtistDirectory();}),
+                    button(tr("官方音乐搜索","Official music search"),()->open("https://music.apple.com/za/search?term="+Uri.encode(artist))));
+            }
             tile("Ukhozi FM",tr("SABC 祖鲁语广播 · 音乐及节目 · 外部收听","SABC isiZulu radio · Music and talk · External listening"),
                 () -> open("https://sabc-plus.com/radio/332/Ukhozi-FM"),SURFACE);
             tile(tr("探索 Maskandi 可播放曲目","Discover playable Maskandi tracks"),tr("关键词候选，不是语言认证","Keyword candidates, not verified language labels"),
@@ -910,6 +917,10 @@ public final class MainActivity extends Activity {
         results.addView(button(tr("打开官方音乐榜（外部）", "Open official chart (external)"),
                 () -> open(chartPage(code))));
         if (code.equals("za")) addSouthAfricaSections();
+        if (code.equals("cn")) {
+            section(tr("华语歌手与专辑","Chinese music artists and albums"));
+            addRow(results,button(tr("刘德华","Andy Lau"),()->showRecordings(knownArtist("Andy Lau"),"",tr("刘德华","Andy Lau"),0)),button(tr("张学友","Jacky Cheung"),()->showRecordings(knownArtist("Jacky Cheung"),"",tr("张学友","Jacky Cheung"),0)));
+        }
         results.addView(button(tr("收听本地电台","Local radio"),()->showRadio(code,"")));
         worker.execute(() -> {
             try {
@@ -944,7 +955,7 @@ public final class MainActivity extends Activity {
                         TextView subtitle = text(artist, 13); subtitle.setTextColor(MUTED); results.addView(subtitle);
                         addRow(results, button(tr("查找可播放歌曲", "Find playable tracks"), () -> {
                             query.setText(title);
-                            search();
+                            search(artist);
                         }), button(tr("官方播放", "Official playback"), () -> open(url)));
                     }
                 });

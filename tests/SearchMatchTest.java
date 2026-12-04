@@ -21,6 +21,8 @@ public final class SearchMatchTest {
         expect(true, "忘情水", "忘情水", "刘德华", "");
         expect(false, "Beyond", "Beyond remix", "Unrelated uploader", "");
         expect(false, "   ", "Anything", "Anyone", "");
+        if(!SearchMatch.sameArtist("刘德华","Andy Lau") || SearchMatch.sameArtist("刘德华","李林") || SearchMatch.sameArtist("Busi Mhlongo","Other") || !SearchMatch.sameArtist("Busi Mhlongo","Busi Mhlongo")) throw new AssertionError("Exact artist match");
+        checks+=4;
         System.out.println("SearchMatch: " + checks + " checks passed");
     }
 }
