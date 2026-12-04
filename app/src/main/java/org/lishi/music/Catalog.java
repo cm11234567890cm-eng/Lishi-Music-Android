@@ -78,8 +78,10 @@ final class Catalog {
 
     static JSONObject countryChart(String country) throws Exception {
         if (!country.matches("[a-z]{2}")) throw new IOException("Invalid country");
-        return json("https://rss.marketingtools.apple.com/api/v2/" + country
-                + "/music/most-played/25/songs.json").getJSONObject("feed");
+        JSONObject feed = json("https://rss.marketingtools.apple.com/api/v2/" + country
+                + "/music/most-played/100/songs.json").getJSONObject("feed");
+        if (!country.equalsIgnoreCase(feed.optString("country"))) throw new IOException("Wrong chart country");
+        return feed;
     }
 
     static List<Track> trending() throws Exception {
