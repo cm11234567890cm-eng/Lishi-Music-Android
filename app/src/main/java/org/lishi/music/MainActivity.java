@@ -112,6 +112,8 @@ public final class MainActivity extends Activity {
         addRow(root, button(tr("扫描本地", "Scan local"), this::requestScan), button(tr("打开文件", "Open file"), this::pickAudio),
                 button(tr("音乐库", "Library"), this::showLibraryMenu), button(tr("更多", "More"), this::showMore));
         addRow(root, button(tr("热门歌曲", "Trending"), this::showTrending), button(tr("歌手 / 专辑资料", "Artists / Albums"), this::showArtistDirectory));
+        addRow(root, button(tr("场景音乐", "Music for every moment"), this::showScenes),
+                button(tr("用户反馈", "Feedback"), this::showFeedback));
         status = text(tr("输入关键词搜索，或浏览热门歌曲、歌手资料", "Search music or explore artists and charts"), 13);
         root.addView(status);
         ScrollView scroll = new ScrollView(this);
@@ -307,6 +309,84 @@ public final class MainActivity extends Activity {
         }
     }
 
+    private void showFeedback() {
+        new AlertDialog.Builder(this).setTitle(tr("全球音乐 · 用户反馈", "Global Music · Feedback"))
+                .setMessage(tr("欢迎报告错误、建议新功能、申请语言及地区音乐。GitHub Issues 为公开内容，请勿提交密码、私人资料或受版权保护的文件。",
+                        "Report bugs, suggest features, or request languages and regions. GitHub issues are public; do not include passwords, personal information or copyrighted files."))
+                .setPositiveButton(tr("提交反馈", "Submit feedback"), (d, w) ->
+                        open("https://github.com/cm11234567890cm-eng/Lishi-Music-Android/issues/new/choose"))
+                .setNeutralButton(tr("查看已有建议", "Browse suggestions"), (d, w) ->
+                        open("https://github.com/cm11234567890cm-eng/Lishi-Music-Android/issues"))
+                .setNegativeButton(tr("关闭", "Close"), null).show();
+    }
+
+    private void showScenes() {
+        ++requestNumber;
+        displayedGroup = "";
+        shown.clear();
+        results.removeAllViews();
+        status.setText(tr("场景音乐 · 选择使用环境", "Music for every moment · Choose an activity"));
+        String[][] modes = {
+            {"驾驶", "Driving", "road trip", "acoustic"},
+            {"家庭", "Home", "acoustic", "piano"},
+            {"商业", "Business", "", ""},
+            {"派对", "Party", "dance", "house"},
+            {"运动", "Workout", "workout", "electronic"},
+            {"放松", "Relax", "ambient", "meditation"},
+            {"学习与工作", "Focus", "instrumental", "lofi"},
+            {"餐饮", "Dining", "jazz", "acoustic"},
+            {"儿童", "Children", "children", "nursery rhyme"},
+            {"节日", "Festivals", "Christmas", "festival"},
+            {"怀旧", "Nostalgia", "oldies", "retro"},
+            {"宗教", "Faith", "gospel", "hymn"}
+        };
+        for (int i = 0; i < modes.length; i += 2) {
+            String[] a = modes[i];
+            String[] b = modes[i + 1];
+            addRow(results, button(tr(a[0], a[1]), () -> showScene(a)),
+                    button(tr(b[0], b[1]), () -> showScene(b)));
+        }
+        results.addView(button(tr("返回地区榜单", "Back to regional chart"), () -> showCountryChart(region)));
+    }
+
+    private void showScene(String[] mode) {
+        ++requestNumber;
+        displayedGroup = "";
+        shown.clear();
+        results.removeAllViews();
+        status.setText(tr(mode[0], mode[1]) + tr(" · 场景探索", " · Scene discovery"));
+        results.addView(button(tr("返回场景", "Back to scenes"), this::showScenes));
+        if (mode[1].equals("Business") || mode[1].equals("Dining")) {
+            results.addView(text(tr("营业场所须确认公开播放许可；个人播放许可不等于商业许可。仅选择你有权公开播放的本地文件。",
+                    "Public performance requires appropriate permission. Personal listening access is not a business license. Use only local files you are authorized to play publicly."), 16));
+            results.addView(button(tr("选择已获授权的本地文件", "Choose licensed local file"), this::pickAudio));
+            results.addView(button(tr("浏览本地音乐（自行核实许可）", "Browse local music (verify rights)"), this::requestScan));
+            return;
+        }
+        if (mode[1].equals("Driving")) {
+            results.addView(text(tr("请停车后选歌，驾驶中使用车载或系统媒体控件。", "Choose music while parked. Use vehicle or system media controls when driving."), 14));
+            Button play = button(tr("播放 / 暂停", "Play / pause"), () -> withPlayer(p -> {
+                if (p.isPlaying()) p.pause();
+                else if (p.getMediaItemCount() > 0) p.play();
+            }));
+            play.setMinHeight(dp(64));
+            results.addView(play);
+            Button next = button(tr("下一首", "Next"), () -> withPlayer(Player::seekToNext));
+            next.setMinHeight(dp(64));
+            results.addView(next);
+        }
+        results.addView(text(tr("以下为关键词探索，不是已验证的场景歌单或排行榜。", "Keyword discovery, not verified scene playlists or charts."), 14));
+        if (mode[1].equals("Children")) results.addView(text(tr("尚无可靠内容分级，请家长先试听。", "Content ratings are not verified; parents should review tracks first."), 14));
+        for (int i = 2; i < mode.length; i++) {
+            String term = mode[i];
+            if (!term.isEmpty()) results.addView(button(tr("探索：", "Explore: ") + term, () -> {
+                query.setText(term);
+                search();
+            }));
+        }
+        results.addView(button(tr("我的音乐库", "My library"), this::showLibraryMenu));
+    }
+
     private void chooseRegion() {
         String[] codes = java.util.Locale.getISOCountries();
         java.util.Locale locale = english ? java.util.Locale.ENGLISH : java.util.Locale.SIMPLIFIED_CHINESE;
@@ -338,7 +418,7 @@ public final class MainActivity extends Activity {
         String[][] languages = {
             {"祖鲁语", "isiZulu"}, {"科萨语", "isiXhosa"}, {"南非荷兰语", "Afrikaans"},
             {"英语", "English"}, {"塞索托语", "Sesotho"}, {"茨瓦纳语", "Setswana"},
-            {"北索托语", "Sepedi"}, {"聪加语", "itsonga"}, {"文达语", "Tshivenda"},
+            {"北索托语", "Sepedi"}, {"聪加语", "Xitsonga"}, {"文达语", "Tshivenda"},
             {"斯威士语", "siSwati"}, {"南恩德贝莱语", "isiNdebele"}
         };
         for (int i = 0; i < languages.length; i += 2) {
