@@ -42,3 +42,5 @@ The bilingual submission template and Android settings entry are the first step 
 歌手别名和南非歌单保存在 app/src/main/assets/catalog-directory.json。审查分支测试版每天最多请求一次同分支 JSON，验证结构和域名后更新。网络或解析失败使用最近有效版本或安装包自带的数据。
 
 **ccMixter 直连**　使用官方 Query API，选取官方主机上的 MP3，必须同时提供创作者、作品页和可识别的 CC 许可。只在线播放，保留署名和原始许可。严格歌手搜索不会用同名标签替代艺术家认证。 [官方 Query API](https://ccmixter.org/query-api) · [官方条款](https://www.digit.ccmixter.org/terms)
+
+iTunes 文字目录优先使用所选地区。华语歌手在该区无精确结果时可补查香港区公开目录，界面显示实际来源区。外部平台的登录、付费和当地可用性仍由该平台决定。

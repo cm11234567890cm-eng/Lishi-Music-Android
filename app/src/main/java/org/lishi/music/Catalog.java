@@ -91,6 +91,13 @@ final class Catalog {
 
     private static List<Track> storeSongs(String query, String region) throws Exception {
         if (!region.matches("[a-z]{2}")) throw new IOException("Invalid storefront");
+        List<Track> found = storeSongsFrom(query, region);
+        if (found.isEmpty() && !region.equals("hk") && SearchMatch.hasChineseAlias(query))
+            return storeSongsFrom(query, "hk");
+        return found;
+    }
+
+    private static List<Track> storeSongsFrom(String query, String region) throws Exception {
         String term = SearchMatch.lookupTerm(query);
         JSONArray rows = json("https://itunes.apple.com/search?media=music&entity=song&limit=50&country="
                 + region + "&term=" + encode(term)
@@ -104,7 +111,7 @@ final class Catalog {
             if (title.isEmpty() || !Track.https(page)
                     || !java.net.URI.create(page).getHost().matches("(music|itunes)\\.apple\\.com")
                     || !SearchMatch.matches(query, title, artist, album)) continue;
-            result.add(new Track(title, artist, "iTunes Store", "", "", "", page, album, "", ""));
+            result.add(new Track(title, artist, "iTunes Store · " + region.toUpperCase(java.util.Locale.ROOT), "", "", "", page, album, "", ""));
         }
         return result;
     }

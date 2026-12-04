@@ -38,6 +38,19 @@ final class SearchMatch {
                 .toLowerCase(Locale.ROOT).replaceAll("[^\\p{L}\\p{N}]", "");
     }
 
+    static boolean hasChineseAlias(String query) {
+        String key = normalize(query);
+        for (String[] group : artists) {
+            for (String alias : group) {
+                if (!key.equals(normalize(alias))) continue;
+                for (String alternative : group)
+                    if (alternative.matches(".*[\\u3400-\\u9fff].*")) return true;
+                return false;
+            }
+        }
+        return false;
+    }
+
     static boolean artistQuery(String query) {
         String q = normalize(query);
         for (String[] group : artists) for (String alias : group)

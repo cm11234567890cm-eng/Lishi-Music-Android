@@ -3,6 +3,7 @@ import argparse
 import concurrent.futures
 import json
 import subprocess
+import threading
 from collections import defaultdict
 from pathlib import Path
 
@@ -31,8 +32,8 @@ def compare(records, probe):
     grouped = defaultdict(list)
     for row in records:
         grouped[row["group"], row["query"]].append(row)
-    result = []
-    for (group, term), rows in sorted(grouped.items()):
+    def summarize(entry):
+        (group, term), rows = entry
         full, external = defaultdict(list), {}
         for row in rows:
             for hit in row["rows"]:
@@ -50,11 +51,12 @@ def compare(records, probe):
             if sum(s["audio_decoded"] for s in samples) >= 3:
                 break
         decoded = sum(s["audio_decoded"] for s in samples)
-        result.append({"group": group, "query": term, "unique_full": len(full), "external": len(external),
+        return {"group": group, "query": term, "unique_full": len(full), "external": len(external),
                        "unique_results": len(full.keys() | external.keys()), "decoded": decoded, "samples": samples,
                        "provider_errors": {r["source"]: r["error"] for r in rows if "error" in r},
-                       "passed": len(full.keys() | external.keys()) >= 10 and decoded >= 3})
-    return result
+                "passed": len(full.keys() | external.keys()) >= 10 and decoded >= 3}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as queries:
+        return list(queries.map(summarize, sorted(grouped.items())))
 
 
 def main():
@@ -67,16 +69,13 @@ def main():
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
         raw = [json.loads(path.read_text()) for path in (args.before, args.after)]
         futures = {}
-        for data in raw:
-            for query in data["observations"]:
-                for hit in query["rows"][:6]:
-                    url = hit["audio"]
-                    if url.startswith("https://") and url not in futures:
-                        futures[url] = pool.submit(check, url)
+        lock = threading.Lock()
         def probe(url):
-            if url not in futures:
-                futures[url] = pool.submit(check, url)
-            return futures[url].result()
+            with lock:
+                if url not in futures:
+                    futures[url] = pool.submit(check, url)
+                task = futures[url]
+            return task.result()
         result = {data["variant"]: compare(data["observations"], probe) for data in raw}
     args.result.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
     print("| 检索词 | 前 结果/解码 | 后 结果/解码 | 后 达标 |")
