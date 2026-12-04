@@ -1,0 +1,61 @@
+name: Cross-platform preview
+on:
+  pull_request:
+    paths:
+      - 'web/**'
+      - 'desktop/**'
+      - '.github/workflows/cross-platform-preview.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --check web/app.js && node --check web/sw.js && node --check desktop/main.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Global-Music-Web-preview
+          path: web/
+  desktop:
+    needs: web
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            platform: win32
+            arch: x64
+          - os: macos-latest
+            platform: darwin
+            arch: arm64
+          - os: macos-latest
+            platform: darwin
+            arch: x64
+          - os: ubuntu-latest
+            platform: linux
+            arch: x64
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Stage shared web source
+        shell: bash
+        run: cp -R web desktop/web
+      - name: Package unsigned preview
+        shell: bash
+        run: npx --yes @electron/packager@20.3.1 desktop Global-Music --platform=${{ matrix.platform }} --arch=${{ matrix.arch }} --electron-version=45.6.1 --out=dist --overwrite --asar
+      - name: Archive bundle (preserve executable modes)
+        shell: bash
+        run: tar -czf Global-Music-${{ matrix.platform }}-${{ matrix.arch }}.tar.gz -C dist .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Global-Music-${{ matrix.platform }}-${{ matrix.arch }}-preview
+          path: Global-Music-*.tar.gz
