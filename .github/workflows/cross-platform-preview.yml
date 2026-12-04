@@ -1,10 +1,5 @@
 name: Cross-platform preview
 on:
-  pull_request:
-    paths:
-      - 'web/**'
-      - 'desktop/**'
-      - '.github/workflows/cross-platform-preview.yml'
   workflow_dispatch:
 permissions:
   contents: read
