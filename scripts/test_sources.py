@@ -118,6 +118,60 @@ def probe_chart(country):
         return record
 
 
+def probe_added_sources():
+    results = {}
+    with tempfile.TemporaryDirectory() as tmp:
+        path = pathlib.Path(tmp) / "response.json"
+        for country in ("ZA", "CN", "US"):
+            try:
+                url = "https://de1.api.radio-browser.info/json/stations/search?hidebroken=true&order=votes&reverse=true&limit=50&countrycode=" + country
+                status = request(url, path, follow=False)
+                rows = json.loads(path.read_bytes()) if status["http"] == 200 else []
+                results["radio_directory_" + country] = {"response": status, "count": len(rows),
+                    "valid": isinstance(rows, list) and len(rows) > 0 and all(r.get("countrycode") == country for r in rows)}
+            except Exception as exc:
+                results["radio_directory_" + country] = {"valid": False, "error": str(exc)}
+        try:
+            q = 'collection:netlabels AND mediatype:audio AND (title:"ambient" OR creator:"ambient")'
+            url = "https://archive.org/advancedsearch.php?" + urllib.parse.urlencode({"q": q, "fl[]": "identifier", "rows": 6, "page": 1, "output": "json"})
+            status = request(url, path, follow=False)
+            rows = json.loads(path.read_bytes())["response"]["docs"] if status["http"] == 200 else []
+            results["archive_search"] = {"response": status, "count": len(rows), "valid": bool(rows)}
+            examples = []
+            for row in rows[:6]:
+                ident = row.get("identifier", "")
+                if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,99}", ident) or ".." in ident:
+                    continue
+                try:
+                    reply = request("https://archive.org/metadata/" + ident, path, follow=False)
+                    if reply["http"] != 200: continue
+                    item = json.loads(path.read_bytes())
+                    m = item.get("metadata", {})
+                    rights = m.get("licenseurl", "")
+                    if not isinstance(rights, str) or not re.fullmatch(r"https?://creativecommons\.org/(?:publicdomain/zero/1\.0|licenses/(?:by|by-sa|by-nc|by-nc-sa|by-nd|by-nc-nd)/(?:1\.0|2\.0|2\.5|3\.0|4\.0))/?", rights):
+                        continue
+                    if str(m.get("access-restricted-item", "")).lower() not in ("", "false", "0"): continue
+                    for f in item.get("files", []):
+                        name = f.get("name", "")
+                        if not name.lower().endswith(".mp3") or any(x in name for x in ("/", "\\", "..")) or str(f.get("private", "")).lower() not in ("", "false", "0"): continue
+                        url = "https://archive.org/download/" + ident + "/" + urllib.parse.quote(name, safe="")
+                        proc = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", url, "-t", "3", "-f", "s16le", "-"], capture_output=True, timeout=20)
+                        examples.append({"item": ident, "file": name, "license": rights, "decoded": proc.returncode == 0 and bool(proc.stdout)})
+                        break
+                except Exception as exc:
+                    examples.append({"item": ident, "error": str(exc), "decoded": False})
+                if len(examples) >= 2: break
+            results["archive_samples"] = examples
+        except Exception as exc:
+            results["archive_search"] = {"valid": False, "error": str(exc)}
+        try:
+            proc = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", "https://stream.radioparadise.com/flac", "-t", "3", "-f", "s16le", "-"], capture_output=True, timeout=20)
+            results["radio_paradise"] = {"decoded": proc.returncode == 0 and bool(proc.stdout), "error": proc.stderr.decode(errors="replace")[:300]}
+        except Exception as exc:
+            results["radio_paradise"] = {"decoded": False, "error": str(exc)}
+    return results
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", default="source-test.json")
@@ -132,6 +186,7 @@ def main():
         "utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "scope": "Cloud runner only. Search responses and decoded audio samples. No Android or geographic validation.",
         "observations": observations,
+        "added_sources": probe_added_sources(),
         "chart_observations": charts,
         "warning": "Source eligibility probes are not the same as exact artist/language matching or Android playback.",
     }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
