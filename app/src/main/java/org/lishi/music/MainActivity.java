@@ -86,66 +86,82 @@ public final class MainActivity extends Activity {
         region = settings().getString("region", "za");
         library = new LibraryStore(this);
         if (saved != null) lyricTarget = saved.getString("lyricTarget", "");
+        getWindow().setStatusBarColor(BG);
+        getWindow().setNavigationBarColor(BG);
+        getWindow().getDecorView().setSystemUiVisibility(0);
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
+        root.setBackgroundColor(BG);
         root.setPadding(dp(16), dp(12), dp(16), dp(8));
         LinearLayout header = new LinearLayout(this);
-        header.addView(text(tr("全球音乐", "Global Music"), 26), new LinearLayout.LayoutParams(0, -2, 1));
+        header.setGravity(android.view.Gravity.CENTER_VERTICAL);
+        TextView brand = text("♛  " + tr("全球音乐", "Global Music"), 25);
+        brand.setTextColor(GOLD);
+        brand.setTypeface(null, android.graphics.Typeface.BOLD);
+        header.addView(brand, new LinearLayout.LayoutParams(0, -2, 1));
         header.addView(button("中文 / EN", this::chooseLanguage));
+        header.addView(button("⚙", this::showSettings));
         root.addView(header);
-        addRow(root, button(tr("全球音乐榜", "World charts"), this::chooseRegion),
-                button(tr("当前地区榜单", "Current region chart"), () -> showCountryChart(region)));
-
         LinearLayout searchBar = new LinearLayout(this);
+        searchBar.setGravity(android.view.Gravity.CENTER_VERTICAL);
         query = new EditText(this);
+        query.setTextColor(INK);
+        query.setHintTextColor(MUTED);
+        query.setBackground(panel(SURFACE, 12));
+        query.setPadding(dp(12), dp(10), dp(12), dp(10));
         query.setSingleLine(true);
-        query.setHint(tr("歌曲、歌手或专辑", "Songs, artists or albums"));
+        query.setHint(tr("搜索歌曲、歌手、专辑", "Search songs, artists, albums"));
         query.setImeOptions(EditorInfo.IME_ACTION_SEARCH);
         query.setOnEditorActionListener((v, action, event) -> {
             if (action != EditorInfo.IME_ACTION_SEARCH) return false;
-            search();
+            runSearch();
             return true;
         });
         searchBar.addView(query, new LinearLayout.LayoutParams(0, -2, 1));
-        searchBar.addView(button(tr("搜索", "Search"), this::search));
+        searchBar.addView(button(tr("搜索", "Search"), this::runSearch));
         root.addView(searchBar);
-        addRow(root, button(tr("扫描本地", "Scan local"), this::requestScan), button(tr("打开文件", "Open file"), this::pickAudio),
-                button(tr("音乐库", "Library"), this::showLibraryMenu), button(tr("更多", "More"), this::showMore));
-        addRow(root, button(tr("热门歌曲", "Trending"), this::showTrending), button(tr("歌手 / 专辑资料", "Artists / Albums"), this::showArtistDirectory));
-        addRow(root, button(tr("场景音乐", "Music for every moment"), this::showScenes),
-                button(tr("用户反馈", "Feedback"), this::showFeedback));
-        status = text(tr("输入关键词搜索，或浏览热门歌曲、歌手资料", "Search music or explore artists and charts"), 13);
+        status = text("", 13);
+        status.setTextColor(MUTED);
         root.addView(status);
         ScrollView scroll = new ScrollView(this);
+        scroll.setFillViewport(true);
         results = new LinearLayout(this);
         results.setOrientation(LinearLayout.VERTICAL);
         scroll.addView(results);
         root.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
-        now = text(tr("尚未播放", "Not playing"), 16);
+        LinearLayout mini = new LinearLayout(this);
+        mini.setOrientation(LinearLayout.VERTICAL);
+        mini.setBackground(panel(SURFACE, 16));
+        mini.setPadding(dp(8), dp(5), dp(8), dp(5));
         LinearLayout current = new LinearLayout(this);
         current.setGravity(android.view.Gravity.CENTER_VERTICAL);
+        now = text(tr("尚未播放 · 点击打开播放器", "Not playing · Open player"), 14);
+        now.setMaxLines(2);
+        now.setEllipsize(android.text.TextUtils.TruncateAt.END);
         artwork = new ImageView(this);
         artwork.setContentDescription(tr("专辑封面", "Album artwork"));
         artwork.setVisibility(android.view.View.GONE);
         artwork.setScaleType(ImageView.ScaleType.CENTER_CROP);
-        LinearLayout.LayoutParams cover = new LinearLayout.LayoutParams(dp(56), dp(56));
-        cover.setMarginEnd(dp(12));
+        LinearLayout.LayoutParams cover = new LinearLayout.LayoutParams(dp(44), dp(44));
+        cover.setMarginEnd(dp(8));
         current.addView(artwork, cover);
         current.addView(now, new LinearLayout.LayoutParams(0, -2, 1));
-        root.addView(current);
-        toggle = button(tr("播放", "Play"), () -> withPlayer(player -> {
-            if (player.isPlaying()) player.pause();
-            else if (player.getMediaItemCount() > 0) {
-                if (player.getPlaybackState() == Player.STATE_IDLE) player.prepare();
-                if (player.getPlaybackState() == Player.STATE_ENDED) player.seekToDefaultPosition();
-                player.play();
-            }
-        }));
-        addRow(root, button(tr("上一首", "Previous"), () -> withPlayer(Player::seekToPrevious)), toggle,
-                button(tr("下一首", "Next"), () -> withPlayer(Player::seekToNext)), button(tr("歌词", "Lyrics"), this::showLyrics));
-        shuffle = button(tr("随机关", "Shuffle off"), () -> withPlayer(p -> p.setShuffleModeEnabled(!p.getShuffleModeEnabled())));
-        repeat = button(tr("顺序", "In order"), () -> withPlayer(p -> p.setRepeatMode((p.getRepeatMode() + 1) % 3)));
-        addRow(root, shuffle, repeat);
+        now.setOnClickListener(v -> showPlayer());
+        artwork.setOnClickListener(v -> showPlayer());
+        toggle = button("▶", this::togglePlayback);
+        current.addView(toggle);
+        current.addView(button("⏭", () -> withPlayer(Player::seekToNext)));
+        mini.addView(current);
+        miniSeek = seekBar();
+        mini.addView(miniSeek, new LinearLayout.LayoutParams(-1, dp(22)));
+        root.addView(mini);
+        // Navigation remains visible on every browsing screen.
+        addRow(root, button(tr("⌂ 首页", "⌂ Home"), this::showHome),
+                button(tr("榜单", "Charts"), this::showChartsHub),
+                button(tr("场景", "Scenes"), this::showScenes),
+                button(tr("我的", "Library"), this::showLibraryHub));
+        repeat = button("", () -> withPlayer(p -> p.setRepeatMode((p.getRepeatMode() + 1) % 3)));
+        shuffle = button("", () -> withPlayer(p -> p.setShuffleModeEnabled(!p.getShuffleModeEnabled())));
         setContentView(root);
         if (Build.VERSION.SDK_INT >= 35) {
             root.setOnApplyWindowInsetsListener((v, insets) -> {
@@ -158,7 +174,204 @@ public final class MainActivity extends Activity {
             root.requestApplyInsets();
         }
         connect();
-        showCountryChart(region);
+        showHome();
+        handler.post(positionTick);
+    }
+
+    private static final int BG = 0xff100f15, SURFACE = 0xff211f2b, INK = 0xfff7f0e5,
+            MUTED = 0xffbdb3bb, GOLD = 0xffefc36d, WINE = 0xff572333;
+    private android.widget.SeekBar miniSeek;
+    private boolean miniDragging;
+    private android.graphics.drawable.GradientDrawable panel(int color, int radius) {
+        android.graphics.drawable.GradientDrawable d = new android.graphics.drawable.GradientDrawable();
+        d.setColor(color); d.setCornerRadius(dp(radius)); return d;
+    }
+    private final Runnable positionTick = new Runnable() {
+        @Override public void run() {
+            if (isDestroyed()) return;
+            if (miniSeek != null && !miniDragging) syncSeek(miniSeek);
+            handler.postDelayed(this, 500);
+        }
+    };
+    private void syncSeek(android.widget.SeekBar bar) {
+        long duration = controller == null ? 0 : controller.getDuration();
+        boolean valid = duration > 0 && controller.isCurrentMediaItemSeekable();
+        bar.setEnabled(valid);
+        bar.setMax(1000);
+        bar.setProgress(valid ? (int)Math.max(0, Math.min(1000, controller.getCurrentPosition() * 1000.0 / duration)) : 0);
+    }
+    private android.widget.SeekBar seekBar() {
+        android.widget.SeekBar bar = new android.widget.SeekBar(this);
+        bar.setMax(1000);
+        bar.setProgressTintList(android.content.res.ColorStateList.valueOf(GOLD));
+        bar.setThumbTintList(android.content.res.ColorStateList.valueOf(GOLD));
+        bar.setOnSeekBarChangeListener(new android.widget.SeekBar.OnSeekBarChangeListener() {
+            public void onProgressChanged(android.widget.SeekBar b, int value, boolean user) {}
+            public void onStartTrackingTouch(android.widget.SeekBar b) { if (b == miniSeek) miniDragging = true; b.setTag(Boolean.TRUE); }
+            public void onStopTrackingTouch(android.widget.SeekBar b) {
+                if (controller != null && controller.getDuration() > 0 && controller.isCurrentMediaItemSeekable())
+                    controller.seekTo((long)(controller.getDuration() * (b.getProgress() / 1000.0)));
+                b.setTag(Boolean.FALSE); if (b == miniSeek) miniDragging = false;
+            }
+        });
+        return bar;
+    }
+    private void togglePlayback() {
+        withPlayer(p -> {
+            if (p.isPlaying()) p.pause();
+            else if (p.getMediaItemCount() > 0) {
+                if (p.getPlaybackState() == Player.STATE_IDLE) p.prepare();
+                if (p.getPlaybackState() == Player.STATE_ENDED) p.seekToDefaultPosition();
+                p.play();
+            } else toast(tr("请先选择歌曲", "Choose a track first"));
+        });
+    }
+    private void runSearch() {
+        ((android.view.inputmethod.InputMethodManager)getSystemService(INPUT_METHOD_SERVICE))
+                .hideSoftInputFromWindow(query.getWindowToken(), 0);
+        search();
+    }
+    private void clearPage(String title) {
+        ++requestNumber; displayedGroup = ""; shown.clear(); results.removeAllViews(); status.setText(title);
+    }
+    private void section(String title) {
+        TextView view = text(title, 20); view.setTypeface(null, android.graphics.Typeface.BOLD); results.addView(view);
+    }
+    private void tile(String title, String subtitle, Runnable action, int color) {
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setBackground(panel(color, 16));
+        card.setPadding(dp(16), dp(12), dp(16), dp(12));
+        TextView h = text(title, 20); h.setTypeface(null, android.graphics.Typeface.BOLD);
+        TextView body = text(subtitle, 13); body.setTextColor(MUTED);
+        card.addView(h); card.addView(body);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2); lp.setMargins(0, dp(4), 0, dp(8));
+        results.addView(card, lp);
+        card.setOnClickListener(v -> action.run());
+    }
+    private void showHome() {
+        clearPage(tr("发现 · 世界无界，音乐无疆", "Discover · Music without borders"));
+        tile(tr("全球音乐榜", "World charts"), tr("国家和地区 · 官方榜单", "Countries and regions · Official charts"), this::showChartsHub, WINE);
+        addRow(results, button(tr("热门歌曲", "Trending"), this::showTrending),
+                button(tr("场景音乐", "Scenes"), this::showScenes),
+                button(tr("歌手专辑", "Artists"), this::showArtistDirectory));
+        List<Track> history = library.tracks(LibraryStore.HISTORY);
+        if (!history.isEmpty()) {
+            section(tr("最近播放", "Recently played"));
+            for (Track t : history.subList(0, Math.min(3, history.size()))) { shown.add(t); addTrackRow(t); }
+        }
+        section(tr("探索可播放音乐", "Discover playable music"));
+        int request = requestNumber;
+        worker.execute(() -> {
+            List<Track> tracks = new ArrayList<>();
+            try { tracks = Catalog.trending(); } catch (Exception ignored) {}
+            if (tracks.isEmpty()) {
+                try { tracks = Catalog.Source.COMMONS.search("piano"); } catch (Exception ignored) {}
+            }
+            List<Track> found = tracks;
+            runOnUiThread(() -> {
+                if (request != requestNumber || isDestroyed()) return;
+                if (found.isEmpty()) {
+                    tile(tr("暂时无法加载在线音乐", "Online music unavailable"),
+                         tr("重试或播放手机内音乐", "Retry or play local music"), this::showHome, SURFACE);
+                    addRow(results, button(tr("扫描本地", "Scan local"), this::requestScan),
+                        button(tr("打开文件", "Open file"), this::pickAudio));
+                } else for (Track t : found.subList(0, Math.min(12, found.size()))) {
+                    if (shown.stream().noneMatch(x -> x.audio.equals(t.audio))) { shown.add(t); addTrackRow(t); }
+                }
+            });
+        });
+    }
+    private void showChartsHub() {
+        clearPage(tr("全球榜单 · 选择地区", "World charts · Choose region"));
+        String[][] regions = {{"cn","中国","China"},{"za","南非","South Africa"},{"us","美国","USA"},
+            {"gb","英国","UK"},{"jp","日本","Japan"},{"kr","韩国","South Korea"},
+            {"in","印度","India"},{"br","巴西","Brazil"}};
+        for (int i=0;i<regions.length;i+=2) {
+            String[] a=regions[i], b=regions[i+1];
+            addRow(results, button(tr(a[1],a[2]), () -> selectRegion(a[0])),
+                button(tr(b[1],b[2]), () -> selectRegion(b[0])));
+        }
+        tile(tr("所有国家与地区", "All countries and regions"), tr("选择其他地区", "Choose another region"), this::chooseRegion, SURFACE);
+        tile(tr("当前地区榜单", "Current region chart"), region.toUpperCase(java.util.Locale.ROOT), () -> showCountryChart(region), WINE);
+        tile(tr("Audius 热门音乐", "Audius trending"), tr("独立的可播放音乐来源，不是国家榜单", "Separate playable source, not a national chart"), this::showTrending, SURFACE);
+    }
+    private void selectRegion(String code) {
+        region = code; settings().edit().putString("region", region).apply(); showCountryChart(region);
+    }
+    private void showLibraryHub() {
+        clearPage(tr("我的音乐", "My music"));
+        tile(tr("收藏", "Favorites"), library.tracks(LibraryStore.FAVORITES).size() + tr(" 首", " tracks"),
+            () -> render(tr("收藏", "Favorites"), library.tracks(LibraryStore.FAVORITES), LibraryStore.FAVORITES), WINE);
+        tile(tr("播放历史", "History"), library.tracks(LibraryStore.HISTORY).size() + tr(" 首", " tracks"),
+            () -> render(tr("播放历史", "History"), library.tracks(LibraryStore.HISTORY), LibraryStore.HISTORY), SURFACE);
+        addRow(results, button(tr("扫描本地", "Scan local"), this::requestScan), button(tr("打开文件", "Open file"), this::pickAudio));
+        addRow(results, button(tr("下载管理", "Downloads"), this::showDownloads), button(tr("新建歌单", "New playlist"), () -> newPlaylist(null)));
+        section(tr("我的歌单", "My playlists"));
+        for (String name : library.playlists()) tile(name, library.tracks(name).size() + tr(" 首", " tracks"), () -> render(name, library.tracks(name), name), SURFACE);
+    }
+    private void showSettings() {
+        clearPage(tr("设置与帮助", "Settings and help"));
+        addRow(results, button(tr("界面语言", "Language"), this::chooseLanguage), button(tr("选择地区", "Region"), this::chooseRegion));
+        addRow(results, button(tr("检查更新", "Updates"), () -> open(RELEASES)), button(tr("用户反馈", "Feedback"), this::showFeedback));
+        tile(tr("音源与授权", "Sources and rights"), "Audius · Wikimedia Commons · Openverse", () ->
+            new AlertDialog.Builder(this).setMessage(tr("只播放来源允许访问的内容；仅下载明确授权的文件。榜单资料不等于完整播放授权。", "Playback and downloads respect source permissions. Chart metadata is not playback authorization.")).setPositiveButton(tr("关闭", "Close"), null).show(), SURFACE);
+    }
+    private String clock(long ms) {
+        if (ms < 0) return "--:--"; long seconds = ms/1000;
+        return String.format(java.util.Locale.ROOT, "%d:%02d", seconds/60, seconds%60);
+    }
+    private Track activeTrack() {
+        if (controller == null || controller.getCurrentMediaItem() == null) return null;
+        String id = controller.getCurrentMediaItem().mediaId;
+        for (Track t : playbackQueue) if (t.audio.equals(id)) return t;
+        return null;
+    }
+    private void showQueue() {
+        if (controller == null || controller.getMediaItemCount() == 0) { toast(tr("播放队列为空", "Queue is empty")); return; }
+        String[] labels = new String[controller.getMediaItemCount()];
+        for (int i=0;i<labels.length;i++) labels[i] = String.valueOf(controller.getMediaItemAt(i).mediaMetadata.title);
+        new AlertDialog.Builder(this).setTitle(tr("播放队列", "Play queue")).setSingleChoiceItems(labels, controller.getCurrentMediaItemIndex(), (d,i) -> {
+            controller.seekToDefaultPosition(i); controller.prepare(); controller.play(); d.dismiss();
+        }).setNegativeButton(tr("关闭", "Close"), null).show();
+    }
+    private void showPlayer() {
+        LinearLayout page = new LinearLayout(this); page.setOrientation(LinearLayout.VERTICAL);
+        page.setPadding(dp(20),dp(12),dp(20),dp(12)); page.setBackgroundColor(BG);
+        ImageView large = new ImageView(this); large.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        large.setBackground(panel(WINE, 20)); large.setImageResource(org.lishi.music.R.drawable.ic_music);
+        page.addView(large, new LinearLayout.LayoutParams(-1,dp(220)));
+        TextView song = text("",22); song.setTypeface(null, android.graphics.Typeface.BOLD); page.addView(song);
+        TextView artist = text("",15); artist.setTextColor(MUTED); page.addView(artist);
+        android.widget.SeekBar progress = seekBar(); page.addView(progress);
+        TextView time = text("",13); page.addView(time);
+        Button play = button("▶",this::togglePlayback);
+        addRow(page,button("⏮",()->withPlayer(Player::seekToPrevious)),play,button("⏭",()->withPlayer(Player::seekToNext)));
+        Button random = button("",()->withPlayer(p->p.setShuffleModeEnabled(!p.getShuffleModeEnabled())));
+        Button loop = button("",()->withPlayer(p->p.setRepeatMode((p.getRepeatMode()+1)%3)));
+        addRow(page,random,loop,button(tr("队列","Queue"),this::showQueue));
+        addRow(page,button(tr("歌词","Lyrics"),this::showLyrics),button(tr("收藏","Favorite"),()->{
+            Track t=activeTrack(); if(t!=null){library.add(LibraryStore.FAVORITES,t);toast(tr("已收藏","Saved"));}
+        }),button(tr("更多","More"),()->{Track t=activeTrack();if(t!=null)trackOptions(t);}));
+        ScrollView scroll = new ScrollView(this);scroll.addView(page);
+        AlertDialog dialog = new AlertDialog.Builder(this).setTitle(tr("正在播放","Now playing")).setView(scroll)
+            .setPositiveButton(tr("关闭","Close"),null).create();
+        dialog.show();
+        Runnable update = new Runnable(){
+            @Override public void run(){
+                if(!dialog.isShowing()||isDestroyed())return;
+                MediaItem item=controller==null?null:controller.getCurrentMediaItem();
+                song.setText(item==null?tr("尚未播放","Not playing"):item.mediaMetadata.title);
+                artist.setText(item==null?"":item.mediaMetadata.artist);
+                if(artwork.getDrawable()!=null)large.setImageDrawable(artwork.getDrawable());
+                else large.setImageResource(org.lishi.music.R.drawable.ic_music);
+                if(!Boolean.TRUE.equals(progress.getTag()))syncSeek(progress);
+                time.setText(controller==null?"--:--":clock(controller.getCurrentPosition())+" / "+clock(controller.getDuration()));
+                play.setText(controller!=null&&controller.isPlaying()?"⏸":"▶");
+                random.setText(shuffle.getText());loop.setText(repeat.getText());
+                handler.postDelayed(this,350);
+            }
+        };update.run();
     }
 
     private void connect() {
@@ -192,7 +405,7 @@ public final class MainActivity extends Activity {
 
     private void updatePlayback() {
         MediaItem item = controller.getCurrentMediaItem();
-        toggle.setText(controller.isPlaying() ? tr("暂停", "Pause") : tr("播放", "Play"));
+        toggle.setText(controller.isPlaying() ? "⏸" : "▶");
         shuffle.setText(controller.getShuffleModeEnabled() ? tr("随机开", "Shuffle on") : tr("随机关", "Shuffle off"));
         repeat.setText(switch (controller.getRepeatMode()) {
             case Player.REPEAT_MODE_ONE -> tr("单曲循环", "Repeat one");
@@ -501,8 +714,11 @@ public final class MainActivity extends Activity {
             } catch (Exception ex) {
                 runOnUiThread(() -> {
                     if (request != requestNumber || isDestroyed()) return;
-                    status.setText(name + tr(" · 暂未取得榜单数据；可尝试官方页面，部分地区不支持。",
-                            " · Chart unavailable; try the official page. Some regions are unsupported."));
+                    status.setText(name + tr(" · 官方榜单暂不可用", " · Official chart unavailable"));
+                    tile(tr("重新加载榜单","Retry chart"),tr("网络失败或该地区未提供数据","Network error or unavailable country"),()->showCountryChart(code),WINE);
+                    tile(tr("探索其他音乐","Discover other music"),tr("独立来源 · 不冒充此地区榜单","Separate source · not this country chart"),this::showTrending,SURFACE);
+                    addRow(results,button(tr("切换地区","Change region"),this::showChartsHub),
+                        button(tr("返回首页","Home"),this::showHome));
                 });
             }
         });
@@ -525,7 +741,11 @@ public final class MainActivity extends Activity {
                 });
             } catch (Exception ex) {
                 runOnUiThread(() -> {
-                    if (request == requestNumber && !isDestroyed()) status.setText(tr("热门加载失败，请重试", "Unable to load trending; try again"));
+                    if (request == requestNumber && !isDestroyed()) {
+                        status.setText(tr("热门加载失败","Trending unavailable"));
+                        tile(tr("重试","Retry"),"Audius",this::showTrending,WINE);
+                        tile(tr("返回发现","Discover"),tr("其他在线来源及本地音乐","Other sources and local music"),this::showHome,SURFACE);
+                    }
                 });
             }
         });
@@ -602,9 +822,21 @@ public final class MainActivity extends Activity {
         TextView title = text(track.title, 18);
         title.setOnClickListener(v -> playTrack(track, shown));
         results.addView(title);
-        results.addView(text(track.creator + (track.album.isEmpty() ? "" : " · " + track.album)
-                + " · " + track.source + (track.license.isEmpty() ? "" : " · " + track.license), 13));
-        addRow(results, button(tr("播放", "Play"), () -> playTrack(track, shown)), button(tr("选项", "Options"), () -> trackOptions(track)));
+        results.removeView(title);
+        LinearLayout row = new LinearLayout(this);
+        row.setGravity(android.view.Gravity.CENTER_VERTICAL);
+        row.setBackground(panel(SURFACE,12));
+        row.setPadding(dp(8),dp(4),dp(8),dp(4));
+        TextView note=text("♫",24); note.setGravity(android.view.Gravity.CENTER);note.setTextColor(GOLD);
+        note.setBackground(panel(WINE,10)); row.addView(note,new LinearLayout.LayoutParams(dp(44),dp(44)));
+        LinearLayout info=new LinearLayout(this);info.setOrientation(LinearLayout.VERTICAL);info.setPadding(dp(9),0,0,0);
+        title.setMaxLines(2);title.setTextSize(16);info.addView(title);
+        TextView detail=text(track.creator + (track.album.isEmpty() ? "" : " · " + track.album) + " · " + track.source,12);
+        detail.setTextColor(MUTED);detail.setMaxLines(2);info.addView(detail);
+        row.addView(info,new LinearLayout.LayoutParams(0,-2,1));
+        row.addView(button("▶",()->playTrack(track,shown)));row.addView(button("⋯",()->trackOptions(track)));
+        LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2);lp.setMargins(0,dp(3),0,dp(3));results.addView(row,lp);
+        info.setOnClickListener(v->playTrack(track,shown));
     }
 
     private void playTrack(Track track, List<Track> queue) {
@@ -912,6 +1144,7 @@ public final class MainActivity extends Activity {
         TextView view = new TextView(this);
         view.setText(content);
         view.setTextSize(size);
+        view.setTextColor(INK);
         view.setPadding(0, dp(5), 0, dp(5));
         return view;
     }
@@ -920,13 +1153,22 @@ public final class MainActivity extends Activity {
         Button button = new Button(this);
         button.setText(title);
         button.setAllCaps(false);
+        button.setTextColor(INK);
+        button.setTextSize(12);
+        button.setMinWidth(0);
+        button.setMinimumWidth(0);
+        button.setPadding(dp(8),dp(7),dp(8),dp(7));
+        button.setBackground(panel(SURFACE,10));
         button.setOnClickListener(v -> action.run());
         return button;
     }
 
     private void addRow(LinearLayout parent, Button... buttons) {
         LinearLayout row = new LinearLayout(this);
-        for (Button button : buttons) row.addView(button, new LinearLayout.LayoutParams(0, -2, 1));
+        for (Button button : buttons) {
+            LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,-2,1);
+            lp.setMargins(dp(2),dp(3),dp(2),dp(3));row.addView(button,lp);
+        }
         parent.addView(row);
     }
 
