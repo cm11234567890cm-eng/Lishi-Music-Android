@@ -101,6 +101,33 @@ final class Catalog {
         throw last;
     }
 
+    static List<Track> genreTracks(String genre) throws Exception {
+        JSONArray data = json(AUDIUS_BASE + "tracks/trending?limit=25&genre=" + encode(genre)).getJSONArray("data");
+        JSONArray filtered = new JSONArray();
+        for (int i=0;i<data.length();i++) {
+            JSONObject t=data.optJSONObject(i);
+            if(t!=null && genre.equalsIgnoreCase(t.optString("genre"))) filtered.put(t);
+        }
+        return audiusTracks(filtered,"");
+    }
+
+    static JSONArray recordings(String artistId, String releaseGroup, String term, int offset) throws Exception {
+        if(offset < 0 || offset > 10000) throw new IOException("Invalid page");
+        String url="https://musicbrainz.org/ws/2/recording/?fmt=json&limit=50&offset="+offset;
+        if(!artistId.isEmpty()) {
+            if(!artistId.matches("[0-9a-fA-F-]{36}")) throw new IOException("Invalid artist");
+            url+="&artist="+artistId;
+        } else if(!releaseGroup.isEmpty()) {
+            if(!releaseGroup.matches("[0-9a-fA-F-]{36}")) throw new IOException("Invalid release group");
+            url+="&query="+encode("rgid:"+releaseGroup);
+        } else {
+            String safe=term.replaceAll("[^\\p{L}\\p{N} ]"," ").trim();
+            if(safe.isEmpty()) return new JSONArray();
+            url+="&query="+encode("recording:\""+safe+"\"");
+        }
+        return metadata(url).getJSONArray("recordings");
+    }
+
     static List<Track> trending() throws Exception {
         return audiusTracks(json(AUDIUS_BASE + "tracks/trending?limit=20")
                 .getJSONArray("data"), "");

@@ -24,6 +24,11 @@ final class SearchMatch {
         return false;
     }
 
+    static boolean sameArtist(String expected, String actual) {
+        if (artistQuery(expected)) return matches(expected, "", actual, "");
+        return !normalize(expected).isEmpty() && normalize(expected).equals(normalize(actual));
+    }
+
     static boolean matches(String query, String title, String creator, String album) {
         String q = normalize(query);
         if (q.isEmpty()) return false;

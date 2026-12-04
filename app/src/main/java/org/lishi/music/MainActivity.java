@@ -358,13 +358,26 @@ public final class MainActivity extends Activity {
             () -> render(tr("播放历史", "History"), library.tracks(LibraryStore.HISTORY), LibraryStore.HISTORY), SURFACE);
         addRow(results, button(tr("扫描本地", "Scan local"), this::requestScan), button(tr("打开文件", "Open file"), this::pickAudio));
         addRow(results, button(tr("下载管理", "Downloads"), this::showDownloads), button(tr("新建歌单", "New playlist"), () -> newPlaylist(null)));
+        tile(tr("音源管理","Music sources"),tr("本地音乐、社区音源、全球电台","Local music, community sources, world radio"),this::showSourceCenter,SURFACE);
         section(tr("我的歌单", "My playlists"));
         for (String name : library.playlists()) tile(name, library.tracks(name).size() + tr(" 首", " tracks"), () -> render(name, library.tracks(name), name), SURFACE);
     }
+    private void showSourceCenter() {
+        clearPage(tr("音源管理中心","Music source center"));
+        tile(tr("本地音乐","Local audio"),tr("只在本机使用","On this device"),this::pickAudio,WINE);
+        tile(tr("贡献公开音源","Contribute public sources"),tr("经审核后接入","Reviewed before integration"),this::showSourceContribution,SURFACE);
+        tile(tr("全球电台","World radio"),"Radio Browser · Radio Paradise",()->showRadio(region,""),SURFACE);
+        tile(tr("当前内置歌曲来源","Built-in music providers"),"Audius · Wikimedia Commons · Openverse · Internet Archive",()->{
+            new AlertDialog.Builder(this).setMessage(tr("只播放来源允许的内容。新增接口需审核并随版本更新。","Only permitted content is played. New providers require review and an app update.")).setPositiveButton("OK",null).show();
+        },SURFACE);
+        tile(tr("报告失效或版权问题","Report unavailable source or rights issue"),tr("公开 GitHub 反馈","Public GitHub feedback"),this::showFeedback,SURFACE);
+    }
+
     private void showSettings() {
         clearPage(tr("设置与帮助", "Settings and help"));
         addRow(results, button(tr("界面语言", "Language"), this::chooseLanguage), button(tr("选择地区", "Region"), this::chooseRegion));
         addRow(results, button(tr("检查更新", "Updates"), () -> open(RELEASES)), button(tr("用户反馈", "Feedback"), this::showFeedback));
+        tile(tr("音源管理中心","Music source center"),tr("内置及社区来源","Built-in and community sources"),this::showSourceCenter,WINE);
         tile(tr("贡献公开音源", "Contribute music sources"), tr("推荐授权平台、公开接口、电台或原创音乐", "Suggest authorized platforms, APIs, radio or original music"),
             this::showSourceContribution, WINE);
         tile(tr("音源与授权", "Sources and rights"), "Audius · Wikimedia Commons · Openverse · Internet Archive · Radio Browser", () ->
@@ -533,7 +546,8 @@ public final class MainActivity extends Activity {
         }
     }
 
-    private void search() {
+    private void search() { search(""); }
+    private void search(String expectedArtist) {
         String word = query.getText().toString().trim();
         if (word.isEmpty()) { toast(tr("请输入搜索词", "Enter a search term")); return; }
         if (word.equalsIgnoreCase("isiZulu") || word.equalsIgnoreCase("Zulu") || word.equals("祖鲁语")) { showLanguageDiscovery("isiZulu"); return; }
@@ -541,6 +555,7 @@ public final class MainActivity extends Activity {
         displayedGroup = "";
         shown.clear();
         results.removeAllViews();
+        if (expectedArtist.isEmpty()) addCatalogSearch(word, request);
         Catalog.Source[] sources = Catalog.Source.values();
         pendingSources = sources.length;
         status.setText(tr("正在搜索 ", "Searching ") + pendingSources + tr(" 项…", " sources…"));
@@ -564,6 +579,7 @@ public final class MainActivity extends Activity {
                     reports.add(summary);
                     pendingSources--;
                     for (Track track : received) {
+                        if (!expectedArtist.isEmpty() && !SearchMatch.sameArtist(expectedArtist, track.creator)) continue;
                         if (shown.stream().noneMatch(t -> t.audio.equals(track.audio))) {
                             shown.add(track);
                             addTrackRow(track);
@@ -579,6 +595,92 @@ public final class MainActivity extends Activity {
                 });
             });
         }
+    }
+
+    private static String knownArtist(String name) {
+        String key=SearchMatch.normalize(name);
+        if(java.util.Arrays.asList("刘德华","劉德華","andylau","lautakwah").contains(key)) return "f738bc44-5806-4013-aee4-5469c0c2ec30";
+        if(java.util.Arrays.asList("张学友","張學友","jackycheung","cheunghokyau").contains(key)) return "a2cab261-63cc-4ccf-8023-6b6e8588bb62";
+        return "";
+    }
+
+    private void addCatalogSearch(String word, int request) {
+        String id=knownArtist(word);
+        LinearLayout directory=new LinearLayout(this);
+        directory.setOrientation(LinearLayout.VERTICAL);
+        results.addView(directory);
+        TextView message=text(tr("正在查询歌曲资料…","Finding song metadata…"),13);
+        directory.addView(message);
+        if(!id.isEmpty()) {
+            addRow(directory,button(tr("全部歌曲资料","All recordings"),()->showRecordings(id,"",word,0)),
+                button(tr("历年专辑","Albums"),()->showArtistAlbums(id,word,0)));
+        }
+        worker.execute(()->{
+            try {
+                org.json.JSONArray rows=Catalog.recordings(id,"",word,0);
+                runOnUiThread(()->{
+                    if(request!=requestNumber||isDestroyed())return;
+                    message.setText(tr("MusicBrainz 歌曲资料 · 非内置音源","MusicBrainz song metadata · not in-app audio"));
+                    int count=0;
+                    for(int i=0;i<rows.length()&&count<5;i++){
+                        org.json.JSONObject r=rows.optJSONObject(i);
+                        if(r==null||r.optString("title").isEmpty())continue;
+                        if(id.isEmpty()&&!SearchMatch.normalize(r.optString("title")).contains(SearchMatch.normalize(word)))continue;
+                        addRecordingRow(directory,r,id.isEmpty()?"":word);
+                        count++;
+                    }
+                    if(count==0)message.setText(tr("暂无精确歌曲资料 · 可查看歌手","No exact recording metadata · browse artists"));
+                    addRow(directory,button(tr("更多歌曲资料","More recordings"),()->showRecordings(id,"",word,0)),
+                        button(tr("查找歌手","Find artist"),this::showArtistDirectory));
+                });
+            }catch(Exception e){runOnUiThread(()->{
+                if(request==requestNumber&&!isDestroyed())message.setText(tr("资料查询暂不可用","Metadata unavailable")+" · "+e.getClass().getSimpleName());
+            });}
+        });
+    }
+
+    private String recordingArtist(org.json.JSONObject r,String fallback) {
+        org.json.JSONArray credits=r.optJSONArray("artist-credit");
+        if(credits==null)return fallback;
+        StringBuilder s=new StringBuilder();
+        for(int i=0;i<credits.length();i++){
+            org.json.JSONObject credit=credits.optJSONObject(i);
+            if(credit!=null)s.append(credit.optString("name")).append(credit.optString("joinphrase"));
+        }
+        return s.length()==0?fallback:s.toString();
+    }
+
+    private void addRecordingRow(LinearLayout parent,org.json.JSONObject r,String fallback) {
+        String title=r.optString("title"), artist=recordingArtist(r,fallback), id=r.optString("id");
+        TextView info=text(title+" · "+artist,16);
+        parent.addView(info);
+        addRow(parent,button(tr("查找完整音源","Find full audio"),()->{query.setText(title);search(artist);}),
+            button(tr("官方平台搜索","Search music platform"),()->open("https://music.apple.com/"+region+"/search?term="+Uri.encode(artist+" "+title))));
+        if(id.matches("[0-9a-fA-F-]{36}")) info.setOnClickListener(v->open("https://musicbrainz.org/recording/"+id));
+    }
+
+    private void showRecordings(String artistId,String group,String title,int offset) {
+        clearPage(title+tr(" · 歌曲资料（非播放清单）"," · Recordings (metadata only)"));
+        if(!artistId.isEmpty())results.addView(button(tr("查看专辑","Albums"),()->showArtistAlbums(artistId,title,0)));
+        int request=requestNumber;
+        worker.execute(()->{
+            try {
+                org.json.JSONArray rows=Catalog.recordings(artistId,group,title,offset);
+                runOnUiThread(()->{
+                    if(request!=requestNumber||isDestroyed())return;
+                    int count=0;
+                    for(int i=0;i<rows.length();i++){
+                        org.json.JSONObject r=rows.optJSONObject(i);
+                        if(r==null||r.optString("title").isEmpty())continue;
+                        if(artistId.isEmpty()&&group.isEmpty()&&!SearchMatch.normalize(r.optString("title")).contains(SearchMatch.normalize(title)))continue;
+                        addRecordingRow(results,r,artistId.isEmpty()?"":title);count++;
+                    }
+                    status.setText(title+" · MusicBrainz · "+count+tr(" 条资料，不保证完整播放"," records, full playback not guaranteed"));
+                    if(offset>0)results.addView(button(tr("上一页","Previous page"),()->showRecordings(artistId,group,title,offset-50)));
+                    if(rows.length()==50&&offset<10000)results.addView(button(tr("下一页","Next page"),()->showRecordings(artistId,group,title,offset+50)));
+                });
+            }catch(Exception e){runOnUiThread(()->{if(request==requestNumber&&!isDestroyed())status.setText(tr("歌曲资料加载失败","Recording lookup failed")+" · "+e.getClass().getSimpleName());});}
+        });
     }
 
     private void showSourceContribution() {
@@ -633,6 +735,19 @@ public final class MainActivity extends Activity {
         results.addView(button(tr("返回地区榜单", "Back to regional chart"), () -> showCountryChart(region)));
     }
 
+    private void saveScene(String[] mode) {
+        if(shown.isEmpty()){toast(tr("没有可保存歌曲","No tracks to save"));return;}
+        ArrayList<Track> snapshot=new ArrayList<>(shown);
+        EditText name=new EditText(this);name.setSingleLine(true);name.setText(tr(mode[0],mode[1]));
+        new AlertDialog.Builder(this).setTitle(tr("保存场景歌单","Save scene playlist")).setView(name)
+            .setNegativeButton(tr("取消","Cancel"),null).setPositiveButton(tr("保存","Save"),(d,w)->{
+                String n=name.getText().toString().trim();
+                if(!library.create(n)){toast(tr("名称为空或已经存在","Empty or existing name"));return;}
+                for(Track t:snapshot)library.add(n,t);
+                toast(tr("已保存歌单","Playlist saved"));
+            }).show();
+    }
+
     private void showScene(String[] mode) {
         ++requestNumber;
         displayedGroup = "";
@@ -659,16 +774,44 @@ public final class MainActivity extends Activity {
             next.setMinHeight(dp(64));
             results.addView(next);
         }
-        results.addView(text(tr("以下为关键词探索，不是已验证的场景歌单或排行榜。", "Keyword discovery, not verified scene playlists or charts."), 14));
-        if (mode[1].equals("Children")) results.addView(text(tr("尚无可靠内容分级，请家长先试听。", "Content ratings are not verified; parents should review tracks first."), 14));
-        for (int i = 2; i < mode.length; i++) {
-            String term = mode[i];
-            if (!term.isEmpty()) results.addView(button(tr("探索：", "Explore: ") + term, () -> {
-                query.setText(term);
-                search();
-            }));
+        if (mode[1].equals("Children")) {
+            results.addView(text(tr("尚无可靠内容分级，请家长先试听。","Content ratings are not verified; parents should review tracks first."),14));
+            results.addView(button(tr("选择本地儿歌","Choose local children's music"),this::pickAudio));
+            return;
         }
-        results.addView(button(tr("我的音乐库", "My library"), this::showLibraryMenu));
+        String[] genres = switch(mode[1]) {
+            case "Driving" -> new String[]{"Pop","Rock","Country"};
+            case "Home" -> new String[]{"Acoustic","Jazz"};
+            case "Party" -> new String[]{"House","Disco"};
+            case "Workout" -> new String[]{"Electronic","Techno"};
+            case "Relax" -> new String[]{"Ambient","Classical"};
+            case "Focus" -> new String[]{"Lo-Fi","Classical"};
+            case "Nostalgia" -> new String[]{"Blues","R&B/Soul"};
+            case "Faith" -> new String[]{"Devotional"};
+            default -> new String[]{};
+        };
+        if(genres.length>0){
+            results.addView(text(tr("按音乐风格自动加载候选歌单 · Audius 来源，不保证场景适合性","Auto-loaded genre picks · Audius, not verified for every setting"),14));
+            addRow(results,button(tr("播放全部","Play all"),()->{if(shown.isEmpty())toast(tr("歌单尚未加载","Playlist not loaded"));else playTrack(shown.get(0),shown);}),
+                button(tr("保存歌单","Save playlist"),()->saveScene(mode)));
+            int request=requestNumber;
+            worker.execute(()->{
+                ArrayList<Track> tracks=new ArrayList<>();
+                for(String genre:genres){
+                    try{for(Track t:Catalog.genreTracks(genre))if(tracks.stream().noneMatch(x->x.audio.equals(t.audio))&&tracks.size()<40)tracks.add(t);}catch(Exception ignored){}
+                }
+                runOnUiThread(()->{
+                    if(request!=requestNumber||isDestroyed())return;
+                    status.setText(tr(mode[0],mode[1])+" · Audius · "+tracks.size()+tr(" 首候选"," candidates"));
+                    for(Track t:tracks){shown.add(t);addTrackRow(t);}
+                    if(tracks.isEmpty())tile(tr("暂时没有可用歌单","No playlist available"),tr("重试","Retry"),()->showScene(mode),WINE);
+                });
+            });
+        }else {
+            results.addView(text(tr("节日音乐尚无经核实的自动歌单","No verified automatic festival playlist yet"),14));
+            for(int i=2;i<mode.length;i++){String term=mode[i];results.addView(button(term,()->{query.setText(term);runSearch();}));}
+        }
+        results.addView(button(tr("我的音乐库", "My library"), this::showLibraryHub));
     }
 
     private void chooseRegion() {
@@ -847,6 +990,8 @@ public final class MainActivity extends Activity {
 
     private void showArtistDirectory() {
         String word = query.getText().toString().trim();
+        String known=knownArtist(word);
+        if(!known.isEmpty()){showRecordings(known,"",word,0);return;}
         if (word.isEmpty()) { query.requestFocus(); toast(tr("请输入歌手名称后点击歌手专辑", "Enter an artist name, then tap Artists")); return; }
         int request = ++requestNumber;
         displayedGroup = "";
@@ -867,6 +1012,7 @@ public final class MainActivity extends Activity {
                         if (!id.matches("[0-9a-fA-F-]{36}")) continue;
                         results.addView(text(name + " " + row.optString("disambiguation"), 18));
                         addRow(results, button(tr("查看专辑", "View albums"), () -> showArtistAlbums(id, name, 0)),
+                                button(tr("全部歌曲", "Recordings"), () -> showRecordings(id,"",name,0)),
                                 button(tr("歌手资料", "Artist details"), () -> open("https://musicbrainz.org/artist/" + id)));
                     }
                 });
@@ -897,7 +1043,7 @@ public final class MainActivity extends Activity {
                         String albumId = row.optString("id");
                         if (!albumId.matches("[0-9a-fA-F-]{36}")) continue;
                         results.addView(text(album + " · " + row.optString("first-release-date"), 18));
-                        addRow(results, button(tr("查看曲目资料", "View track details"), () -> open("https://musicbrainz.org/release-group/" + albumId)),
+                        addRow(results, button(tr("查看曲目资料", "View track details"), () -> showRecordings("",albumId,album,0)),
                                 button(tr("查找可播放歌曲", "Find playable songs"), () -> { query.setText(album); search(); }));
                     }
                     if (offset > 0) results.addView(button(tr("上一页", "Previous page"), () -> showArtistAlbums(id, name, offset - 50)));
