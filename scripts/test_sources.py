@@ -19,8 +19,8 @@ COMMONS = ("https://commons.wikimedia.org/w/api.php?action=query&format=json&for
 OPENVERSE = "https://api.openverse.org/v1/audio/?category=music&page_size=15"
 
 
-def request(address, target, *, sample=False):
-    args = ["curl", "-sSL", "--connect-timeout", "8", "--max-time", "18", "--retry", "0",
+def request(address, target, *, sample=False, follow=True):
+    args = ["curl", "-sSL" if follow else "-sS", "--connect-timeout", "8", "--max-time", "18", "--retry", "0",
             "--proto", "=https", "--proto-redir", "=https", "--user-agent", AGENT,
             "-o", str(target), "-w", "%{http_code}\t%{time_total}\t%{content_type}"]
     if sample:
@@ -100,18 +100,40 @@ def probe(source, query):
         return record
 
 
+def probe_chart(country):
+    url = f"https://rss.marketingtools.apple.com/api/v2/{country}/music/most-played/100/songs.json"
+    with tempfile.TemporaryDirectory() as tmp:
+        path = pathlib.Path(tmp) / "chart.json"
+        record = {"country": country, "url": url, "response": request(url, path, follow=False)}
+        try:
+            feed = json.loads(path.read_bytes())["feed"]
+            rows = feed["results"]
+            record.update({"returned_country": feed.get("country"), "count": len(rows),
+                           "updated": feed.get("updated"),
+                           "valid": record["response"]["http"] == 200 and
+                                    str(feed.get("country")).lower() == country and
+                                    isinstance(rows, list) and 0 < len(rows) <= 100})
+        except (ValueError, KeyError, OSError, TypeError) as exc:
+            record.update({"valid": False, "error": str(exc)})
+        return record
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", default="source-test.json")
     args = parser.parse_args()
     jobs = [(source, query) for source in ("Audius", "Wikimedia Commons", "Openverse")
-            for query in ("piano", "Mozart", "春江花月夜", "钢琴")]
+            for query in ("piano", "Mozart", "春江花月夜", "钢琴", "isiZulu", "Maskandi", "刘德华", "张学友")]
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
         observations = list(pool.map(lambda job: probe(*job), jobs))
+    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+        charts = list(pool.map(probe_chart, ("cn", "za", "us")))
     pathlib.Path(args.out).write_text(json.dumps({
         "utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "scope": "Cloud runner only. Search responses and decoded audio samples. No Android or geographic validation.",
         "observations": observations,
+        "chart_observations": charts,
+        "warning": "Source eligibility probes are not the same as exact artist/language matching or Android playback.",
     }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
