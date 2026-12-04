@@ -44,3 +44,5 @@ The bilingual submission template and Android settings entry are the first step 
 **ccMixter 直连**　使用官方 Query API，选取官方主机上的 MP3，必须同时提供创作者、作品页和可识别的 CC 许可。只在线播放，保留署名和原始许可。严格歌手搜索不会用同名标签替代艺术家认证。 [官方 Query API](https://ccmixter.org/query-api) · [官方条款](https://www.digit.ccmixter.org/terms)
 
 iTunes 文字目录优先使用所选地区。华语歌手在该区无精确结果时可补查香港区公开目录，界面显示实际来源区。外部平台的登录、付费和当地可用性仍由该平台决定。
+
+Deezer 社区经理确认暂不接受新的 API 应用注册。 [Deezer 官方社区回复](https://en.deezercommunity.com/features-feedback-44/request-for-permission-to-use-the-deezer-api-for-a-commercial-web-application-83619?postid=269448)

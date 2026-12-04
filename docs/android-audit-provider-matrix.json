@@ -1,0 +1,1375 @@
+{
+  "before": [
+    {
+      "group": "中文歌手",
+      "query": "Beyond",
+      "unique_full": 0,
+      "external": 0,
+      "unique_results": 0,
+      "decoded": 0,
+      "samples": [],
+      "provider_errors": {
+        "OPENVERSE": "HTTP 429"
+      },
+      "passed": false
+    },
+    {
+      "group": "中文歌手",
+      "query": "刘德华",
+      "unique_full": 0,
+      "external": 0,
+      "unique_results": 0,
+      "decoded": 0,
+      "samples": [],
+      "provider_errors": {
+        "OPENVERSE": "HTTP 429"
+      },
+      "passed": false
+    },
+    {
+      "group": "中文歌手",
+      "query": "周杰伦",
+      "unique_full": 0,
+      "external": 0,
+      "unique_results": 0,
+      "decoded": 0,
+      "samples": [],
+      "provider_errors": {
+        "OPENVERSE": "HTTP 429"
+      },
+      "passed": false
+    },
+    {
+      "group": "中文歌手",
+      "query": "张学友",
+      "unique_full": 0,
+      "external": 0,
+      "unique_results": 0,
+      "decoded": 0,
+      "samples": [],
+      "provider_errors": {
+        "OPENVERSE": "HTTP 429"
+      },
+      "passed": false
+    },
+    {
+      "group": "中文歌手",
+      "query": "邓丽君",
+      "unique_full": 0,
+      "external": 0,
+      "unique_results": 0,
+      "decoded": 0,
+      "samples": [],
+      "provider_errors": {
+        "OPENVERSE": "HTTP 429"
+      },
+      "passed": false
+    },
+    {
+      "group": "南非歌手",
+      "query": "Brenda Fassie",
+      "unique_full": 1,
+      "external": 0,
+      "unique_results": 1,
+      "decoded": 0,
+      "samples": [
+        {
+          "title": "4. brenda fassie",
+          "artist": "lindokuhle el",
+          "source": "Audius",
+          "http": 302,
+          "first_byte_ms": 7278,
+          "audio_decoded": false
+        }
+      ],
+      "provider_errors": {
+        "OPENVERSE": "HTTP 429"
+      },
+      "passed": false
+    },
+    {
+      "group": "南非歌手",
+      "query": "Busi Mhlongo",
+      "unique_full": 0,
+      "external": 0,
+      "unique_results": 0,
+      "decoded": 0,
+      "samples": [],
+      "provider_errors": {
+        "OPENVERSE": "HTTP 429"
+      },
+      "passed": false
+    },
+    {
+      "group": "南非歌手",
+      "query": "Hugh Masekela",
+      "unique_full": 1,
+      "external": 0,
+      "unique_results": 1,
+      "decoded": 0,
+      "samples": [
+        {
+          "title": "Hugh Masekela - Don't Go loose it  (Lyfoos Rmx)",
+          "artist": "Lyfoos",
+          "source": "Audius",
+          "http": 302,
+          "first_byte_ms": 7272,
+          "audio_decoded": false
+        }
+      ],
+      "provider_errors": {
+        "OPENVERSE": "HTTP 429"
+      },
+      "passed": false
+    },
+    {
+      "group": "南非歌手",
+      "query": "Ladysmith Black Mambazo",
+      "unique_full": 1,
+      "external": 0,
+      "unique_results": 1,
+      "decoded": 0,
+      "samples": [
+        {
+          "title": "Rainforest ft. Ladysmith Black Mambazo",
+          "artist": "Sainte Barbe",
+          "source": "Audius",
+          "http": 302,
+          "first_byte_ms": 7307,
+          "audio_decoded": false
+        }
+      ],
+      "provider_errors": {
+        "OPENVERSE": "HTTP 429"
+      },
+      "passed": false
+    },
+    {
+      "group": "南非歌手",
+      "query": "Miriam Makeba",
+      "unique_full": 3,
+      "external": 0,
+      "unique_results": 3,
+      "decoded": 1,
+      "samples": [
+        {
+          "title": "[AFRICAN TRIBUTE]: Miriam Makeba - Liwa Wechi (Jan Larz Remix) ",
+          "artist": "Jan Larz",
+          "source": "Audius",
+          "http": 302,
+          "first_byte_ms": 6883,
+          "audio_decoded": false
+        },
+        {
+          "title": "Miriam Makeba - Pata Pata (Ric de Large Remix)",
+          "artist": "Ric de Large",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 9494,
+          "audio_decoded": false
+        },
+        {
+          "title": "Zenzile Miriam Makeba name",
+          "artist": "Bobbyshabangu (talk) 19:20, 20 September 2024 (UTC)",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 3339,
+          "audio_decoded": true
+        }
+      ],
+      "provider_errors": {
+        "OPENVERSE": "HTTP 429"
+      },
+      "passed": false
+    },
+    {
+      "group": "古典器乐",
+      "query": "Beethoven",
+      "unique_full": 74,
+      "external": 0,
+      "unique_results": 74,
+      "decoded": 2,
+      "samples": [
+        {
+          "title": "PassionⅠ(Beethoven style)",
+          "artist": "Jijikita",
+          "source": "Audius",
+          "http": 302,
+          "first_byte_ms": 6437,
+          "audio_decoded": false
+        },
+        {
+          "title": "Beethoven - Moonlight Sonata",
+          "artist": "Classical",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 9955,
+          "audio_decoded": false
+        },
+        {
+          "title": "Symphony9-3 Beethoven",
+          "artist": "Jijikita",
+          "source": "Audius",
+          "http": 206,
+          "first_byte_ms": 8389,
+          "audio_decoded": true
+        },
+        {
+          "title": "Moonlight (Beethoven Piano Sonata No. 14 Op. 27 No.2 Part I.)",
+          "artist": "Elay Arson",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 10108,
+          "audio_decoded": false
+        },
+        {
+          "title": "Beethoven - Dubstep Trap Remix <reupload>",
+          "artist": "N0N3",
+          "source": "Audius",
+          "http": 206,
+          "first_byte_ms": 9558,
+          "audio_decoded": true
+        },
+        {
+          "title": "Symphony No5  2nd Movement  Beethoven",
+          "artist": "Jijikita",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 8783,
+          "audio_decoded": false
+        }
+      ],
+      "provider_errors": {
+        "OPENVERSE": "HTTP 429"
+      },
+      "passed": false
+    },
+    {
+      "group": "古典器乐",
+      "query": "Chopin",
+      "unique_full": 29,
+      "external": 0,
+      "unique_results": 29,
+      "decoded": 2,
+      "samples": [
+        {
+          "title": "Chopin - Raindrop Prélude",
+          "artist": "Classical",
+          "source": "Audius",
+          "http": 302,
+          "first_byte_ms": 6429,
+          "audio_decoded": false
+        },
+        {
+          "title": "Chopin",
+          "artist": " ",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 9953,
+          "audio_decoded": false
+        },
+        {
+          "title": "Chopin - Nocturne op.9, No.2",
+          "artist": "Claudia The Violinist",
+          "source": "Audius",
+          "http": 206,
+          "first_byte_ms": 8458,
+          "audio_decoded": true
+        },
+        {
+          "title": "Preludio Opus 28 Número 4 en Mi menor - Chopin",
+          "artist": "Hernán Brignani",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 9760,
+          "audio_decoded": false
+        },
+        {
+          "title": "Frederic Chopin",
+          "artist": "Hypothalamus",
+          "source": "Audius",
+          "http": 206,
+          "first_byte_ms": 9036,
+          "audio_decoded": true
+        },
+        {
+          "title": "Chopin´s Cosmos 185",
+          "artist": "Liquid E.T. ",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 8728,
+          "audio_decoded": false
+        }
+      ],
+      "provider_errors": {
+        "OPENVERSE": "HTTP 429"
+      },
+      "passed": false
+    },
+    {
+      "group": "古典器乐",
+      "query": "Johann Sebastian Bach",
+      "unique_full": 26,
+      "external": 0,
+      "unique_results": 26,
+      "decoded": 3,
+      "samples": [
+        {
+          "title": "Johann Sebastian BACH - BWV - 0787 No - 01 3 - Part Sinfonia In C",
+          "artist": "Audiartist",
+          "source": "Audius",
+          "http": 302,
+          "first_byte_ms": 6471,
+          "audio_decoded": false
+        },
+        {
+          "title": "JOHN MICHEL CELLO-J S BACH CELLO SUITE 1 in G Prelude",
+          "artist": "Johann Sebastian Bach",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 3407,
+          "audio_decoded": true
+        },
+        {
+          "title": "Johann Sebastian Bach - Sonata in G minor BWV 1001 Presto - Arr for alto saxophone - David Hernando Vitores",
+          "artist": "Johann Sebastian Bach",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 3294,
+          "audio_decoded": true
+        },
+        {
+          "title": "De-Johann Sebastian Bach",
+          "artist": "Jeuwre",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 3940,
+          "audio_decoded": true
+        }
+      ],
+      "provider_errors": {
+        "OPENVERSE": "HTTP 429"
+      },
+      "passed": true
+    },
+    {
+      "group": "古典器乐",
+      "query": "Mozart",
+      "unique_full": 46,
+      "external": 0,
+      "unique_results": 46,
+      "decoded": 2,
+      "samples": [
+        {
+          "title": "Classical music. Tchaikovsky, Mozart, Vivaldi",
+          "artist": "Best classical acoustic music",
+          "source": "Audius",
+          "http": 302,
+          "first_byte_ms": 6434,
+          "audio_decoded": false
+        },
+        {
+          "title": "Mozart - Piano concerto No. 24 - Electric guitar/bass version",
+          "artist": "NFBOfficial",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 9944,
+          "audio_decoded": false
+        },
+        {
+          "title": "Mozart - Clarinet Concerto in A K  622, II  Adagio (128 kbps)",
+          "artist": "ale ger",
+          "source": "Audius",
+          "http": 206,
+          "first_byte_ms": 8501,
+          "audio_decoded": true
+        },
+        {
+          "title": "Mozart - Lacrimosa (128 kbps)",
+          "artist": "ale ger",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 9648,
+          "audio_decoded": false
+        },
+        {
+          "title": "Allegro from 2nd Divertimenti by WA Mozart Iman Prabowo Guitar",
+          "artist": "Iman Prabowo",
+          "source": "Audius",
+          "http": 206,
+          "first_byte_ms": 9002,
+          "audio_decoded": true
+        },
+        {
+          "title": "Mozart - SYMPHONY No 43 - FREE PARTY",
+          "artist": "DACS Dragon",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 8748,
+          "audio_decoded": false
+        }
+      ],
+      "provider_errors": {
+        "AUDIUS_ALBUMS": "响应过大",
+        "OPENVERSE": "HTTP 429"
+      },
+      "passed": false
+    },
+    {
+      "group": "古典器乐",
+      "query": "piano",
+      "unique_full": 83,
+      "external": 0,
+      "unique_results": 83,
+      "decoded": 3,
+      "samples": [
+        {
+          "title": "Piano Fala",
+          "artist": "wn6",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 10100,
+          "audio_decoded": false
+        },
+        {
+          "title": "Z Piano Medley",
+          "artist": "SNOmad1🦄",
+          "source": "Audius",
+          "http": 206,
+          "first_byte_ms": 9425,
+          "audio_decoded": true
+        },
+        {
+          "title": "Falling in Love With You Piano",
+          "artist": "SNOmad1🦄",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 9805,
+          "audio_decoded": false
+        },
+        {
+          "title": "Piano October 2020",
+          "artist": "MusicCreatedUs",
+          "source": "Audius",
+          "http": 206,
+          "first_byte_ms": 8993,
+          "audio_decoded": true
+        },
+        {
+          "title": "Piano and Piano Strings",
+          "artist": "MusicCreatedUs",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 8725,
+          "audio_decoded": false
+        },
+        {
+          "title": "Piano",
+          "artist": "ayanandan",
+          "source": "Audius",
+          "http": 206,
+          "first_byte_ms": 10102,
+          "audio_decoded": true
+        }
+      ],
+      "provider_errors": {
+        "OPENVERSE": "HTTP 429"
+      },
+      "passed": true
+    },
+    {
+      "group": "英文歌手",
+      "query": "Adele",
+      "unique_full": 64,
+      "external": 0,
+      "unique_results": 64,
+      "decoded": 2,
+      "samples": [
+        {
+          "title": "Adele - Set Fire To The Rain (Redig Edit)",
+          "artist": "Zurbarån",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 10106,
+          "audio_decoded": false
+        },
+        {
+          "title": "Hello- Adele (Viváswan Cover)",
+          "artist": "Vivaswan",
+          "source": "Audius",
+          "http": 206,
+          "first_byte_ms": 9420,
+          "audio_decoded": true
+        },
+        {
+          "title": "adele",
+          "artist": "funeral",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 9783,
+          "audio_decoded": false
+        },
+        {
+          "title": "Tiësto & Deorro Savage vs Adele Rolling In The Deep (MARKS EDIT)",
+          "artist": "MARKS",
+          "source": "Audius",
+          "http": 206,
+          "first_byte_ms": 9046,
+          "audio_decoded": true
+        },
+        {
+          "title": "Hello Adele",
+          "artist": "Jupiter Jayne",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 8733,
+          "audio_decoded": false
+        },
+        {
+          "title": "Adele x LCGC - Rumour has it (Royal Funk Disco Experience)",
+          "artist": "Radio Vinted",
+          "source": "Audius",
+          "http": 404,
+          "first_byte_ms": 3702,
+          "audio_decoded": false
+        }
+      ],
+      "provider_errors": {
+        "OPENVERSE": "HTTP 429"
+      },
+      "passed": false
+    },
+    {
+      "group": "英文歌手",
+      "query": "Ed Sheeran",
+      "unique_full": 45,
+      "external": 0,
+      "unique_results": 45,
+      "decoded": 3,
+      "samples": [
+        {
+          "title": "Ed Sheeran - Perfect - Cover (Violin)",
+          "artist": "Claudia The Violinist",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 10040,
+          "audio_decoded": false
+        },
+        {
+          "title": "Martin Garrix & Ed Sheeran - Repeat It (Jay Phoenix Remix)",
+          "artist": "Jay Phoenix",
+          "source": "Audius",
+          "http": 206,
+          "first_byte_ms": 9463,
+          "audio_decoded": true
+        },
+        {
+          "title": "Thinking Out Loud - Ed Sheeran (AlexXx57)",
+          "artist": "AlexXx57",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 9823,
+          "audio_decoded": false
+        },
+        {
+          "title": "Perfect - Ed Sheeran Cover (AlexXx57)",
+          "artist": "AlexXx57",
+          "source": "Audius",
+          "http": 206,
+          "first_byte_ms": 9574,
+          "audio_decoded": true
+        },
+        {
+          "title": "Ed Sheeran - Eyes Closed - Cover (Violin)",
+          "artist": "Claudia The Violinist",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 8183,
+          "audio_decoded": false
+        },
+        {
+          "title": "Ed Sheeran - Photograph (Siva LogN Remix)",
+          "artist": "Siva LogN",
+          "source": "Audius",
+          "http": 206,
+          "first_byte_ms": 10304,
+          "audio_decoded": true
+        }
+      ],
+      "provider_errors": {
+        "AUDIUS_ALBUMS": "响应过大",
+        "OPENVERSE": "HTTP 429"
+      },
+      "passed": true
+    },
+    {
+      "group": "英文歌手",
+      "query": "Michael Jackson",
+      "unique_full": 77,
+      "external": 0,
+      "unique_results": 77,
+      "decoded": 3,
+      "samples": [
+        {
+          "title": "Michael Jackson - Thriller (Jazcardan Edit)",
+          "artist": "Jazcardan",
+          "source": "Audius",
+          "http": 206,
+          "first_byte_ms": 8633,
+          "audio_decoded": true
+        },
+        {
+          "title": "Michael Jackson - Don't Stop 'Til You Get Enough (EPHRA Remix)",
+          "artist": "EPHRA",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 9662,
+          "audio_decoded": false
+        },
+        {
+          "title": "Michael Jackson - Dirty Diana (CANTU DUB) [Free Download]",
+          "artist": "CANTU",
+          "source": "Audius",
+          "http": 206,
+          "first_byte_ms": 9038,
+          "audio_decoded": true
+        },
+        {
+          "title": "Michael Jackson & Blackstreet - Billie Jean x No Diggity (Laus Remix)",
+          "artist": "Laus",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 8738,
+          "audio_decoded": false
+        },
+        {
+          "title": "Michael Jackson - Beat It (FedeRiggio & ASCIUTTO Remix)",
+          "artist": "FedeRiggio",
+          "source": "Audius",
+          "http": 206,
+          "first_byte_ms": 10057,
+          "audio_decoded": true
+        }
+      ],
+      "provider_errors": {
+        "OPENVERSE": "HTTP 429"
+      },
+      "passed": true
+    },
+    {
+      "group": "英文歌手",
+      "query": "Taylor Swift",
+      "unique_full": 57,
+      "external": 0,
+      "unique_results": 57,
+      "decoded": 2,
+      "samples": [
+        {
+          "title": "Taylor Swift - Opalite (Javier Tejeda & The Agent Pop Mix)",
+          "artist": "Javier Tejeda",
+          "source": "Audius",
+          "http": 206,
+          "first_byte_ms": 10398,
+          "audio_decoded": true
+        },
+        {
+          "title": "Taylor Swift - Nothing in my brain (WIGGLEWORK BOOTLEG)",
+          "artist": "WiggleWork",
+          "source": "Audius",
+          "http": 206,
+          "first_byte_ms": 10798,
+          "audio_decoded": true
+        },
+        {
+          "title": "Anti-Hero [Taylor Swift Remix] ✧",
+          "artist": "RIJELL ✧",
+          "source": "Audius",
+          "http": 302,
+          "first_byte_ms": 7337,
+          "audio_decoded": false
+        },
+        {
+          "title": "Taylor Swift - Blank Space (Yellowtael Remix)",
+          "artist": "yellowtael",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 8264,
+          "audio_decoded": false
+        },
+        {
+          "title": "Taylor Swift - Bad Blood ft. Kendrick Lamar [QcIy9NiNbmo]",
+          "artist": "@davidjonnes099",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 10180,
+          "audio_decoded": false
+        },
+        {
+          "title": "Taylor Swift - Delicate [tCXGJQYZ9JA]",
+          "artist": "@davidjonnes099",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 7913,
+          "audio_decoded": false
+        }
+      ],
+      "provider_errors": {
+        "OPENVERSE": "HTTP 429"
+      },
+      "passed": false
+    },
+    {
+      "group": "英文歌手",
+      "query": "The Beatles",
+      "unique_full": 32,
+      "external": 0,
+      "unique_results": 32,
+      "decoded": 1,
+      "samples": [
+        {
+          "title": "Black Bird - The Beatles [Acoustic Instrumental]",
+          "artist": "Jason Langvee",
+          "source": "Audius",
+          "http": 206,
+          "first_byte_ms": 10050,
+          "audio_decoded": true
+        },
+        {
+          "title": "Black Bird - The Beatles [Acoustic Cover]",
+          "artist": "Jason Langvee",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 6408,
+          "audio_decoded": false
+        },
+        {
+          "title": "Blackbird (by The Beatles) - arr. violin piano",
+          "artist": "Violin Soundscapes",
+          "source": "Audius",
+          "http": 0,
+          "first_byte_ms": 4016,
+          "audio_decoded": false
+        },
+        {
+          "title": "(Cover) THE BEATLES - HEY JUDE",
+          "artist": "norviana music",
+          "source": "Audius",
+          "http": 302,
+          "first_byte_ms": 6853,
+          "audio_decoded": false
+        },
+        {
+          "title": "The Beatles- Eleanor Rigby (DeemZoo Remix)",
+          "artist": "DeemZoo",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 10623,
+          "audio_decoded": false
+        },
+        {
+          "title": "Name That Tune #510 by The Beatles",
+          "artist": "Harvey Twyman",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 7533,
+          "audio_decoded": false
+        }
+      ],
+      "provider_errors": {
+        "AUDIUS_ALBUMS": "响应过大",
+        "OPENVERSE": "HTTP 429"
+      },
+      "passed": false
+    }
+  ],
+  "after": [
+    {
+      "group": "中文歌手",
+      "query": "Beyond",
+      "unique_full": 0,
+      "external": 20,
+      "unique_results": 20,
+      "decoded": 0,
+      "samples": [],
+      "provider_errors": {
+        "OPENVERSE": "HTTP 429"
+      },
+      "passed": false
+    },
+    {
+      "group": "中文歌手",
+      "query": "刘德华",
+      "unique_full": 0,
+      "external": 42,
+      "unique_results": 42,
+      "decoded": 0,
+      "samples": [],
+      "provider_errors": {
+        "AUDIUS": "Read timed out",
+        "AUDIUS_ALBUMS": "Read timed out",
+        "OPENVERSE": "HTTP 401"
+      },
+      "passed": false
+    },
+    {
+      "group": "中文歌手",
+      "query": "周杰伦",
+      "unique_full": 0,
+      "external": 45,
+      "unique_results": 45,
+      "decoded": 0,
+      "samples": [],
+      "provider_errors": {
+        "AUDIUS": "Read timed out",
+        "AUDIUS_ALBUMS": "Read timed out",
+        "OPENVERSE": "HTTP 401"
+      },
+      "passed": false
+    },
+    {
+      "group": "中文歌手",
+      "query": "张学友",
+      "unique_full": 0,
+      "external": 38,
+      "unique_results": 38,
+      "decoded": 0,
+      "samples": [],
+      "provider_errors": {
+        "OPENVERSE": "HTTP 429"
+      },
+      "passed": false
+    },
+    {
+      "group": "中文歌手",
+      "query": "邓丽君",
+      "unique_full": 0,
+      "external": 30,
+      "unique_results": 30,
+      "decoded": 0,
+      "samples": [],
+      "provider_errors": {
+        "OPENVERSE": "HTTP 429"
+      },
+      "passed": false
+    },
+    {
+      "group": "南非歌手",
+      "query": "Brenda Fassie",
+      "unique_full": 0,
+      "external": 38,
+      "unique_results": 38,
+      "decoded": 0,
+      "samples": [],
+      "provider_errors": {
+        "OPENVERSE": "HTTP 429",
+        "CCMIXTER": "HTTP 503"
+      },
+      "passed": false
+    },
+    {
+      "group": "南非歌手",
+      "query": "Busi Mhlongo",
+      "unique_full": 0,
+      "external": 30,
+      "unique_results": 30,
+      "decoded": 0,
+      "samples": [],
+      "provider_errors": {
+        "OPENVERSE": "HTTP 429"
+      },
+      "passed": false
+    },
+    {
+      "group": "南非歌手",
+      "query": "Hugh Masekela",
+      "unique_full": 0,
+      "external": 33,
+      "unique_results": 33,
+      "decoded": 0,
+      "samples": [],
+      "provider_errors": {
+        "OPENVERSE": "HTTP 429"
+      },
+      "passed": false
+    },
+    {
+      "group": "南非歌手",
+      "query": "Ladysmith Black Mambazo",
+      "unique_full": 0,
+      "external": 19,
+      "unique_results": 19,
+      "decoded": 0,
+      "samples": [],
+      "provider_errors": {
+        "OPENVERSE": "HTTP 429"
+      },
+      "passed": false
+    },
+    {
+      "group": "南非歌手",
+      "query": "Miriam Makeba",
+      "unique_full": 2,
+      "external": 41,
+      "unique_results": 42,
+      "decoded": 1,
+      "samples": [
+        {
+          "title": "The Click Song",
+          "artist": "Miriam Makeba",
+          "source": "Internet Archive",
+          "http": 206,
+          "first_byte_ms": 9953,
+          "audio_decoded": true
+        },
+        {
+          "title": "03TheClickSong",
+          "artist": "Miriam Makeba",
+          "source": "Internet Archive",
+          "http": 302,
+          "first_byte_ms": 6875,
+          "audio_decoded": false
+        }
+      ],
+      "provider_errors": {
+        "OPENVERSE": "HTTP 429"
+      },
+      "passed": false
+    },
+    {
+      "group": "古典器乐",
+      "query": "Beethoven",
+      "unique_full": 71,
+      "external": 27,
+      "unique_results": 98,
+      "decoded": 2,
+      "samples": [
+        {
+          "title": "PassionⅠ(Beethoven style)",
+          "artist": "Jijikita",
+          "source": "Audius",
+          "http": 302,
+          "first_byte_ms": 6437,
+          "audio_decoded": false
+        },
+        {
+          "title": "Beethoven - Moonlight Sonata",
+          "artist": "Classical",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 9955,
+          "audio_decoded": false
+        },
+        {
+          "title": "Symphony9-3 Beethoven",
+          "artist": "Jijikita",
+          "source": "Audius",
+          "http": 206,
+          "first_byte_ms": 8389,
+          "audio_decoded": true
+        },
+        {
+          "title": "Moonlight (Beethoven Piano Sonata No. 14 Op. 27 No.2 Part I.)",
+          "artist": "Elay Arson",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 10108,
+          "audio_decoded": false
+        },
+        {
+          "title": "Beethoven - Dubstep Trap Remix <reupload>",
+          "artist": "N0N3",
+          "source": "Audius",
+          "http": 206,
+          "first_byte_ms": 9558,
+          "audio_decoded": true
+        },
+        {
+          "title": "Symphony No5  2nd Movement  Beethoven",
+          "artist": "Jijikita",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 8783,
+          "audio_decoded": false
+        }
+      ],
+      "provider_errors": {
+        "OPENVERSE": "HTTP 429"
+      },
+      "passed": false
+    },
+    {
+      "group": "古典器乐",
+      "query": "Chopin",
+      "unique_full": 54,
+      "external": 39,
+      "unique_results": 93,
+      "decoded": 2,
+      "samples": [
+        {
+          "title": "Chopin - Raindrop Prélude",
+          "artist": "Classical",
+          "source": "Audius",
+          "http": 302,
+          "first_byte_ms": 6429,
+          "audio_decoded": false
+        },
+        {
+          "title": "Chopin",
+          "artist": " ",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 9953,
+          "audio_decoded": false
+        },
+        {
+          "title": "Chopin - Nocturne op.9, No.2",
+          "artist": "Claudia The Violinist",
+          "source": "Audius",
+          "http": 206,
+          "first_byte_ms": 8458,
+          "audio_decoded": true
+        },
+        {
+          "title": "Preludio Opus 28 Número 4 en Mi menor - Chopin",
+          "artist": "Hernán Brignani",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 9760,
+          "audio_decoded": false
+        },
+        {
+          "title": "Frederic Chopin",
+          "artist": "Hypothalamus",
+          "source": "Audius",
+          "http": 206,
+          "first_byte_ms": 9036,
+          "audio_decoded": true
+        },
+        {
+          "title": "Chopin´s Cosmos 185",
+          "artist": "Liquid E.T. ",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 8728,
+          "audio_decoded": false
+        }
+      ],
+      "provider_errors": {
+        "OPENVERSE": "HTTP 429"
+      },
+      "passed": false
+    },
+    {
+      "group": "古典器乐",
+      "query": "Johann Sebastian Bach",
+      "unique_full": 37,
+      "external": 0,
+      "unique_results": 37,
+      "decoded": 3,
+      "samples": [
+        {
+          "title": "Johann Sebastian BACH - BWV - 0787 No - 01 3 - Part Sinfonia In C",
+          "artist": "Audiartist",
+          "source": "Audius",
+          "http": 302,
+          "first_byte_ms": 6471,
+          "audio_decoded": false
+        },
+        {
+          "title": "JOHN MICHEL CELLO-J S BACH CELLO SUITE 1 in G Allemande",
+          "artist": "John Michel",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 3449,
+          "audio_decoded": true
+        },
+        {
+          "title": "JOHN MICHEL CELLO-J S BACH CELLO SUITE 1 in G Prelude",
+          "artist": "Johann Sebastian Bach",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 3407,
+          "audio_decoded": true
+        },
+        {
+          "title": "Johann Sebastian Bach - Sonata in G minor BWV 1001 Presto - Arr for alto saxophone - David Hernando Vitores",
+          "artist": "Johann Sebastian Bach",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 3294,
+          "audio_decoded": true
+        }
+      ],
+      "provider_errors": {
+        "OPENVERSE": "HTTP 429"
+      },
+      "passed": true
+    },
+    {
+      "group": "古典器乐",
+      "query": "Mozart",
+      "unique_full": 49,
+      "external": 44,
+      "unique_results": 93,
+      "decoded": 2,
+      "samples": [
+        {
+          "title": "Classical music. Tchaikovsky, Mozart, Vivaldi",
+          "artist": "Best classical acoustic music",
+          "source": "Audius",
+          "http": 302,
+          "first_byte_ms": 6434,
+          "audio_decoded": false
+        },
+        {
+          "title": "Mozart - Piano concerto No. 24 - Electric guitar/bass version",
+          "artist": "NFBOfficial",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 9944,
+          "audio_decoded": false
+        },
+        {
+          "title": "Mozart - Clarinet Concerto in A K  622, II  Adagio (128 kbps)",
+          "artist": "ale ger",
+          "source": "Audius",
+          "http": 206,
+          "first_byte_ms": 8501,
+          "audio_decoded": true
+        },
+        {
+          "title": "Mozart - Lacrimosa (128 kbps)",
+          "artist": "ale ger",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 9648,
+          "audio_decoded": false
+        },
+        {
+          "title": "Allegro from 2nd Divertimenti by WA Mozart Iman Prabowo Guitar",
+          "artist": "Iman Prabowo",
+          "source": "Audius",
+          "http": 206,
+          "first_byte_ms": 9002,
+          "audio_decoded": true
+        },
+        {
+          "title": "Mozart - SYMPHONY No 43 - FREE PARTY",
+          "artist": "DACS Dragon",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 8748,
+          "audio_decoded": false
+        }
+      ],
+      "provider_errors": {
+        "AUDIUS_ALBUMS": "Response exceeds byte limit",
+        "OPENVERSE": "HTTP 429"
+      },
+      "passed": false
+    },
+    {
+      "group": "古典器乐",
+      "query": "piano",
+      "unique_full": 106,
+      "external": 40,
+      "unique_results": 146,
+      "decoded": 3,
+      "samples": [
+        {
+          "title": "Piano Fala",
+          "artist": "wn6",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 10100,
+          "audio_decoded": false
+        },
+        {
+          "title": "Z Piano Medley",
+          "artist": "SNOmad1🦄",
+          "source": "Audius",
+          "http": 206,
+          "first_byte_ms": 9425,
+          "audio_decoded": true
+        },
+        {
+          "title": "Falling in Love With You Piano",
+          "artist": "SNOmad1🦄",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 9805,
+          "audio_decoded": false
+        },
+        {
+          "title": "Piano October 2020",
+          "artist": "MusicCreatedUs",
+          "source": "Audius",
+          "http": 206,
+          "first_byte_ms": 8993,
+          "audio_decoded": true
+        },
+        {
+          "title": "Piano and Piano Strings",
+          "artist": "MusicCreatedUs",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 8725,
+          "audio_decoded": false
+        },
+        {
+          "title": "Piano",
+          "artist": "ayanandan",
+          "source": "Audius",
+          "http": 206,
+          "first_byte_ms": 10102,
+          "audio_decoded": true
+        }
+      ],
+      "provider_errors": {
+        "OPENVERSE": "HTTP 429"
+      },
+      "passed": true
+    },
+    {
+      "group": "英文歌手",
+      "query": "Adele",
+      "unique_full": 0,
+      "external": 42,
+      "unique_results": 42,
+      "decoded": 0,
+      "samples": [],
+      "provider_errors": {
+        "OPENVERSE": "HTTP 429"
+      },
+      "passed": false
+    },
+    {
+      "group": "英文歌手",
+      "query": "Ed Sheeran",
+      "unique_full": 1,
+      "external": 35,
+      "unique_results": 36,
+      "decoded": 1,
+      "samples": [
+        {
+          "title": "Let Her Go",
+          "artist": "Ed Sheeran",
+          "source": "Audius",
+          "http": 206,
+          "first_byte_ms": 10274,
+          "audio_decoded": true
+        }
+      ],
+      "provider_errors": {
+        "AUDIUS_ALBUMS": "Response exceeds byte limit",
+        "OPENVERSE": "HTTP 429"
+      },
+      "passed": false
+    },
+    {
+      "group": "英文歌手",
+      "query": "Michael Jackson",
+      "unique_full": 13,
+      "external": 35,
+      "unique_results": 45,
+      "decoded": 1,
+      "samples": [
+        {
+          "title": "Give In to Me ",
+          "artist": "Michael Jackson ",
+          "source": "Audius",
+          "http": 206,
+          "first_byte_ms": 10505,
+          "audio_decoded": true
+        },
+        {
+          "title": " Butterflies ",
+          "artist": "Michael Jackson ",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 8164,
+          "audio_decoded": false
+        },
+        {
+          "title": " Butterflies ",
+          "artist": "Michael Jackson ",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 8164,
+          "audio_decoded": false
+        },
+        {
+          "title": " You Rock My World ",
+          "artist": "Michael Jackson ",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 10397,
+          "audio_decoded": false
+        },
+        {
+          "title": " You Rock My World ",
+          "artist": "Michael Jackson ",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 10397,
+          "audio_decoded": false
+        },
+        {
+          "title": "Jam ",
+          "artist": "Michael Jackson ",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 7800,
+          "audio_decoded": false
+        },
+        {
+          "title": "In the Closet ",
+          "artist": "Michael Jackson ",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 10851,
+          "audio_decoded": false
+        },
+        {
+          "title": "Heal the World",
+          "artist": "Michael Jackson ",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 8125,
+          "audio_decoded": false
+        }
+      ],
+      "provider_errors": {
+        "OPENVERSE": "HTTP 429"
+      },
+      "passed": false
+    },
+    {
+      "group": "英文歌手",
+      "query": "Taylor Swift",
+      "unique_full": 0,
+      "external": 40,
+      "unique_results": 40,
+      "decoded": 0,
+      "samples": [],
+      "provider_errors": {
+        "OPENVERSE": "HTTP 429"
+      },
+      "passed": false
+    },
+    {
+      "group": "英文歌手",
+      "query": "The Beatles",
+      "unique_full": 0,
+      "external": 35,
+      "unique_results": 35,
+      "decoded": 0,
+      "samples": [],
+      "provider_errors": {
+        "AUDIUS_ALBUMS": "Response exceeds byte limit",
+        "OPENVERSE": "HTTP 429"
+      },
+      "passed": false
+    }
+  ]
+}
