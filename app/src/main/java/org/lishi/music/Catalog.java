@@ -32,11 +32,13 @@ final class Catalog {
         }
     }
 
-    private static JSONObject json(String address) throws Exception {
+    private static JSONObject json(String address) throws Exception { return json(address, false); }
+
+    private static JSONObject json(String address, boolean chart) throws Exception {
         HttpURLConnection connection = (HttpURLConnection) new URL(address).openConnection();
         connection.setInstanceFollowRedirects(false);
-        connection.setConnectTimeout(8000);
-        connection.setReadTimeout(8000);
+        connection.setConnectTimeout(chart ? 15000 : 8000);
+        connection.setReadTimeout(chart ? 20000 : 8000);
         connection.setRequestProperty("User-Agent", AGENT);
         connection.setRequestProperty("Accept", "application/json");
         try {
@@ -78,10 +80,20 @@ final class Catalog {
 
     static JSONObject countryChart(String country) throws Exception {
         if (!country.matches("[a-z]{2}")) throw new IOException("Invalid country");
-        JSONObject feed = json("https://rss.marketingtools.apple.com/api/v2/" + country
-                + "/music/most-played/100/songs.json").getJSONObject("feed");
-        if (!country.equalsIgnoreCase(feed.optString("country"))) throw new IOException("Wrong chart country");
-        return feed;
+        Exception last = null;
+        for (int attempt = 0; attempt < 2; attempt++) {
+            try {
+                JSONObject feed = json("https://rss.marketingtools.apple.com/api/v2/" + country
+                        + "/music/most-played/100/songs.json", true).getJSONObject("feed");
+                if (!country.equalsIgnoreCase(feed.optString("country"))) throw new IOException("Wrong chart country");
+                if (feed.getJSONArray("results").length() == 0) throw new IOException("Empty chart");
+                return feed;
+            } catch (Exception e) {
+                last = e;
+                if (attempt == 0) Thread.sleep(500);
+            }
+        }
+        throw last;
     }
 
     static List<Track> trending() throws Exception {
