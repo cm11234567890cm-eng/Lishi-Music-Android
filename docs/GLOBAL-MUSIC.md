@@ -28,3 +28,17 @@ Apple Marketing Tools 的公开地区榜单 feed（最多 100 条）用于展示
 ## 公开反馈及版本更新 / Community feedback
 反馈入口为 https://github.com/cm11234567890cm-eng/Lishi-Music-Android/issues 。公开中英文模板：错误报告、功能或音乐请求。禁止发布凭据、个人资料、侵权文件。
 每周检查新增及更新 Issues、PR、构建故障及音乐源变化，归并重复需求。P0 安全/崩溃/播放失败优先，P1 搜索/榜单/语言/分类，P2 体验与增强功能。评估实际用途、用户影响、授权、维护成本；合理建议进入计划，不承诺所有需求都能实现。小范围修复在开发分支执行，保留测试及失败证据；CI、签名和真实设备验收之前不得合并未经验证的发布或宣称正式版完成。更新说明记录反馈编号、变更、验证及未完成项。保持零新增费用，不擅自购买服务，不修改其他项目。
+
+## 跨平台与电视版 / Cross-platform and TV
+同一仓库、统一品牌及音乐资料分类；不拆分成互不兼容的产品。现有 Android 原生播放器保留。共享网页端作为跨平台预览，支持中英切换、地区榜单、南非语言文化入口、场景入口、Audius 公开曲目搜索和本地文件播放；接口 CORS、媒体播放、PWA 安装及所有平台实机仍需逐项验证。浏览器失败时显示错误，不能绕过授权或跨域安全限制。
+- Android 手机：APK，现有原生路径。
+- Windows 10/11：Electron 桌面预览，CI 产出便携包；安装程序及 Win10 实机兼容待验收，不支持已停止维护的 Win7。
+- macOS Intel/Apple Silicon：Electron .app 预览，未公证，正式分发需合规签名。
+- Linux x64：桌面预览，额外兼容目标。
+- iPhone/iPad：先通过 HTTPS 网页和添加主屏幕体验；原生签名和公开 App Store 分发另行验收，Apple Developer Program 通常 USD99/年，未经用户同意不得付费。
+- Android TV/Google TV：独立 TvActivity、Leanback launcher、遥控器焦点及大按钮，现有 Media3 播放器和榜单查询；TV 专属搜索、分类、焦点和实体设备待验收。
+- Apple TV：tvOS 独立原生目标，签名及商店审核尚未完成；不假设 Safari/PWA 可直接安装在 Apple TV。
+- Samsung Tizen TV、LG webOS：可复用网页界面，但需要各自 SDK、遥控器兼容、签名、封装及商店审核；尚未完成原生封装。
+- TV 目标：大字体、方向键/确认键/返回键、连续播放、家庭/派对/商业场景、适配大屏；商用公开播放需相应许可，不提供未经许可的音乐。跨平台共同验收榜单来源、语言切换、真实音频、安装/更新、断网表现及安全性。先验证可运行成品再扩展。
+CI: .github/workflows/cross-platform-preview.yml；产物仅测试预览，未证实生成前不得称已发布。当前没有实际跨设备账号同步，不承诺收藏自动同步。所有平台不得擅自新增费用。
+参考：https://developer.apple.com/programs/ ; https://developer.android.com/training/tv/get-started/create ; https://developer.samsung.com/smarttv/develop ; https://webostv.developer.lge.com/develop/getting-started/developer-workflow 。
