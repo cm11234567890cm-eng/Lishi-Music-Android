@@ -37,6 +37,10 @@ jobs:
           [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
           [[ "$EVIDENCE" == "https://github.com/${GITHUB_REPOSITORY}/"* ]]
           grep -Fq "versionName '${TAG#v}'" app/build.gradle
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          packages: ''
       - name: Build
         run: |
           sdkmanager 'platforms;android-35' 'build-tools;34.0.0'
