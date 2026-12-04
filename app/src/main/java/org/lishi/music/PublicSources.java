@@ -75,6 +75,40 @@ final class PublicSources {
         return out;
     }
 
+    static List<Track> ccMixter(String query, int page) throws Exception {
+        JSONArray rows = new JSONArray(Catalog.readJson("https://ccmixter.org/api/query?f=json&limit=20&offset="
+                + (page * 20) + "&searchp=" + enc(SearchMatch.lookupTerm(query)), false));
+        List<Track> result = new ArrayList<>();
+        for (int i = 0; i < rows.length(); i++) {
+            JSONObject row = rows.optJSONObject(i);
+            if (row == null) continue;
+            String title = row.optString("upload_name"), artist = row.optString("user_real_name", row.optString("user_name"));
+            String rights = row.optString("license_url"), source = row.optString("file_page_url");
+            String license = licenseCode(rights), tags = row.optString("upload_tags");
+            if (!hostedAtMixter(source) || license.isEmpty() || artist.isEmpty()
+                    || title.isEmpty() || !SearchMatch.matches(query, title, artist, "")
+                        && (SearchMatch.artistQuery(query) || !SearchMatch.matches(query, tags, "", ""))) continue;
+            JSONArray files = row.optJSONArray("files");
+            if (files == null) continue;
+            for (int j = 0; j < files.length(); j++) {
+                JSONObject file = files.optJSONObject(j);
+                if (file == null || !file.optString("file_name").toLowerCase(Locale.ROOT).endsWith(".mp3")) continue;
+                String audio = file.optString("download_url");
+                if (!hostedAtMixter(audio)) continue;
+                Track track = new Track(title, artist, "ccMixter", license, rights.replaceFirst("^http:", "https:"), audio, source);
+                if (track.eligible()) result.add(track);
+                break;
+            }
+        }
+        return result;
+    }
+
+    private static boolean hostedAtMixter(String url) {
+        if (!Track.https(url)) return false;
+        String host = URI.create(url).getHost();
+        return "ccmixter.org".equalsIgnoreCase(host) || "www.ccmixter.org".equalsIgnoreCase(host);
+    }
+
     static JSONArray stations(String country, String language, String term) throws Exception {
         if (!country.matches("[a-z]{2}|")) throw new IllegalArgumentException("Invalid country");
         String params = "hidebroken=true&order=votes&reverse=true&limit=50";

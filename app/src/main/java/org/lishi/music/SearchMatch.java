@@ -50,6 +50,11 @@ final class SearchMatch {
         return !normalize(expected).isEmpty() && normalize(expected).equals(normalize(actual));
     }
 
+    private static boolean composer(String alias) {
+        return alias.equals("mozart") || alias.equals("beethoven") || alias.equals("chopin")
+                || alias.equals("johannsebastianbach");
+    }
+
     static boolean matches(String query, String title, String creator, String album) {
         String q = normalize(query);
         if (q.isEmpty()) return false;
@@ -57,8 +62,12 @@ final class SearchMatch {
         for (String[] group : artists) {
             for (String alias : group) {
                 if (!q.equals(normalize(alias))) continue;
-                for (String candidate : group)
-                    if (artist.equals(normalize(candidate))) return true;
+                boolean classical = composer(normalize(group[0]));
+                for (String candidate : group) {
+                    String canonical = normalize(candidate);
+                    if (artist.equals(canonical)) return true;
+                    if (classical && (normalize(title).contains(canonical) || normalize(album).contains(canonical))) return true;
+                }
                 return false;
             }
         }

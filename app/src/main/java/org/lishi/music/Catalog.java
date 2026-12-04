@@ -17,7 +17,7 @@ final class Catalog {
     private static final String AUDIUS_BASE = "https://api.audius.co/v1/";
 
     enum Source {
-        AUDIUS("Audius"), AUDIUS_ALBUMS("Audius 专辑"), COMMONS("Wikimedia Commons"), OPENVERSE("Openverse"), ARCHIVE("Internet Archive"), STORE("iTunes Store");
+        AUDIUS("Audius"), AUDIUS_ALBUMS("Audius 专辑"), COMMONS("Wikimedia Commons"), OPENVERSE("Openverse"), ARCHIVE("Internet Archive"), STORE("iTunes Store"), CCMIXTER("ccMixter");
 
         final String label;
         Source(String label) { this.label = label; }
@@ -32,6 +32,7 @@ final class Catalog {
                 case COMMONS -> commons(query, page);
                 case OPENVERSE -> openverse(query, page);
                 case ARCHIVE -> PublicSources.archive(query, page);
+                case CCMIXTER -> PublicSources.ccMixter(query, page);
                 case STORE -> page == 0 ? storeSongs(query, region) : java.util.Collections.emptyList();
             };
         }
@@ -235,9 +236,9 @@ final class Catalog {
         return result;
     }
 
-    private static List<Track> commons(String query, int page) throws Exception {
+    private static List<Track> commons(String query, int pageNumber) throws Exception {
         String address = "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2"
-                + "&generator=search&gsrnamespace=6&gsrlimit=40&gsroffset=" + (page * 40) + "&prop=imageinfo"
+                + "&generator=search&gsrnamespace=6&gsrlimit=40&gsroffset=" + (pageNumber * 40) + "&prop=imageinfo"
                 + "&iiprop=url%7Cmime%7Cextmetadata&iiextmetadatafilter=LicenseShortName%7CLicenseUrl%7CArtist"
                 + "&gsrsearch=" + encode(query + " filetype:audio");
         JSONObject found = json(address).optJSONObject("query");

@@ -1,0 +1,5 @@
+# Provider audit
+
+Use JDK 17, org.json 20240303, curl and FFmpeg. Check out 5823d516530a691a4bf40dfb6765f19ee1da244b alongside this version. Compile Catalog, PublicSources, SearchMatch and Track separately for each version with ProviderMatrix.java, the two Android test shims in stubs, and the org.json JAR on the classpath. Run org.lishi.music.ProviderMatrix with before or after as the first argument and the audited catalog-directory.json path as the second. Capture the two JSON outputs. Execute matrix.py before.json after.json matrix.json to decode samples and compare results.
+
+The test runs both versions against current endpoints from a single cloud location. It tests first page candidates. It deduplicates by normalized title and artist. External rows count toward the total only, and are never counted as playable. A successful sample contains a nonempty decoded PCM stream. The HTTP first-byte time is a network measurement, not tap-to-audio latency. The shims do not test Android lifecycle, visual behavior, audio focus, radio failover or licensing in a different region.

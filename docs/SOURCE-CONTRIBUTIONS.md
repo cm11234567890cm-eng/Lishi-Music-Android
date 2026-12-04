@@ -40,3 +40,5 @@ The bilingual submission template and Android settings entry are the first step 
 | 自定义来源 | 用户自行明确选择 HTTPS 音频、M3U/PLS 或播客 RSS。条目保存在设备上。源服务器正常收到音频请求，条目不会发送给公共目录。 | 用户自行核实来源和权限 |
 
 歌手别名和南非歌单保存在 app/src/main/assets/catalog-directory.json。审查分支测试版每天最多请求一次同分支 JSON，验证结构和域名后更新。网络或解析失败使用最近有效版本或安装包自带的数据。
+
+**ccMixter 直连**　使用官方 Query API，选取官方主机上的 MP3，必须同时提供创作者、作品页和可识别的 CC 许可。只在线播放，保留署名和原始许可。严格歌手搜索不会用同名标签替代艺术家认证。 [官方 Query API](https://ccmixter.org/query-api) · [官方条款](https://www.digit.ccmixter.org/terms)
