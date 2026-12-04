@@ -691,11 +691,25 @@ public final class MainActivity extends Activity {
         if (code.equals("za")) addSouthAfricaSections();
         worker.execute(() -> {
             try {
-                org.json.JSONObject feed = Catalog.countryChart(code);
+                org.json.JSONObject loaded;
+                boolean cached = false;
+                try {
+                    loaded = Catalog.countryChart(code);
+                    if (loaded.getJSONArray("results").length() == 0) throw new java.io.IOException("Empty chart");
+                    settings().edit().putString("chart_" + code, loaded.toString()).apply();
+                } catch (Exception network) {
+                    String saved = settings().getString("chart_" + code, "");
+                    if (saved.isEmpty()) throw network;
+                    loaded = new org.json.JSONObject(saved);
+                    if (!code.equalsIgnoreCase(loaded.optString("country"))) throw network;
+                    cached = true;
+                }
+                final org.json.JSONObject feed = loaded;
+                final boolean fromCache = cached;
                 org.json.JSONArray songs = feed.getJSONArray("results");
                 runOnUiThread(() -> {
                     if (request != requestNumber || isDestroyed()) return;
-                    status.setText(name + " · Apple Music · " + songs.length() + "/100\n" + feed.optString("updated") + "\n"
+                    status.setText(name + " · Apple Music · " + songs.length() + "/100" + (fromCache ? tr(" · 历史缓存"," · Cached, not current") : "") + "\n" + feed.optString("updated") + "\n"
                             + tr("榜单资料，非全部用户统计；完整播放取决于授权。", "Chart metadata; full playback depends on access."));
                     for (int i = 0; i < songs.length(); i++) {
                         org.json.JSONObject song = songs.optJSONObject(i);
@@ -703,10 +717,11 @@ public final class MainActivity extends Activity {
                         String title = song.optString("name");
                         String artist = song.optString("artistName");
                         String url = song.optString("url");
-                        results.addView(text((i + 1) + ". " + title, 18));
-                        results.addView(text(artist, 13));
+                        TextView heading = text((i + 1) + ". " + title, 17); heading.setTypeface(null, android.graphics.Typeface.BOLD);
+                        results.addView(heading);
+                        TextView subtitle = text(artist, 13); subtitle.setTextColor(MUTED); results.addView(subtitle);
                         addRow(results, button(tr("查找可播放歌曲", "Find playable tracks"), () -> {
-                            query.setText(title);
+                            query.setText(title + " " + artist);
                             search();
                         }), button(tr("官方播放", "Official playback"), () -> open(url)));
                     }
@@ -1040,17 +1055,54 @@ public final class MainActivity extends Activity {
     private void showLyrics() {
         MediaItem item = controller == null ? null : controller.getCurrentMediaItem();
         if (item == null) { toast(tr("请先播放歌曲", "Play a song first")); return; }
-        String content = library.lyrics(item.mediaId);
-        TextView lines = text(content.isEmpty() ? tr("可导入自己的 UTF-8 LRC 或 TXT 歌词文件。", "Import your own UTF-8 LRC or TXT lyrics.")
-                : content.replaceAll("\\[\\d{1,3}:\\d{2}(?:[.:]\\d{1,3})?\\]", ""), 16);
-        lines.setPadding(dp(22), dp(10), dp(22), dp(10));
+        final String id = item.mediaId;
+        String content = library.lyrics(id);
+        LinearLayout body = new LinearLayout(this); body.setOrientation(LinearLayout.VERTICAL);
+        body.setBackgroundColor(BG); body.setPadding(dp(20),dp(12),dp(20),dp(12));
+        ArrayList<Long> times = new ArrayList<>(); ArrayList<String> lyrics = new ArrayList<>();
+        java.util.regex.Pattern stamp = java.util.regex.Pattern.compile("\\[(\\d{1,3}):(\\d{2})(?:[.:](\\d{1,3}))?\\]");
+        for (String line : content.split("\\r?\\n")) {
+            java.util.regex.Matcher m = stamp.matcher(line);
+            String words = stamp.matcher(line).replaceAll("").trim();
+            while(m.find()) {
+                String fraction=m.group(3);
+                long ms=fraction==null?0:Long.parseLong((fraction+"000").substring(0,3));
+                times.add(Long.parseLong(m.group(1))*60000+Long.parseLong(m.group(2))*1000+ms);
+                lyrics.add(words);
+            }
+        }
+        ArrayList<Integer> order=new ArrayList<>();
+        for(int i=0;i<times.size();i++)order.add(i);
+        order.sort(java.util.Comparator.comparingLong(times::get));
+        ArrayList<TextView> views=new ArrayList<>();
         ScrollView scroll = new ScrollView(this);
-        scroll.addView(lines);
-        new AlertDialog.Builder(this).setTitle(item.mediaMetadata.title).setView(scroll)
-                .setNeutralButton(tr("导入歌词", "Import lyrics"), (d, w) -> {
-                    lyricTarget = item.mediaId;
-                    pick("*/*", OPEN_LYRICS);
-                }).setPositiveButton(tr("关闭", "Close"), null).show();
+        if(order.isEmpty())body.addView(text(content.isEmpty()?tr("导入你有权使用的 UTF-8 LRC / TXT 歌词。","Import authorized UTF-8 LRC / TXT lyrics."):content,16));
+        else for(int i:order){
+            TextView line=text(lyrics.get(i),18);line.setTextColor(MUTED);
+            body.addView(line);views.add(line);
+            line.setOnClickListener(v->{if(controller!=null&&controller.isCurrentMediaItemSeekable()&&controller.getCurrentMediaItem()!=null&&id.equals(controller.getCurrentMediaItem().mediaId))controller.seekTo(times.get(i));});
+        }
+        scroll.addView(body);
+        AlertDialog dialog=new AlertDialog.Builder(this).setTitle(item.mediaMetadata.title).setView(scroll)
+                .setNeutralButton(tr("导入歌词","Import lyrics"),(d,w)->{lyricTarget=id;pick("*/*",OPEN_LYRICS);})
+                .setPositiveButton(tr("关闭","Close"),null).create();
+        dialog.show();
+        Runnable sync=new Runnable(){
+            int previous=-1;
+            public void run(){
+                if(!dialog.isShowing()||isDestroyed()||order.isEmpty())return;
+                MediaItem active=controller==null?null:controller.getCurrentMediaItem();
+                if(active==null||!id.equals(active.mediaId)){dialog.dismiss();return;}
+                int current=-1;long pos=controller.getCurrentPosition();
+                for(int i=0;i<order.size();i++){if(times.get(order.get(i))<=pos)current=i;else break;}
+                if(current!=previous){
+                    if(previous>=0)views.get(previous).setTextColor(MUTED);
+                    if(current>=0){TextView line=views.get(current);line.setTextColor(GOLD);scroll.smoothScrollTo(0,Math.max(0,line.getTop()-dp(90)));}
+                    previous=current;
+                }
+                handler.postDelayed(this,250);
+            }
+        };sync.run();
     }
 
     private void showMore() {
