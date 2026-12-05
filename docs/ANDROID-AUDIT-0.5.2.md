@@ -62,7 +62,7 @@
 - Openverse 原先配置 40 条，实际收到 20 次 HTTP 401，接口说明匿名页上限是 20。修正后本环境仍收到 20 次 HTTP 429。15 和 20 条的单独验证请求也观察到同类防护响应。按来源记录失败，未计为匹配剔除。
 - Audius 专辑接口部分查询超过响应大小上限。首次云端网络的 Gradle 插件解析失败，补齐 JDK 和 Gradle 守护进程代理/证书配置后，Release 构建和 Lint 成功。常规构建源码有 0 项 Lint 错误、43 条警告。
 - 0.5.2 Linux 模拟器首次以 `-accel off` 启动时，当前工具版本拒绝默认软件模拟。重试显式启用 TCG，ADB 连接后 5 分钟内 `sys.boot_completed` 仍未到 1。
-- [0.5.2 首次 macOS 上的 Android API 32 模拟器](https://github.com/cm11234567890cm-eng/Lishi-Music-Android/actions/runs/47465349844)安装后 `am start -W` 返回 `Status: timeout`，`LaunchState: UNKNOWN`，耗时 14,995 毫秒。[第二次 macOS 运行](https://github.com/cm11234567890cm-eng/Lishi-Music-Android/actions/runs/47465691020)同样在 12,442 毫秒返回启动超时。两次日志归档均无截图。[原始失败输出](build-attempts/android-0.5.2-emulator.txt)。后续使用异步启动，独立验证界面出现，并额外保存 ActivityManager 诊断。
+- [0.5.2 首次 macOS 上的 Android API 32 模拟器](https://github.com/cm11234567890cm-eng/Lishi-Music-Android/actions/runs/47465349844)安装后 `am start -W` 返回 `Status: timeout`，`LaunchState: UNKNOWN`，耗时 14,995 毫秒。[第二次 macOS 运行](https://github.com/cm11234567890cm-eng/Lishi-Music-Android/actions/runs/47465691020)同样在 12,442 毫秒返回启动超时。两次日志归档均无截图。[原始失败输出](build-attempts/android-0.5.2-emulator.txt)。[第三次 macOS 运行](https://github.com/cm11234567890cm-eng/Lishi-Music-Android/actions/runs/47466788247)和 Linux 重新启动后均记录到应用 Activity 已处于 `RESUMED`，同时模拟器的系统界面弹出「System UI isn't responding」。Linux 日志另显示启动器异常及电话服务 ANR。上述运行未取得播放器截图。
 - 使用一次性测试密钥验证了签名脚本。完整签名、证书与包名核验成功，5 项缺失配置和证书不匹配均被阻止。测试包和密钥已清除。
 - 缺少正式 Secrets 的签名任务在前置检查失败。该运行产物列表为空。用未登录请求验证一个已有的 Actions 检查产物，网页下载链最终 HTTP 404、API 下载端点 HTTP 401。校验时 0.5.2 公开发行地址为 HTTP 404。
 

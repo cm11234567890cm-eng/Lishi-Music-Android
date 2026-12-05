@@ -19,7 +19,10 @@ def adb(*args, timeout=90):
 
 
 def dump(name):
-    adb("shell", "uiautomator", "dump", "/sdcard/global-music-audit.xml", timeout=35)
+    adb("shell", "rm", "-f", "/sdcard/global-music-audit.xml", timeout=12)
+    result = adb("shell", "uiautomator", "dump", "/sdcard/global-music-audit.xml", timeout=35)
+    if b"ERROR" in result:
+        raise AssertionError(result.decode(errors="replace"))
     contents = adb("shell", "cat", "/sdcard/global-music-audit.xml")
     (EVIDENCE / (name + ".xml")).write_bytes(contents)
     return list(xml.fromstring(contents).iter("node"))
@@ -27,12 +30,23 @@ def dump(name):
 
 def assert_ui(name, *choices):
     last_error = ""
-    for _ in range(5):
+    system_dialog_count = 0
+    for _ in range(7):
         try:
-            for node in dump(name):
-                if node.get("text") in choices:
+            nodes = dump(name)
+            if any(node.get("package") == "android" and node.get("text") == "System UI isn't responding" for node in nodes):
+                buttons = {node.get("resource-id"): node for node in nodes}
+                system_dialog_count += 1
+                choice = "android:id/aerr_wait" if system_dialog_count == 1 else "android:id/aerr_close"
+                if choice in buttons:
+                    record(f"System UI ANR obstructed {name}. Acknowledged emulator dialog ({choice}).")
+                    tap(buttons[choice])
+                    time.sleep(5)
+                    continue
+            for node in nodes:
+                if node.get("package") == PKG and node.get("text") in choices:
                     return node
-        except (subprocess.TimeoutExpired, subprocess.CalledProcessError, xml.ParseError) as error:
+        except (subprocess.TimeoutExpired, subprocess.CalledProcessError, xml.ParseError, AssertionError) as error:
             last_error = f" Last UI dump error: {error}"
         time.sleep(2)
     raise AssertionError(f"{name} is missing {choices}.{last_error}")

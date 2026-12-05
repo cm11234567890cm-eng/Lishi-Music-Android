@@ -21,3 +21,34 @@ ERROR        | Software CPU emulation (-accel off) is not supported. A hardware 
 
 Linux startup attempt 2 · TCG
 ADB status changed from offline to device. The bounded boot wait expired before sys.boot_completed reached 1.
+
+GitHub run 47466788247 · Android API 32 · retry with asynchronous launch
+Starting: Intent { cmp=org.lishi.music/.MainActivity }
+AssertionError: portrait is missing ('Global Music', '全球音乐'). Last UI dump error: Command '['adb', 'shell', 'cat', '/sdcard/global-music-audit.xml']' returned non-zero exit status 1.
+    topResumedActivity=ActivityRecord{7e9b8da u0 org.lishi.music/.MainActivity t9}
+UI hierarchy alertTitle: System UI isn't responding
+
+Linux startup attempt 3 · TCG warm restart
+INFO         | Boot completed in 252993 ms
+Starting: Intent { cmp=org.lishi.music/.MainActivity }
+AssertionError: portrait is missing ('Global Music', '全球音乐'). Last UI dump error: Command '['adb', 'shell', 'cat', '/sdcard/global-music-audit.xml']' returned non-zero exit status 1.
+    topResumedActivity=ActivityRecord{d10e254 u0 org.lishi.music/.MainActivity t10}
+UI hierarchy alertTitle: System UI isn't responding
+12-05 02:27:29.767   563  2350 E ActivityManager: ANR in com.android.phone
+12-05 02:27:29.767   563  2350 E ActivityManager: Reason: executing service com.android.phone/.TelephonyDebugService
+--------- beginning of crash
+12-05 02:25:42.825  1053  1094 E AndroidRuntime: FATAL EXCEPTION: UiThreadHelper
+12-05 02:25:42.825  1053  1094 E AndroidRuntime: Process: com.android.launcher3, PID: 1053
+12-05 02:25:42.825  1053  1094 E AndroidRuntime: java.lang.NullPointerException
+12-05 02:25:42.825  1053  1094 E AndroidRuntime: 	at java.util.Objects.requireNonNull(Objects.java:220)
+12-05 02:25:42.825  1053  1094 E AndroidRuntime: 	at java.util.Arrays$ArrayList.<init>(Arrays.java:3738)
+12-05 02:25:42.825  1053  1094 E AndroidRuntime: 	at java.util.Arrays.asList(Arrays.java:3725)
+12-05 02:25:42.825  1053  1094 E AndroidRuntime: 	at com.android.quickstep.SystemUiProxy.getRecentTasks(SystemUiProxy.java:763)
+12-05 02:25:42.825  1053  1094 E AndroidRuntime: 	at com.android.quickstep.RecentTasksList.loadTasksInBackground(RecentTasksList.java:164)
+12-05 02:25:42.825  1053  1094 E AndroidRuntime: 	at com.android.quickstep.RecentTasksList.lambda$getTaskKeys$1$RecentTasksList(RecentTasksList.java:90)
+12-05 02:25:42.825  1053  1094 E AndroidRuntime: 	at com.android.quickstep.RecentTasksList$$ExternalSyntheticLambda1.run(Unknown Source:6)
+12-05 02:25:42.825  1053  1094 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:938)
+12-05 02:25:42.825  1053  1094 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-05 02:25:42.825  1053  1094 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:201)
+12-05 02:25:42.825  1053  1094 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:288)
+12-05 02:25:42.825  1053  1094 E AndroidRuntime: 	at android.os.HandlerThread.run(HandlerThread.java:67)
