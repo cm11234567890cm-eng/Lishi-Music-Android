@@ -60,3 +60,42 @@ INFO         | Boot completed in 233136 ms
 Starting: Intent { cmp=org.lishi.music/.MainActivity }
 System UI ANR obstructed portrait. Acknowledged emulator dialog (android:id/aerr_wait).
 AssertionError: portrait is missing ('Global Music', '全球音乐'). Last UI dump error: Command '['adb', 'shell', 'rm', '-f', '/sdcard/global-music-audit.xml']' returned non-zero exit status 1.
+
+GitHub run 47467822148 · Android API 32 · System UI recovery attempt
+Starting: Intent { cmp=org.lishi.music/.MainActivity }
+Android emulator APK test install and foreground launch passed
+Starting: Intent { cmp=org.lishi.music/.MainActivity }
+System UI ANR obstructed mini-player-light. Acknowledged emulator dialog (android:id/aerr_wait).
+AssertionError: fullscreen-player-light is missing ('Queue', '队列'). Last UI dump error: Command '['adb', 'shell', 'cat', '/sdcard/global-music-audit.xml']' returned non-zero exit status 1.
+
+Android Runtime
+--------- beginning of crash
+12-05 02:37:50.081  1574  1574 E AndroidRuntime: FATAL EXCEPTION: main
+12-05 02:37:50.081  1574  1574 E AndroidRuntime: PID: 1574
+12-05 02:37:50.081  1574  1574 E AndroidRuntime: java.lang.RuntimeException: java.util.concurrent.TimeoutException: Timeout while connecting UiAutomation@cdb7f94[id=-1, flags=0]
+12-05 02:37:50.081  1574  1574 E AndroidRuntime: 	at android.app.UiAutomation.connect(UiAutomation.java:278)
+12-05 02:37:50.081  1574  1574 E AndroidRuntime: 	at com.android.uiautomator.core.UiAutomationShellWrapper.connect(UiAutomationShellWrapper.java:31)
+12-05 02:37:50.081  1574  1574 E AndroidRuntime: 	at com.android.commands.uiautomator.DumpCommand.run(DumpCommand.java:78)
+12-05 02:37:50.081  1574  1574 E AndroidRuntime: 	at com.android.commands.uiautomator.Launcher.main(Launcher.java:83)
+12-05 02:37:50.081  1574  1574 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit.nativeFinishInit(Native Method)
+12-05 02:37:50.081  1574  1574 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit.main(RuntimeInit.java:355)
+12-05 02:37:50.081  1574  1574 E AndroidRuntime: Caused by: java.util.concurrent.TimeoutException: Timeout while connecting UiAutomation@cdb7f94[id=-1, flags=0]
+12-05 02:37:50.081  1574  1574 E AndroidRuntime: 	at android.app.UiAutomation.connectWithTimeout(UiAutomation.java:346)
+12-05 02:37:50.081  1574  1574 E AndroidRuntime: 	at android.app.UiAutomation.connect(UiAutomation.java:276)
+12-05 02:37:50.081  1574  1574 E AndroidRuntime: 	... 5 more
+12-05 02:37:50.082  1574  1574 E AndroidRuntime: Error reporting crash
+12-05 02:37:50.082  1574  1574 E AndroidRuntime: java.lang.RuntimeException: Bad file descriptor
+12-05 02:37:50.082  1574  1574 E AndroidRuntime: 	at android.os.BinderProxy.transactNative(Native Method)
+12-05 02:37:50.082  1574  1574 E AndroidRuntime: 	at android.os.BinderProxy.transact(BinderProxy.java:571)
+12-05 02:37:50.082  1574  1574 E AndroidRuntime: 	at android.os.IServiceManager$Stub$Proxy.checkService(IServiceManager.java:416)
+12-05 02:37:50.082  1574  1574 E AndroidRuntime: 	at android.os.ServiceManagerProxy.getService(ServiceManagerNative.java:63)
+12-05 02:37:50.082  1574  1574 E AndroidRuntime: 	at android.os.ServiceManager.rawGetService(ServiceManager.java:335)
+12-05 02:37:50.082  1574  1574 E AndroidRuntime: 	at android.os.ServiceManager.getService(ServiceManager.java:134)
+12-05 02:37:50.082  1574  1574 E AndroidRuntime: 	at android.app.ActivityManager$1.create(ActivityManager.java:4440)
+12-05 02:37:50.082  1574  1574 E AndroidRuntime: 	at android.app.ActivityManager$1.create(ActivityManager.java:4437)
+12-05 02:37:50.082  1574  1574 E AndroidRuntime: 	at android.util.Singleton.get(Singleton.java:43)
+12-05 02:37:50.082  1574  1574 E AndroidRuntime: 	at android.app.ActivityManager.getService(ActivityManager.java:4428)
+12-05 02:37:50.082  1574  1574 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$KillApplicationHandler.uncaughtException(RuntimeInit.java:156)
+12-05 02:37:50.082  1574  1574 E AndroidRuntime: 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1073)
+12-05 02:37:50.082  1574  1574 E AndroidRuntime: 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1068)
+12-05 02:37:50.082  1574  1574 E AndroidRuntime: 	at java.lang.Thread.dispatchUncaughtException(Thread.java:2200)
