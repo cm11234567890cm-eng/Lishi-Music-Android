@@ -62,7 +62,7 @@
 - Openverse 原先配置 40 条，实际收到 20 次 HTTP 401，接口说明匿名页上限是 20。修正后本环境仍收到 20 次 HTTP 429。15 和 20 条的单独验证请求也观察到同类防护响应。按来源记录失败，未计为匹配剔除。
 - Audius 专辑接口部分查询超过响应大小上限。首次云端网络的 Gradle 插件解析失败，补齐 JDK 和 Gradle 守护进程代理/证书配置后，Release 构建和 Lint 成功。常规构建源码有 0 项 Lint 错误、43 条警告。
 - 0.5.2 Linux 模拟器首次以 `-accel off` 启动时，当前工具版本拒绝默认软件模拟。重试显式启用 TCG，ADB 连接后 5 分钟内 `sys.boot_completed` 仍未到 1。
-- [0.5.2 首次 macOS 32 模拟器](https://github.com/cm11234567890cm-eng/Lishi-Music-Android/actions/runs/47465349844)安装后 `am start -W` 返回 `Status: timeout`，`LaunchState: UNKNOWN`，耗时 14,995 毫秒。日志归档没有截图。后续使用异步启动，独立验证界面出现，并额外保存 ActivityManager 诊断。
+- [0.5.2 首次 macOS 上的 Android API 32 模拟器](https://github.com/cm11234567890cm-eng/Lishi-Music-Android/actions/runs/47465349844)安装后 `am start -W` 返回 `Status: timeout`，`LaunchState: UNKNOWN`，耗时 14,995 毫秒。[第二次 macOS 运行](https://github.com/cm11234567890cm-eng/Lishi-Music-Android/actions/runs/47465691020)同样在 12,442 毫秒返回启动超时。两次日志归档均无截图。[原始失败输出](build-attempts/android-0.5.2-emulator.txt)。后续使用异步启动，独立验证界面出现，并额外保存 ActivityManager 诊断。
 - 使用一次性测试密钥验证了签名脚本。完整签名、证书与包名核验成功，5 项缺失配置和证书不匹配均被阻止。测试包和密钥已清除。
 - 缺少正式 Secrets 的签名任务在前置检查失败。该运行产物列表为空。用未登录请求验证一个已有的 Actions 检查产物，网页下载链最终 HTTP 404、API 下载端点 HTTP 401。校验时 0.5.2 公开发行地址为 HTTP 404。
 
@@ -71,9 +71,9 @@
 真实手机验收仍为零。正式签名尚待 GitHub 所有者完成设备授权，本轮没有正式 APK 或其散列值。
 
 - 目录文件固定从发行分支获取。未登录实取的远程文件 SHA-256 与内置目录相同，均为 `6cc764c8198363d2cf9b7b9ca3e7e5561ea6a1f85601fd9d6a42c2f8acb22218`。策略检查覆盖内置有效目录、64 KiB 上限、版本类型、协议、伪装域名和非标准端口。
-- 0.5.1 没有明文电台开关。0.5.2 默认关闭。开启前提示风险，应用只允许经过审查的 Radio Paradise 官方 MP3 预设使用明文，关闭时停止该预设。Radio Browser 的公开目录仍是外部入口，标记目录中只有 HTTP 地址的条目。云端探测该官方预设 HTTP 连接超时，其 HTTPS 地址回应 HTTP 200 及 MP3 类型。Android 明文流实际出声仍需设备验收。
+- 0.5.1 没有明文电台开关。0.5.2 默认关闭。开启前提示风险，应用只允许经过审查的 Radio Paradise 官方 MP3 预设使用明文，关闭时停止该预设。Radio Browser 的公开目录仍是外部入口，标记目录中只有 HTTP 地址的条目。第一次云端 HTTP 探测连接超时。复测 HTTP 和 HTTPS 均返回 HTTP 200 及 MP3 类型，各自解码了 44,100 字节的 PCM。Android 播放器实际出声仍需设备验收。
 - [0.5.2 GitHub Actions 云构建成功](https://github.com/cm11234567890cm-eng/Lishi-Music-Android/actions/runs/47465691023)。
 - [签名前置检查的失败记录](https://github.com/cm11234567890cm-eng/Lishi-Music-Android/actions/runs/47465690949)。
 - [0.4.0 APK 及证书 SHA-256](build-attempts/global-music-0.4.0-apksigner.txt) · [0.5.1 APK 及证书 SHA-256](build-attempts/global-music-0.5.1-apksigner.txt)。
-- [手机验收清单](PHONE-ACCEPTANCE-0.5.2.md) · [Jamendo 安全申请步骤与来源许可](SOURCE-CONTRIBUTIONS.md)。
+- [手机验收清单 PDF](PHONE-ACCEPTANCE-0.5.2.pdf) · [Markdown](PHONE-ACCEPTANCE-0.5.2.md) · [Jamendo 安全申请步骤与来源许可](SOURCE-CONTRIBUTIONS.md)。
 

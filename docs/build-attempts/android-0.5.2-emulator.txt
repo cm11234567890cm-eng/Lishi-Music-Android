@@ -1,0 +1,23 @@
+GitHub run 47465349844 · macOS runner · Android API 32
+AssertionError: Starting: Intent { cmp=org.lishi.music/.MainActivity }
+Status: timeout
+LaunchState: UNKNOWN (-1)
+Activity: org.lishi.music/.MainActivity
+WaitTime: 14995
+Complete
+
+
+GitHub run 47465691020 · macOS runner · Android API 32
+AssertionError: Starting: Intent { cmp=org.lishi.music/.MainActivity }
+Status: timeout
+LaunchState: UNKNOWN (-1)
+Activity: org.lishi.music/.MainActivity
+WaitTime: 12442
+Complete
+
+
+Linux startup attempt 1
+ERROR        | Software CPU emulation (-accel off) is not supported. A hardware CPU accelerator is required (or set ANDROID_I_WANT_MY_TCG=yes to force TCG software emulation).
+
+Linux startup attempt 2 · TCG
+ADB status changed from offline to device. The bounded boot wait expired before sys.boot_completed reached 1.
