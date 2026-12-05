@@ -52,3 +52,11 @@ UI hierarchy alertTitle: System UI isn't responding
 12-05 02:25:42.825  1053  1094 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:201)
 12-05 02:25:42.825  1053  1094 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:288)
 12-05 02:25:42.825  1053  1094 E AndroidRuntime: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+
+Linux System UI recovery attempt · Android API 32
+FATAL        | Running multiple emulators with the same AVD is an experimental feature.Please use -read-only flag to enable this feature.
+Reused the warm AVD in read-only mode, which isolates the emulator writes.
+INFO         | Boot completed in 233136 ms
+Starting: Intent { cmp=org.lishi.music/.MainActivity }
+System UI ANR obstructed portrait. Acknowledged emulator dialog (android:id/aerr_wait).
+AssertionError: portrait is missing ('Global Music', '全球音乐'). Last UI dump error: Command '['adb', 'shell', 'rm', '-f', '/sdcard/global-music-audit.xml']' returned non-zero exit status 1.
