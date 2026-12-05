@@ -19,19 +19,23 @@ def adb(*args, timeout=90):
 
 
 def dump(name):
-    adb("shell", "uiautomator", "dump", "/sdcard/global-music-audit.xml")
+    adb("shell", "uiautomator", "dump", "/sdcard/global-music-audit.xml", timeout=35)
     contents = adb("shell", "cat", "/sdcard/global-music-audit.xml")
     (EVIDENCE / (name + ".xml")).write_bytes(contents)
     return list(xml.fromstring(contents).iter("node"))
 
 
 def assert_ui(name, *choices):
+    last_error = ""
     for _ in range(5):
-        for node in dump(name):
-            if node.get("text") in choices:
-                return node
-        time.sleep(1)
-    raise AssertionError(f"{name} is missing {choices}")
+        try:
+            for node in dump(name):
+                if node.get("text") in choices:
+                    return node
+        except (subprocess.TimeoutExpired, subprocess.CalledProcessError, xml.ParseError) as error:
+            last_error = f" Last UI dump error: {error}"
+        time.sleep(2)
+    raise AssertionError(f"{name} is missing {choices}.{last_error}")
 
 
 def tap(node):
@@ -40,9 +44,10 @@ def tap(node):
 
 
 def start():
-    result = adb("shell", "am", "start", "-W", "-n", f"{PKG}/.MainActivity").decode()
-    if "Status: ok" not in result:
+    result = adb("shell", "am", "start", "-n", f"{PKG}/.MainActivity", timeout=45).decode()
+    if "Error" in result or "Starting:" not in result:
         raise AssertionError(result)
+    record(result.strip())
 
 
 def record(message):
@@ -154,6 +159,12 @@ def main(apk):
             record(f"adb stderr: {(error.stderr or b'').decode(errors='replace')}")
         raise
     finally:
+        for command, file in [(("shell", "dumpsys", "activity", "activities"), "activities.txt"),
+                              (("logcat", "-d", "-t", "120", "-s", "ActivityTaskManager:W", "ActivityManager:W"), "activity-manager.txt")]:
+            try:
+                (EVIDENCE / file).write_bytes(adb(*command, timeout=15))
+            except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+                pass
         try:
             (EVIDENCE / "android-runtime.txt").write_bytes(adb("logcat", "-d", "-s", "AndroidRuntime:E", timeout=20))
         except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
