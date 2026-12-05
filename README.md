@@ -20,6 +20,7 @@ CI 需要仓库 Secrets `ANDROID_KEYSTORE_BASE64`、`ANDROID_STORE_PASSWORD`、`
 
 - [0.4.0 Alpha 证书输出和 APK SHA-256](docs/build-attempts/global-music-0.4.0-apksigner.txt)
 - [0.5.1 Alpha 证书输出和 APK SHA-256](docs/build-attempts/global-music-0.5.1-apksigner.txt)
+- [0.5.2-alpha 测试与失败记录](docs/ANDROID-AUDIT-0.5.2.md)
 - [0.5.2-alpha 手机验收单](docs/PHONE-ACCEPTANCE-0.5.2.md)
 - [0.5.1 审查与模拟器失败记录](docs/ANDROID-AUDIT-0.5.1.md)
 - [音乐来源授权和 Jamendo 申请](docs/SOURCE-CONTRIBUTIONS.md)

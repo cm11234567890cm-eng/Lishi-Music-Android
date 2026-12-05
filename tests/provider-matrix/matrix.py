@@ -5,7 +5,7 @@ import json
 import subprocess
 import threading
 import urllib.parse
-from collections import defaultdict
+from collections import defaultdict, deque
 from pathlib import Path
 
 
@@ -42,7 +42,22 @@ def external_probe(url):
 
 
 
-def compare(records, probe, check_links=False):
+def candidate_samples(full, spread):
+    options = list(full.values())
+    if not spread:
+        return options[:6]
+    priority = ["Wikimedia Commons", "Internet Archive", "ccMixter", "Openverse", "Audius"]
+    order = {name: i for i, name in enumerate(priority)}
+    buckets = defaultdict(deque)
+    for item in options:
+        choices = sorted(item, key=lambda hit: order.get(hit["source"], len(order)))
+        buckets[choices[0]["source"]].append(choices)
+    sources = sorted(buckets, key=lambda name: order.get(name, len(order)))
+    return [buckets[name].popleft() for unused in range(4)
+            for name in sources if buckets[name]]
+
+
+def compare(records, probe, check_links=False, spread=False):
     grouped = defaultdict(list)
     for row in records:
         grouped[row["group"], row["query"]].append(row)
@@ -56,7 +71,7 @@ def compare(records, probe, check_links=False):
                 elif hit["page"].startswith("https://"):
                     external.setdefault(hit["key"], hit)
         samples = []
-        for options in list(full.values())[:6]:
+        for options in candidate_samples(full, spread):
             for hit in options[:2]:
                 evidence = probe(hit["audio"])
                 samples.append({"title": hit["title"], "artist": hit["artist"], "source": hit["source"], **evidence})
@@ -81,7 +96,7 @@ def compare(records, probe, check_links=False):
                                 for row in rows},
                 "external_http_probes": checks,
                 "decode_failures": sum(not sample["audio_decoded"] for sample in samples),
-                "passed": group == "古典器乐" and len(full.keys() | external.keys()) >= 10 and decoded >= 3}
+                "passed": (len(full.keys() | external.keys()) >= 10 and decoded >= 3) if group == "古典器乐" else None}
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as queries:
         return list(queries.map(summarize, sorted(grouped.items())))
 
@@ -91,6 +106,8 @@ def main():
     parser.add_argument("before", type=Path)
     parser.add_argument("after", type=Path)
     parser.add_argument("result", type=Path)
+    parser.add_argument("--open-only", action="store_true")
+    parser.add_argument("--spread", action="store_true")
     args = parser.parse_args()
     # Share identical public test probes, while retaining per-version results.
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
@@ -103,13 +120,18 @@ def main():
                     futures[url] = pool.submit(check, url)
                 task = futures[url]
             return task.result()
-        result = {data["variant"]: compare(data["observations"], probe, check_links=data["variant"] == "after") for data in raw}
+        if args.open_only:
+            for data in raw:
+                data["observations"] = [row for row in data["observations"] if row["group"] == "古典器乐"]
+        result = {data["variant"]: compare(data["observations"], probe, check_links=data["variant"] == "after",
+                                           spread=args.spread) for data in raw}
     args.result.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
     print("| 检索词 | 前 结果/解码 | 后 结果/解码 | 后 达标 |")
     print("| --- | ---: | ---: | --- |")
     for before, after in zip(result["before"], result["after"]):
+        status = "仅外部" if after["passed"] is None else ("是" if after["passed"] else "否")
         print(f'| {after["query"]} | {before["unique_results"]}/{before["decoded"]} | '
-              f'{after["unique_results"]}/{after["decoded"]} | {"是" if after["passed"] else "否"} |')
+              f'{after["unique_results"]}/{after["decoded"]} | {status} |')
 
 
 if __name__ == "__main__":

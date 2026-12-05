@@ -1,0 +1,847 @@
+{
+  "before": [
+    {
+      "group": "古典器乐",
+      "query": "Beethoven",
+      "unique_full": 38,
+      "external": 0,
+      "unique_results": 38,
+      "decoded": 3,
+      "samples": [
+        {
+          "title": "Beethoven Prometheus Creatures Op. 43 No. 14 - Solo della signora Cassentini",
+          "artist": "Ludwig van Beethoven",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 4837,
+          "audio_decoded": true,
+          "failure": ""
+        },
+        {
+          "title": "Ludwig Van Beethoven-Godalni Kvartet V F Molu Opus 95",
+          "artist": "Ludwig Van Beethoven",
+          "source": "Internet Archive",
+          "http": 206,
+          "first_byte_ms": 9353,
+          "audio_decoded": true,
+          "failure": ""
+        },
+        {
+          "title": "Beethoven, Ludwig van: Sonata no. 30 in E major, op. 109 - 3. Gesangvoll, mit innigster Empfindung (Andante molto cantabile ed e",
+          "artist": "Marco Tezza",
+          "source": "Openverse",
+          "http": 206,
+          "first_byte_ms": 4793,
+          "audio_decoded": true,
+          "failure": ""
+        }
+      ],
+      "provider_errors": {
+        "AUDIUS": "HTTP 429"
+      },
+      "diagnostics": {
+        "AUDIUS": {},
+        "AUDIUS_ALBUMS": {},
+        "COMMONS": {},
+        "OPENVERSE": {},
+        "ARCHIVE": {}
+      },
+      "external_http_probes": {},
+      "decode_failures": 0,
+      "passed": true
+    },
+    {
+      "group": "古典器乐",
+      "query": "Chopin",
+      "unique_full": 46,
+      "external": 0,
+      "unique_results": 46,
+      "decoded": 3,
+      "samples": [
+        {
+          "title": "Muriel-Nguyen-Xuan-Chopin-valse-opus64-1",
+          "artist": "Frédéric Chopin",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 4716,
+          "audio_decoded": true,
+          "failure": ""
+        },
+        {
+          "title": "Fryderyk Franciszek Chopin-Scherzo Št. 2 V B Molu Opus 31",
+          "artist": "Fryderyk Franciszek Chopin",
+          "source": "Internet Archive",
+          "http": 206,
+          "first_byte_ms": 9681,
+          "audio_decoded": true,
+          "failure": ""
+        },
+        {
+          "title": "Fryderyk Chopin: Scherzo in b-flat minor, Op. 31",
+          "artist": "OnClassical",
+          "source": "Openverse",
+          "http": 206,
+          "first_byte_ms": 4648,
+          "audio_decoded": true,
+          "failure": ""
+        }
+      ],
+      "provider_errors": {},
+      "diagnostics": {
+        "AUDIUS": {},
+        "AUDIUS_ALBUMS": {},
+        "COMMONS": {},
+        "OPENVERSE": {},
+        "ARCHIVE": {}
+      },
+      "external_http_probes": {},
+      "decode_failures": 0,
+      "passed": true
+    },
+    {
+      "group": "古典器乐",
+      "query": "Johann Sebastian Bach",
+      "unique_full": 41,
+      "external": 0,
+      "unique_results": 41,
+      "decoded": 3,
+      "samples": [
+        {
+          "title": "JOHN MICHEL CELLO-J S BACH CELLO SUITE 1 in G Prelude",
+          "artist": "Johann Sebastian Bach",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 4649,
+          "audio_decoded": true,
+          "failure": ""
+        },
+        {
+          "title": "Johann Sebastian Bach-Brandenburški koncert V F Duru Št. 2",
+          "artist": "Johann Sebastian Bach",
+          "source": "Internet Archive",
+          "http": 206,
+          "first_byte_ms": 9476,
+          "audio_decoded": true,
+          "failure": ""
+        },
+        {
+          "title": "Johann Sebastian Bach: Partita in c-minor, BWV 826 - I.Sinfonia",
+          "artist": "OnClassical",
+          "source": "Openverse",
+          "http": 206,
+          "first_byte_ms": 4790,
+          "audio_decoded": true,
+          "failure": ""
+        }
+      ],
+      "provider_errors": {},
+      "diagnostics": {
+        "AUDIUS": {},
+        "AUDIUS_ALBUMS": {},
+        "COMMONS": {},
+        "OPENVERSE": {},
+        "ARCHIVE": {}
+      },
+      "external_http_probes": {},
+      "decode_failures": 0,
+      "passed": true
+    },
+    {
+      "group": "古典器乐",
+      "query": "Mozart",
+      "unique_full": 71,
+      "external": 0,
+      "unique_results": 71,
+      "decoded": 3,
+      "samples": [
+        {
+          "title": "Mozart - Eine kleine Nachtmusik - 1. Allegro",
+          "artist": "Wolfgang Amadeus Mozart",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 4641,
+          "audio_decoded": true,
+          "failure": ""
+        },
+        {
+          "title": "Wolfgang Amadeus Mozart-Fantasia V C Molu",
+          "artist": "Wolfgang Amadeus Mozart",
+          "source": "Internet Archive",
+          "http": 206,
+          "first_byte_ms": 9478,
+          "audio_decoded": true,
+          "failure": ""
+        },
+        {
+          "title": "Mozart, W.A.: Sonata No. 16 in C Major, K. 545 - II. Andante",
+          "artist": "OnClassical",
+          "source": "Openverse",
+          "http": 206,
+          "first_byte_ms": 4784,
+          "audio_decoded": true,
+          "failure": ""
+        }
+      ],
+      "provider_errors": {
+        "AUDIUS_ALBUMS": "响应过大"
+      },
+      "diagnostics": {
+        "AUDIUS": {},
+        "AUDIUS_ALBUMS": {},
+        "COMMONS": {},
+        "OPENVERSE": {},
+        "ARCHIVE": {}
+      },
+      "external_http_probes": {},
+      "decode_failures": 0,
+      "passed": true
+    },
+    {
+      "group": "古典器乐",
+      "query": "piano",
+      "unique_full": 116,
+      "external": 0,
+      "unique_results": 116,
+      "decoded": 3,
+      "samples": [
+        {
+          "title": "Outing- Chinese kids' Piano Song - Junjun's edition (selected from real piano lesson)",
+          "artist": "Jason M. C., Han",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 4720,
+          "audio_decoded": true,
+          "failure": ""
+        },
+        {
+          "title": "4",
+          "artist": "Sanmi",
+          "source": "Internet Archive",
+          "http": 302,
+          "first_byte_ms": 4382,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Old Movie Ragtime Piano",
+          "artist": "Akashic Records",
+          "source": "Openverse",
+          "http": 206,
+          "first_byte_ms": 3348,
+          "audio_decoded": true,
+          "failure": ""
+        },
+        {
+          "title": "Piano Fala",
+          "artist": "wn6",
+          "source": "Audius",
+          "http": 302,
+          "first_byte_ms": 7755,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Cole Porter’s “I Love You” - JMC, Han's Piano Edition",
+          "artist": "Jason M. C., Han",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 4755,
+          "audio_decoded": true,
+          "failure": ""
+        }
+      ],
+      "provider_errors": {},
+      "diagnostics": {
+        "AUDIUS": {},
+        "AUDIUS_ALBUMS": {},
+        "COMMONS": {},
+        "OPENVERSE": {},
+        "ARCHIVE": {}
+      },
+      "external_http_probes": {},
+      "decode_failures": 2,
+      "passed": true
+    }
+  ],
+  "after": [
+    {
+      "group": "古典器乐",
+      "query": "Beethoven",
+      "unique_full": 96,
+      "external": 27,
+      "unique_results": 123,
+      "decoded": 3,
+      "samples": [
+        {
+          "title": "Beethoven Prometheus Creatures Op. 43 No. 14 - Solo della signora Cassentini",
+          "artist": "Ludwig van Beethoven",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 4837,
+          "audio_decoded": true,
+          "failure": ""
+        },
+        {
+          "title": "Sonata de Beethoven #4. 1",
+          "artist": "Daniel Trinidad",
+          "source": "Internet Archive",
+          "http": 206,
+          "first_byte_ms": 8501,
+          "audio_decoded": true,
+          "failure": ""
+        },
+        {
+          "title": "Beethoven - Ode To Joy",
+          "artist": "coruscate",
+          "source": "ccMixter",
+          "http": 403,
+          "first_byte_ms": 5135,
+          "audio_decoded": false,
+          "failure": "curl_exit_22"
+        },
+        {
+          "title": "PassionⅠ(Beethoven style)",
+          "artist": "Jijikita",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 7740,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "De-Ludwig van Beethoven (2 Varianten)",
+          "artist": "Mravinszky",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 3637,
+          "audio_decoded": true,
+          "failure": ""
+        }
+      ],
+      "provider_errors": {
+        "OPENVERSE": "HTTP 429"
+      },
+      "diagnostics": {
+        "AUDIUS": {
+          "providerRows": 40,
+          "strictMatchRejects": 1,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "AUDIUS_ALBUMS": {
+          "providerRows": 22,
+          "strictMatchRejects": 10,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "COMMONS": {
+          "providerRows": 40,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "OPENVERSE": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "ARCHIVE": {
+          "providerRows": 10,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 40,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "STORE": {
+          "providerRows": 50,
+          "strictMatchRejects": 22,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "CCMIXTER": {
+          "providerRows": 11,
+          "strictMatchRejects": 7,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        }
+      },
+      "external_http_probes": {},
+      "decode_failures": 2,
+      "passed": true
+    },
+    {
+      "group": "古典器乐",
+      "query": "Chopin",
+      "unique_full": 63,
+      "external": 39,
+      "unique_results": 102,
+      "decoded": 3,
+      "samples": [
+        {
+          "title": "Muriel-Nguyen-Xuan-Chopin-valse-opus64-1",
+          "artist": "Frédéric Chopin",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 4716,
+          "audio_decoded": true,
+          "failure": ""
+        },
+        {
+          "title": "Chopin As Dur Polonaise 1",
+          "artist": "Ignaz FRIEDMAN - Piano",
+          "source": "Internet Archive",
+          "http": 206,
+          "first_byte_ms": 8964,
+          "audio_decoded": true,
+          "failure": ""
+        },
+        {
+          "title": "Progression Labs - Chopin's Nocturne in C Sharp Minor",
+          "artist": "Progression Labs",
+          "source": "ccMixter",
+          "http": 403,
+          "first_byte_ms": 4672,
+          "audio_decoded": false,
+          "failure": "curl_exit_22"
+        },
+        {
+          "title": "Chopin - Raindrop Prélude",
+          "artist": "Classical",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 7769,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Chopin Black-keys Flat G Etude (Exercise), player JMC, Han",
+          "artist": "Jason M. C., Han",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 3766,
+          "audio_decoded": true,
+          "failure": ""
+        }
+      ],
+      "provider_errors": {
+        "OPENVERSE": "HTTP 429"
+      },
+      "diagnostics": {
+        "AUDIUS": {
+          "providerRows": 40,
+          "strictMatchRejects": 26,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "AUDIUS_ALBUMS": {
+          "providerRows": 18,
+          "strictMatchRejects": 16,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "COMMONS": {
+          "providerRows": 40,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "OPENVERSE": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "ARCHIVE": {
+          "providerRows": 10,
+          "strictMatchRejects": 2,
+          "archiveAudioCandidates": 19,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "STORE": {
+          "providerRows": 50,
+          "strictMatchRejects": 11,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "CCMIXTER": {
+          "providerRows": 6,
+          "strictMatchRejects": 2,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        }
+      },
+      "external_http_probes": {},
+      "decode_failures": 2,
+      "passed": true
+    },
+    {
+      "group": "古典器乐",
+      "query": "Johann Sebastian Bach",
+      "unique_full": 59,
+      "external": 0,
+      "unique_results": 59,
+      "decoded": 3,
+      "samples": [
+        {
+          "title": "JOHN MICHEL CELLO-J S BACH CELLO SUITE 1 in G Allemande",
+          "artist": "John Michel",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 7514,
+          "audio_decoded": true,
+          "failure": ""
+        },
+        {
+          "title": "Ohne Titel",
+          "artist": "Johann Sebastian Bach",
+          "source": "Internet Archive",
+          "http": 302,
+          "first_byte_ms": 7379,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Johann Sebastian BACH - BWV - 0787 No - 01 3 - Part Sinfonia In C",
+          "artist": "Audiartist",
+          "source": "Audius",
+          "http": 302,
+          "first_byte_ms": 4204,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "JOHN MICHEL CELLO-J S BACH CELLO SUITE 1 in G Prelude",
+          "artist": "Johann Sebastian Bach",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 4649,
+          "audio_decoded": true,
+          "failure": ""
+        },
+        {
+          "title": "1",
+          "artist": "Johann Sebastian Bach",
+          "source": "Internet Archive",
+          "http": 302,
+          "first_byte_ms": 7363,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "1",
+          "artist": "Johann Sebastian Bach",
+          "source": "Internet Archive",
+          "http": 302,
+          "first_byte_ms": 3853,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Johann Sebastian Bach - Sonata in G minor BWV 1001 Presto - Arr for alto saxophone - David Hernando Vitores",
+          "artist": "Johann Sebastian Bach",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 7366,
+          "audio_decoded": true,
+          "failure": ""
+        }
+      ],
+      "provider_errors": {
+        "OPENVERSE": "HTTP 429"
+      },
+      "diagnostics": {
+        "AUDIUS": {
+          "providerRows": 2,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "AUDIUS_ALBUMS": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "COMMONS": {
+          "providerRows": 40,
+          "strictMatchRejects": 9,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "OPENVERSE": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "ARCHIVE": {
+          "providerRows": 10,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 40,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "STORE": {
+          "providerRows": 100,
+          "strictMatchRejects": 100,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "CCMIXTER": {
+          "providerRows": 20,
+          "strictMatchRejects": 18,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        }
+      },
+      "external_http_probes": {},
+      "decode_failures": 4,
+      "passed": true
+    },
+    {
+      "group": "古典器乐",
+      "query": "Mozart",
+      "unique_full": 74,
+      "external": 44,
+      "unique_results": 118,
+      "decoded": 3,
+      "samples": [
+        {
+          "title": "Mozart - Eine kleine Nachtmusik - 1. Allegro",
+          "artist": "Wolfgang Amadeus Mozart",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 4641,
+          "audio_decoded": true,
+          "failure": ""
+        },
+        {
+          "title": "Track119",
+          "artist": "léo472",
+          "source": "Internet Archive",
+          "http": 206,
+          "first_byte_ms": 8794,
+          "audio_decoded": true,
+          "failure": ""
+        },
+        {
+          "title": "Mozart & ccMixter Drums",
+          "artist": "texasradiofish",
+          "source": "ccMixter",
+          "http": 403,
+          "first_byte_ms": 5101,
+          "audio_decoded": false,
+          "failure": "curl_exit_22"
+        },
+        {
+          "title": "hello mozart.[tuggie]",
+          "artist": "Sunset Voices",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 7435,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Turkey March for Mozart and Memory JMC, Han",
+          "artist": "Wolfgang Amadeus Mozart",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 3705,
+          "audio_decoded": true,
+          "failure": ""
+        }
+      ],
+      "provider_errors": {
+        "AUDIUS_ALBUMS": "Response exceeds byte limit",
+        "OPENVERSE": "HTTP 429"
+      },
+      "diagnostics": {
+        "AUDIUS": {
+          "providerRows": 40,
+          "strictMatchRejects": 17,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "AUDIUS_ALBUMS": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "COMMONS": {
+          "providerRows": 40,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "OPENVERSE": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "ARCHIVE": {
+          "providerRows": 10,
+          "strictMatchRejects": 3,
+          "archiveAudioCandidates": 43,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "STORE": {
+          "providerRows": 50,
+          "strictMatchRejects": 4,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "CCMIXTER": {
+          "providerRows": 11,
+          "strictMatchRejects": 8,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        }
+      },
+      "external_http_probes": {},
+      "decode_failures": 2,
+      "passed": true
+    },
+    {
+      "group": "古典器乐",
+      "query": "piano",
+      "unique_full": 118,
+      "external": 41,
+      "unique_results": 159,
+      "decoded": 3,
+      "samples": [
+        {
+          "title": "Outing- Chinese kids' Piano Song - Junjun's edition (selected from real piano lesson)",
+          "artist": "Jason M. C., Han",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 4720,
+          "audio_decoded": true,
+          "failure": ""
+        },
+        {
+          "title": "jukebox-35438_piano-lektionen",
+          "artist": "olson, ethel",
+          "source": "Internet Archive",
+          "http": 206,
+          "first_byte_ms": 8625,
+          "audio_decoded": true,
+          "failure": ""
+        },
+        {
+          "title": "Calming Piano - \"October Sky\"",
+          "artist": "matthew_c_wright",
+          "source": "ccMixter",
+          "http": 403,
+          "first_byte_ms": 5230,
+          "audio_decoded": false,
+          "failure": "curl_exit_22"
+        },
+        {
+          "title": "Piano Fala",
+          "artist": "wn6",
+          "source": "Audius",
+          "http": 302,
+          "first_byte_ms": 7755,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Cole Porter’s “I Love You” - JMC, Han's Piano Edition",
+          "artist": "Jason M. C., Han",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 4755,
+          "audio_decoded": true,
+          "failure": ""
+        }
+      ],
+      "provider_errors": {
+        "OPENVERSE": "HTTP 429"
+      },
+      "diagnostics": {
+        "AUDIUS": {
+          "providerRows": 40,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "AUDIUS_ALBUMS": {
+          "providerRows": 43,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "COMMONS": {
+          "providerRows": 40,
+          "strictMatchRejects": 7,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "OPENVERSE": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "ARCHIVE": {
+          "providerRows": 10,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 21,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "STORE": {
+          "providerRows": 50,
+          "strictMatchRejects": 7,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "CCMIXTER": {
+          "providerRows": 20,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        }
+      },
+      "external_http_probes": {},
+      "decode_failures": 2,
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,2889 @@
+{
+  "before": [
+    {
+      "group": "中文歌手",
+      "query": "Beyond",
+      "unique_full": 0,
+      "external": 0,
+      "unique_results": 0,
+      "decoded": 0,
+      "samples": [],
+      "provider_errors": {},
+      "diagnostics": {
+        "AUDIUS": {},
+        "AUDIUS_ALBUMS": {},
+        "COMMONS": {},
+        "OPENVERSE": {},
+        "ARCHIVE": {}
+      },
+      "external_http_probes": {},
+      "decode_failures": 0,
+      "passed": null
+    },
+    {
+      "group": "中文歌手",
+      "query": "刘德华",
+      "unique_full": 0,
+      "external": 0,
+      "unique_results": 0,
+      "decoded": 0,
+      "samples": [],
+      "provider_errors": {},
+      "diagnostics": {
+        "AUDIUS": {},
+        "AUDIUS_ALBUMS": {},
+        "COMMONS": {},
+        "OPENVERSE": {},
+        "ARCHIVE": {}
+      },
+      "external_http_probes": {},
+      "decode_failures": 0,
+      "passed": null
+    },
+    {
+      "group": "中文歌手",
+      "query": "周杰伦",
+      "unique_full": 0,
+      "external": 0,
+      "unique_results": 0,
+      "decoded": 0,
+      "samples": [],
+      "provider_errors": {},
+      "diagnostics": {
+        "AUDIUS": {},
+        "AUDIUS_ALBUMS": {},
+        "COMMONS": {},
+        "OPENVERSE": {},
+        "ARCHIVE": {}
+      },
+      "external_http_probes": {},
+      "decode_failures": 0,
+      "passed": null
+    },
+    {
+      "group": "中文歌手",
+      "query": "张学友",
+      "unique_full": 0,
+      "external": 0,
+      "unique_results": 0,
+      "decoded": 0,
+      "samples": [],
+      "provider_errors": {},
+      "diagnostics": {
+        "AUDIUS": {},
+        "AUDIUS_ALBUMS": {},
+        "COMMONS": {},
+        "OPENVERSE": {},
+        "ARCHIVE": {}
+      },
+      "external_http_probes": {},
+      "decode_failures": 0,
+      "passed": null
+    },
+    {
+      "group": "中文歌手",
+      "query": "邓丽君",
+      "unique_full": 0,
+      "external": 0,
+      "unique_results": 0,
+      "decoded": 0,
+      "samples": [],
+      "provider_errors": {},
+      "diagnostics": {
+        "AUDIUS": {},
+        "AUDIUS_ALBUMS": {},
+        "COMMONS": {},
+        "OPENVERSE": {},
+        "ARCHIVE": {}
+      },
+      "external_http_probes": {},
+      "decode_failures": 0,
+      "passed": null
+    },
+    {
+      "group": "南非歌手",
+      "query": "Brenda Fassie",
+      "unique_full": 1,
+      "external": 0,
+      "unique_results": 1,
+      "decoded": 0,
+      "samples": [
+        {
+          "title": "4. brenda fassie",
+          "artist": "lindokuhle el",
+          "source": "Audius",
+          "http": 302,
+          "first_byte_ms": 6980,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        }
+      ],
+      "provider_errors": {},
+      "diagnostics": {
+        "AUDIUS": {},
+        "AUDIUS_ALBUMS": {},
+        "COMMONS": {},
+        "OPENVERSE": {},
+        "ARCHIVE": {}
+      },
+      "external_http_probes": {},
+      "decode_failures": 1,
+      "passed": null
+    },
+    {
+      "group": "南非歌手",
+      "query": "Busi Mhlongo",
+      "unique_full": 0,
+      "external": 0,
+      "unique_results": 0,
+      "decoded": 0,
+      "samples": [],
+      "provider_errors": {},
+      "diagnostics": {
+        "AUDIUS": {},
+        "AUDIUS_ALBUMS": {},
+        "COMMONS": {},
+        "OPENVERSE": {},
+        "ARCHIVE": {}
+      },
+      "external_http_probes": {},
+      "decode_failures": 0,
+      "passed": null
+    },
+    {
+      "group": "南非歌手",
+      "query": "Hugh Masekela",
+      "unique_full": 1,
+      "external": 0,
+      "unique_results": 1,
+      "decoded": 0,
+      "samples": [
+        {
+          "title": "Hugh Masekela - Don't Go loose it  (Lyfoos Rmx)",
+          "artist": "Lyfoos",
+          "source": "Audius",
+          "http": 302,
+          "first_byte_ms": 6982,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        }
+      ],
+      "provider_errors": {},
+      "diagnostics": {
+        "AUDIUS": {},
+        "AUDIUS_ALBUMS": {},
+        "COMMONS": {},
+        "OPENVERSE": {},
+        "ARCHIVE": {}
+      },
+      "external_http_probes": {},
+      "decode_failures": 1,
+      "passed": null
+    },
+    {
+      "group": "南非歌手",
+      "query": "Ladysmith Black Mambazo",
+      "unique_full": 2,
+      "external": 0,
+      "unique_results": 2,
+      "decoded": 1,
+      "samples": [
+        {
+          "title": "Rainforest ft. Ladysmith Black Mambazo",
+          "artist": "Sainte Barbe",
+          "source": "Audius",
+          "http": 302,
+          "first_byte_ms": 6987,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Ladysmith Black Mambazo Does Not Run From Aliens",
+          "artist": "Paul Beaton",
+          "source": "Openverse",
+          "http": 206,
+          "first_byte_ms": 5358,
+          "audio_decoded": true,
+          "failure": ""
+        }
+      ],
+      "provider_errors": {},
+      "diagnostics": {
+        "AUDIUS": {},
+        "AUDIUS_ALBUMS": {},
+        "COMMONS": {},
+        "OPENVERSE": {},
+        "ARCHIVE": {}
+      },
+      "external_http_probes": {},
+      "decode_failures": 1,
+      "passed": null
+    },
+    {
+      "group": "南非歌手",
+      "query": "Miriam Makeba",
+      "unique_full": 3,
+      "external": 0,
+      "unique_results": 3,
+      "decoded": 1,
+      "samples": [
+        {
+          "title": "[AFRICAN TRIBUTE]: Miriam Makeba - Liwa Wechi (Jan Larz Remix) ",
+          "artist": "Jan Larz",
+          "source": "Audius",
+          "http": 302,
+          "first_byte_ms": 6989,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Miriam Makeba - Pata Pata (Ric de Large Remix)",
+          "artist": "Ric de Large",
+          "source": "Audius",
+          "http": 0,
+          "first_byte_ms": 3761,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Zenzile Miriam Makeba name",
+          "artist": "Bobbyshabangu (talk) 19:20, 20 September 2024 (UTC)",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 2678,
+          "audio_decoded": true,
+          "failure": ""
+        }
+      ],
+      "provider_errors": {},
+      "diagnostics": {
+        "AUDIUS": {},
+        "AUDIUS_ALBUMS": {},
+        "COMMONS": {},
+        "OPENVERSE": {},
+        "ARCHIVE": {}
+      },
+      "external_http_probes": {},
+      "decode_failures": 2,
+      "passed": null
+    },
+    {
+      "group": "古典器乐",
+      "query": "Beethoven",
+      "unique_full": 38,
+      "external": 0,
+      "unique_results": 38,
+      "decoded": 1,
+      "samples": [
+        {
+          "title": "Beethoven Madness",
+          "artist": "Kamileon",
+          "source": "Audius",
+          "http": 302,
+          "first_byte_ms": 6985,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Mozart Concerto Forte No. 7",
+          "artist": "Kamileon",
+          "source": "Audius",
+          "http": 0,
+          "first_byte_ms": 3761,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Operation Incognito",
+          "artist": "Kamileon",
+          "source": "Audius",
+          "http": 206,
+          "first_byte_ms": 7267,
+          "audio_decoded": true,
+          "failure": ""
+        },
+        {
+          "title": "Two Movements of a Sonatina in F Major, Wo O 50",
+          "artist": "Waldemar Moes",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 9353,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Sonatina in G Major, Kinsky-Halm Anh. 5: I. Moderato",
+          "artist": "Waldemar Moes",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 6823,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Sonatina in G Major, Kinsky-Halm Anh. 5: II. Romanze",
+          "artist": "Waldemar Moes",
+          "source": "Audius",
+          "http": 0,
+          "first_byte_ms": 3952,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        }
+      ],
+      "provider_errors": {
+        "AUDIUS": "HTTP 429"
+      },
+      "diagnostics": {
+        "AUDIUS": {},
+        "AUDIUS_ALBUMS": {},
+        "COMMONS": {},
+        "OPENVERSE": {},
+        "ARCHIVE": {}
+      },
+      "external_http_probes": {},
+      "decode_failures": 5,
+      "passed": false
+    },
+    {
+      "group": "古典器乐",
+      "query": "Chopin",
+      "unique_full": 46,
+      "external": 0,
+      "unique_results": 46,
+      "decoded": 1,
+      "samples": [
+        {
+          "title": "Chopin - Raindrop Prélude",
+          "artist": "Classical",
+          "source": "Audius",
+          "http": 302,
+          "first_byte_ms": 6978,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Chopin's Dream",
+          "artist": "wilhelm",
+          "source": "Audius",
+          "http": 0,
+          "first_byte_ms": 3809,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Chopin",
+          "artist": " ",
+          "source": "Audius",
+          "http": 206,
+          "first_byte_ms": 7192,
+          "audio_decoded": true,
+          "failure": ""
+        },
+        {
+          "title": "Chopin - Nocturne op.9, No.2",
+          "artist": "Claudia The Violinist",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 9382,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Preludio Opus 28 Número 4 en Mi menor - Chopin",
+          "artist": "Hernán Brignani",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 6845,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Frederic Chopin",
+          "artist": "Hypothalamus",
+          "source": "Audius",
+          "http": 0,
+          "first_byte_ms": 3957,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        }
+      ],
+      "provider_errors": {},
+      "diagnostics": {
+        "AUDIUS": {},
+        "AUDIUS_ALBUMS": {},
+        "COMMONS": {},
+        "OPENVERSE": {},
+        "ARCHIVE": {}
+      },
+      "external_http_probes": {},
+      "decode_failures": 5,
+      "passed": false
+    },
+    {
+      "group": "古典器乐",
+      "query": "Johann Sebastian Bach",
+      "unique_full": 41,
+      "external": 0,
+      "unique_results": 41,
+      "decoded": 3,
+      "samples": [
+        {
+          "title": "Johann Sebastian BACH - BWV - 0787 No - 01 3 - Part Sinfonia In C",
+          "artist": "Audiartist",
+          "source": "Audius",
+          "http": 302,
+          "first_byte_ms": 6977,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "JOHN MICHEL CELLO-J S BACH CELLO SUITE 1 in G Prelude",
+          "artist": "Johann Sebastian Bach",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 4740,
+          "audio_decoded": true,
+          "failure": ""
+        },
+        {
+          "title": "Johann Sebastian Bach - Sonata in G minor BWV 1001 Presto - Arr for alto saxophone - David Hernando Vitores",
+          "artist": "Johann Sebastian Bach",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 3921,
+          "audio_decoded": true,
+          "failure": ""
+        },
+        {
+          "title": "De-Johann Sebastian Bach",
+          "artist": "Jeuwre",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 4134,
+          "audio_decoded": true,
+          "failure": ""
+        }
+      ],
+      "provider_errors": {},
+      "diagnostics": {
+        "AUDIUS": {},
+        "AUDIUS_ALBUMS": {},
+        "COMMONS": {},
+        "OPENVERSE": {},
+        "ARCHIVE": {}
+      },
+      "external_http_probes": {},
+      "decode_failures": 1,
+      "passed": true
+    },
+    {
+      "group": "古典器乐",
+      "query": "Mozart",
+      "unique_full": 71,
+      "external": 0,
+      "unique_results": 71,
+      "decoded": 1,
+      "samples": [
+        {
+          "title": "hello mozart.[tuggie]",
+          "artist": "Sunset Voices",
+          "source": "Audius",
+          "http": 302,
+          "first_byte_ms": 6934,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Classical music. Tchaikovsky, Mozart, Vivaldi",
+          "artist": "Best classical acoustic music",
+          "source": "Audius",
+          "http": 0,
+          "first_byte_ms": 3854,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Mozart - Piano concerto No. 24 - Electric guitar/bass version",
+          "artist": "NFBOfficial",
+          "source": "Audius",
+          "http": 206,
+          "first_byte_ms": 7211,
+          "audio_decoded": true,
+          "failure": ""
+        },
+        {
+          "title": "dance with mozart.[tuggie]",
+          "artist": "Sunset Voices",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 9406,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Mozart - Clarinet Concerto in A K  622, II  Adagio (128 kbps)",
+          "artist": "ale ger",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 7002,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Mozart - SYMPHONY No 43 - FREE PARTY",
+          "artist": "DACS Dragon",
+          "source": "Audius",
+          "http": 302,
+          "first_byte_ms": 4786,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        }
+      ],
+      "provider_errors": {
+        "AUDIUS_ALBUMS": "响应过大"
+      },
+      "diagnostics": {
+        "AUDIUS": {},
+        "AUDIUS_ALBUMS": {},
+        "COMMONS": {},
+        "OPENVERSE": {},
+        "ARCHIVE": {}
+      },
+      "external_http_probes": {},
+      "decode_failures": 5,
+      "passed": false
+    },
+    {
+      "group": "古典器乐",
+      "query": "piano",
+      "unique_full": 116,
+      "external": 0,
+      "unique_results": 116,
+      "decoded": 1,
+      "samples": [
+        {
+          "title": "Piano Fala",
+          "artist": "wn6",
+          "source": "Audius",
+          "http": 0,
+          "first_byte_ms": 3818,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Z Piano Medley",
+          "artist": "SNOmad1🦄",
+          "source": "Audius",
+          "http": 206,
+          "first_byte_ms": 7116,
+          "audio_decoded": true,
+          "failure": ""
+        },
+        {
+          "title": "Piano Jam For Studying and Sleeping",
+          "artist": "SNOmad1🦄",
+          "source": "Audius",
+          "http": 0,
+          "first_byte_ms": 2061,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Where Is My Mind Raining (Piano)",
+          "artist": "SNOmad1🦄",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 7032,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Piano cordas B1",
+          "artist": "arcinstalles13",
+          "source": "Audius",
+          "http": 302,
+          "first_byte_ms": 4892,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Piano cordas E1",
+          "artist": "arcinstalles13",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 10846,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        }
+      ],
+      "provider_errors": {},
+      "diagnostics": {
+        "AUDIUS": {},
+        "AUDIUS_ALBUMS": {},
+        "COMMONS": {},
+        "OPENVERSE": {},
+        "ARCHIVE": {}
+      },
+      "external_http_probes": {},
+      "decode_failures": 5,
+      "passed": false
+    },
+    {
+      "group": "英文歌手",
+      "query": "Adele",
+      "unique_full": 62,
+      "external": 0,
+      "unique_results": 62,
+      "decoded": 1,
+      "samples": [
+        {
+          "title": "Name That Tune #587 by Adele",
+          "artist": "Harvey Twyman",
+          "source": "Audius",
+          "http": 0,
+          "first_byte_ms": 3808,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Adele - Set Fire To The Rain (Redig Edit)",
+          "artist": "Zurbarån",
+          "source": "Audius",
+          "http": 206,
+          "first_byte_ms": 7185,
+          "audio_decoded": true,
+          "failure": ""
+        },
+        {
+          "title": "Hello- Adele (Viváswan Cover)",
+          "artist": "Vivaswan",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 9361,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "adele",
+          "artist": "funeral",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 6839,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": " Adele - Hello (Knight Jersey Club)",
+          "artist": "KnightTheProducer",
+          "source": "Audius",
+          "http": 0,
+          "first_byte_ms": 3971,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Tiësto & Deorro Savage vs Adele Rolling In The Deep (MARKS EDIT)",
+          "artist": "MARKS",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 10561,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        }
+      ],
+      "provider_errors": {},
+      "diagnostics": {
+        "AUDIUS": {},
+        "AUDIUS_ALBUMS": {},
+        "COMMONS": {},
+        "OPENVERSE": {},
+        "ARCHIVE": {}
+      },
+      "external_http_probes": {},
+      "decode_failures": 5,
+      "passed": null
+    },
+    {
+      "group": "英文歌手",
+      "query": "Ed Sheeran",
+      "unique_full": 57,
+      "external": 0,
+      "unique_results": 57,
+      "decoded": 0,
+      "samples": [
+        {
+          "title": "Ed Sheeran - Perfect - Cover (Violin)",
+          "artist": "Claudia The Violinist",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 5540,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Martin Garrix & Ed Sheeran - Repeat It (Jay Phoenix Remix)",
+          "artist": "Jay Phoenix",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 10831,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Thinking Out Loud - Ed Sheeran (AlexXx57)",
+          "artist": "AlexXx57",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 7806,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Perfect - Ed Sheeran Cover (AlexXx57)",
+          "artist": "AlexXx57",
+          "source": "Audius",
+          "http": 302,
+          "first_byte_ms": 4994,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Ed Sheeran - Sapphire (Laizer & Marsh AfroStyle Remiix)",
+          "artist": "ZYNO",
+          "source": "Audius",
+          "http": 302,
+          "first_byte_ms": 3418,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Ed Sheeran - Photograph (Siva LogN Remix)",
+          "artist": "Siva LogN",
+          "source": "Audius",
+          "http": 302,
+          "first_byte_ms": 7097,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        }
+      ],
+      "provider_errors": {
+        "AUDIUS_ALBUMS": "响应过大"
+      },
+      "diagnostics": {
+        "AUDIUS": {},
+        "AUDIUS_ALBUMS": {},
+        "COMMONS": {},
+        "OPENVERSE": {},
+        "ARCHIVE": {}
+      },
+      "external_http_probes": {},
+      "decode_failures": 6,
+      "passed": null
+    },
+    {
+      "group": "英文歌手",
+      "query": "Michael Jackson",
+      "unique_full": 89,
+      "external": 0,
+      "unique_results": 89,
+      "decoded": 1,
+      "samples": [
+        {
+          "title": "Michael Jackson - Thriller (Jazcardan Edit)",
+          "artist": "Jazcardan",
+          "source": "Audius",
+          "http": 206,
+          "first_byte_ms": 4253,
+          "audio_decoded": true,
+          "failure": ""
+        },
+        {
+          "title": "Michael Jackson - Don't Stop 'Til You Get Enough (EPHRA Remix)",
+          "artist": "EPHRA",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 9432,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Michael Jackson - Dirty Diana (CANTU DUB) [Free Download]",
+          "artist": "CANTU",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 6844,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Michael Jackson & Blackstreet - Billie Jean x No Diggity (Laus Remix)",
+          "artist": "Laus",
+          "source": "Audius",
+          "http": 0,
+          "first_byte_ms": 3970,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Michael Jackson - Beat It (FedeRiggio & ASCIUTTO Remix)",
+          "artist": "FedeRiggio",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 10579,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "michael jackson",
+          "artist": "arbour",
+          "source": "Audius",
+          "http": 302,
+          "first_byte_ms": 5780,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        }
+      ],
+      "provider_errors": {},
+      "diagnostics": {
+        "AUDIUS": {},
+        "AUDIUS_ALBUMS": {},
+        "COMMONS": {},
+        "OPENVERSE": {},
+        "ARCHIVE": {}
+      },
+      "external_http_probes": {},
+      "decode_failures": 5,
+      "passed": null
+    },
+    {
+      "group": "英文歌手",
+      "query": "Taylor Swift",
+      "unique_full": 63,
+      "external": 0,
+      "unique_results": 63,
+      "decoded": 1,
+      "samples": [
+        {
+          "title": "Taylor Swift - Opalite (Javier Tejeda & The Agent Pop Mix)",
+          "artist": "Javier Tejeda",
+          "source": "Audius",
+          "http": 206,
+          "first_byte_ms": 4218,
+          "audio_decoded": true,
+          "failure": ""
+        },
+        {
+          "title": "Taylor Swift - Nothing in my brain (WIGGLEWORK BOOTLEG)",
+          "artist": "WiggleWork",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 9386,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": " Taylor Swift - Patient Zero (Bordas Remix)",
+          "artist": "BORDAS",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 6803,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Anti-Hero [Taylor Swift Remix] ✧",
+          "artist": "RIJELL ✧",
+          "source": "Audius",
+          "http": 0,
+          "first_byte_ms": 3964,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Taylor Swift - Lavender Haze (Official Music Video) [h8DLofLM7No]",
+          "artist": "@davidjonnes099",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 10654,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Taylor Swift - Blank Space (Yellowtael Remix)",
+          "artist": "yellowtael",
+          "source": "Audius",
+          "http": 302,
+          "first_byte_ms": 5767,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        }
+      ],
+      "provider_errors": {},
+      "diagnostics": {
+        "AUDIUS": {},
+        "AUDIUS_ALBUMS": {},
+        "COMMONS": {},
+        "OPENVERSE": {},
+        "ARCHIVE": {}
+      },
+      "external_http_probes": {},
+      "decode_failures": 5,
+      "passed": null
+    },
+    {
+      "group": "英文歌手",
+      "query": "The Beatles",
+      "unique_full": 34,
+      "external": 0,
+      "unique_results": 34,
+      "decoded": 0,
+      "samples": [
+        {
+          "title": "Black Bird - The Beatles [Acoustic Cover]",
+          "artist": "Jason Langvee",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 10850,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Black Bird - The Beatles [Acoustic Instrumental]",
+          "artist": "Jason Langvee",
+          "source": "Audius",
+          "http": 302,
+          "first_byte_ms": 5781,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Blackbird (by The Beatles) - arr. violin piano",
+          "artist": "Violin Soundscapes",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 10734,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "The Beatles",
+          "artist": "Rock and Roll",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 8267,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "The Beatles",
+          "artist": "Rock and Roll",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 10612,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "The Beatles - Yesterday ( Dj Basshead Slow Remix ) 2026 ",
+          "artist": "Dj Basshead",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 7061,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "(Cover) THE BEATLES - HEY JUDE",
+          "artist": "norviana music",
+          "source": "Audius",
+          "http": 302,
+          "first_byte_ms": 4766,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        }
+      ],
+      "provider_errors": {
+        "AUDIUS_ALBUMS": "响应过大"
+      },
+      "diagnostics": {
+        "AUDIUS": {},
+        "AUDIUS_ALBUMS": {},
+        "COMMONS": {},
+        "OPENVERSE": {},
+        "ARCHIVE": {}
+      },
+      "external_http_probes": {},
+      "decode_failures": 7,
+      "passed": null
+    }
+  ],
+  "after": [
+    {
+      "group": "中文歌手",
+      "query": "Beyond",
+      "unique_full": 0,
+      "external": 20,
+      "unique_results": 20,
+      "decoded": 0,
+      "samples": [],
+      "provider_errors": {
+        "OPENVERSE": "HTTP 429"
+      },
+      "diagnostics": {
+        "AUDIUS": {
+          "providerRows": 40,
+          "strictMatchRejects": 39,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "AUDIUS_ALBUMS": {
+          "providerRows": 19,
+          "strictMatchRejects": 18,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "COMMONS": {
+          "providerRows": 40,
+          "strictMatchRejects": 27,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "OPENVERSE": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "ARCHIVE": {
+          "providerRows": 10,
+          "strictMatchRejects": 5,
+          "archiveAudioCandidates": 5,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "STORE": {
+          "providerRows": 99,
+          "strictMatchRejects": 74,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "CCMIXTER": {
+          "providerRows": 20,
+          "strictMatchRejects": 20,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        }
+      },
+      "external_http_probes": {
+        "Apple": {
+          "url": "https://music.apple.com/hk/album/%E5%85%89%E8%BC%9D%E6%AD%B2%E6%9C%88/1464503952?i=1464504134&uo=4",
+          "http": 200,
+          "final_host": "music.apple.com",
+          "curl_exit": 0
+        },
+        "Spotify": {
+          "url": "https://open.spotify.com/search/Beyond",
+          "http": 200,
+          "final_host": "open.spotify.com",
+          "curl_exit": 0
+        },
+        "YouTube Music": {
+          "url": "https://music.youtube.com/search?q=Beyond",
+          "http": 200,
+          "final_host": "music.youtube.com",
+          "curl_exit": 0
+        }
+      },
+      "decode_failures": 0,
+      "passed": null
+    },
+    {
+      "group": "中文歌手",
+      "query": "刘德华",
+      "unique_full": 0,
+      "external": 41,
+      "unique_results": 41,
+      "decoded": 0,
+      "samples": [],
+      "provider_errors": {
+        "OPENVERSE": "HTTP 429"
+      },
+      "diagnostics": {
+        "AUDIUS": {
+          "providerRows": 40,
+          "strictMatchRejects": 40,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "AUDIUS_ALBUMS": {
+          "providerRows": 1,
+          "strictMatchRejects": 1,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "COMMONS": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "OPENVERSE": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "ARCHIVE": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "STORE": {
+          "providerRows": 49,
+          "strictMatchRejects": 5,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "CCMIXTER": {
+          "providerRows": 20,
+          "strictMatchRejects": 19,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        }
+      },
+      "external_http_probes": {
+        "Apple": {
+          "url": "https://music.apple.com/za/album/%E5%B0%8F%E5%A4%A9%E4%BD%BF/6839490151?i=6839490156&uo=4",
+          "http": 200,
+          "final_host": "music.apple.com",
+          "curl_exit": 0
+        },
+        "Spotify": {
+          "url": "https://open.spotify.com/search/%E5%88%98%E5%BE%B7%E5%8D%8E",
+          "http": 200,
+          "final_host": "open.spotify.com",
+          "curl_exit": 0
+        },
+        "YouTube Music": {
+          "url": "https://music.youtube.com/search?q=%E5%88%98%E5%BE%B7%E5%8D%8E",
+          "http": 200,
+          "final_host": "music.youtube.com",
+          "curl_exit": 0
+        }
+      },
+      "decode_failures": 0,
+      "passed": null
+    },
+    {
+      "group": "中文歌手",
+      "query": "周杰伦",
+      "unique_full": 0,
+      "external": 45,
+      "unique_results": 45,
+      "decoded": 0,
+      "samples": [],
+      "provider_errors": {
+        "OPENVERSE": "HTTP 429"
+      },
+      "diagnostics": {
+        "AUDIUS": {
+          "providerRows": 17,
+          "strictMatchRejects": 17,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "AUDIUS_ALBUMS": {
+          "providerRows": 12,
+          "strictMatchRejects": 12,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "COMMONS": {
+          "providerRows": 2,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "OPENVERSE": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "ARCHIVE": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "STORE": {
+          "providerRows": 50,
+          "strictMatchRejects": 5,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "CCMIXTER": {
+          "providerRows": 20,
+          "strictMatchRejects": 20,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        }
+      },
+      "external_http_probes": {
+        "Apple": {
+          "url": "https://music.apple.com/za/album/sunny-day/1721464893?i=1721464906&uo=4",
+          "http": 200,
+          "final_host": "music.apple.com",
+          "curl_exit": 0
+        },
+        "Spotify": {
+          "url": "https://open.spotify.com/search/%E5%91%A8%E6%9D%B0%E4%BC%A6",
+          "http": 200,
+          "final_host": "open.spotify.com",
+          "curl_exit": 0
+        },
+        "YouTube Music": {
+          "url": "https://music.youtube.com/search?q=%E5%91%A8%E6%9D%B0%E4%BC%A6",
+          "http": 200,
+          "final_host": "music.youtube.com",
+          "curl_exit": 0
+        }
+      },
+      "decode_failures": 0,
+      "passed": null
+    },
+    {
+      "group": "中文歌手",
+      "query": "张学友",
+      "unique_full": 0,
+      "external": 38,
+      "unique_results": 38,
+      "decoded": 0,
+      "samples": [],
+      "provider_errors": {
+        "OPENVERSE": "HTTP 429"
+      },
+      "diagnostics": {
+        "AUDIUS": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "AUDIUS_ALBUMS": {
+          "providerRows": 3,
+          "strictMatchRejects": 3,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "COMMONS": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "OPENVERSE": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "ARCHIVE": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "STORE": {
+          "providerRows": 50,
+          "strictMatchRejects": 8,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "CCMIXTER": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        }
+      },
+      "external_http_probes": {
+        "Apple": {
+          "url": "https://music.apple.com/za/album/%E5%90%BB%E5%88%A5/1443431909?i=1443431915&uo=4",
+          "http": 200,
+          "final_host": "music.apple.com",
+          "curl_exit": 0
+        },
+        "Spotify": {
+          "url": "https://open.spotify.com/search/%E5%BC%A0%E5%AD%A6%E5%8F%8B",
+          "http": 200,
+          "final_host": "open.spotify.com",
+          "curl_exit": 0
+        },
+        "YouTube Music": {
+          "url": "https://music.youtube.com/search?q=%E5%BC%A0%E5%AD%A6%E5%8F%8B",
+          "http": 200,
+          "final_host": "music.youtube.com",
+          "curl_exit": 0
+        }
+      },
+      "decode_failures": 0,
+      "passed": null
+    },
+    {
+      "group": "中文歌手",
+      "query": "邓丽君",
+      "unique_full": 0,
+      "external": 30,
+      "unique_results": 30,
+      "decoded": 0,
+      "samples": [],
+      "provider_errors": {
+        "OPENVERSE": "HTTP 429"
+      },
+      "diagnostics": {
+        "AUDIUS": {
+          "providerRows": 6,
+          "strictMatchRejects": 6,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "AUDIUS_ALBUMS": {
+          "providerRows": 3,
+          "strictMatchRejects": 3,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "COMMONS": {
+          "providerRows": 2,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "OPENVERSE": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "ARCHIVE": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "STORE": {
+          "providerRows": 49,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "CCMIXTER": {
+          "providerRows": 2,
+          "strictMatchRejects": 1,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        }
+      },
+      "external_http_probes": {
+        "Apple": {
+          "url": "https://music.apple.com/za/album/%E7%94%9C%E8%9C%9C%E8%9C%9C/1443280309?i=1443280320&uo=4",
+          "http": 200,
+          "final_host": "music.apple.com",
+          "curl_exit": 0
+        },
+        "Spotify": {
+          "url": "https://open.spotify.com/search/%E9%82%93%E4%B8%BD%E5%90%9B",
+          "http": 200,
+          "final_host": "open.spotify.com",
+          "curl_exit": 0
+        },
+        "YouTube Music": {
+          "url": "https://music.youtube.com/search?q=%E9%82%93%E4%B8%BD%E5%90%9B",
+          "http": 200,
+          "final_host": "music.youtube.com",
+          "curl_exit": 0
+        }
+      },
+      "decode_failures": 0,
+      "passed": null
+    },
+    {
+      "group": "南非歌手",
+      "query": "Brenda Fassie",
+      "unique_full": 0,
+      "external": 38,
+      "unique_results": 38,
+      "decoded": 0,
+      "samples": [],
+      "provider_errors": {
+        "OPENVERSE": "HTTP 429"
+      },
+      "diagnostics": {
+        "AUDIUS": {
+          "providerRows": 6,
+          "strictMatchRejects": 6,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "AUDIUS_ALBUMS": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "COMMONS": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "OPENVERSE": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "ARCHIVE": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "STORE": {
+          "providerRows": 50,
+          "strictMatchRejects": 3,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "CCMIXTER": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        }
+      },
+      "external_http_probes": {
+        "Apple": {
+          "url": "https://music.apple.com/za/album/vuli-ndlela-original/713618180?i=713618228&uo=4",
+          "http": 200,
+          "final_host": "music.apple.com",
+          "curl_exit": 0
+        },
+        "Spotify": {
+          "url": "https://open.spotify.com/search/Brenda%20Fassie",
+          "http": 200,
+          "final_host": "open.spotify.com",
+          "curl_exit": 0
+        },
+        "YouTube Music": {
+          "url": "https://music.youtube.com/search?q=Brenda%20Fassie",
+          "http": 200,
+          "final_host": "music.youtube.com",
+          "curl_exit": 0
+        }
+      },
+      "decode_failures": 0,
+      "passed": null
+    },
+    {
+      "group": "南非歌手",
+      "query": "Busi Mhlongo",
+      "unique_full": 0,
+      "external": 30,
+      "unique_results": 30,
+      "decoded": 0,
+      "samples": [],
+      "provider_errors": {
+        "OPENVERSE": "HTTP 429"
+      },
+      "diagnostics": {
+        "AUDIUS": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "AUDIUS_ALBUMS": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "COMMONS": {
+          "providerRows": 1,
+          "strictMatchRejects": 1,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "OPENVERSE": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "ARCHIVE": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "STORE": {
+          "providerRows": 48,
+          "strictMatchRejects": 18,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "CCMIXTER": {
+          "providerRows": 20,
+          "strictMatchRejects": 16,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        }
+      },
+      "external_http_probes": {
+        "Apple": {
+          "url": "https://music.apple.com/za/album/yaphelimali-yami-my-money-is-gone-remastered/1779170044?i=1779170046&uo=4",
+          "http": 200,
+          "final_host": "music.apple.com",
+          "curl_exit": 0
+        },
+        "Spotify": {
+          "url": "https://open.spotify.com/search/Busi%20Mhlongo",
+          "http": 200,
+          "final_host": "open.spotify.com",
+          "curl_exit": 0
+        },
+        "YouTube Music": {
+          "url": "https://music.youtube.com/search?q=Busi%20Mhlongo",
+          "http": 200,
+          "final_host": "music.youtube.com",
+          "curl_exit": 0
+        }
+      },
+      "decode_failures": 0,
+      "passed": null
+    },
+    {
+      "group": "南非歌手",
+      "query": "Hugh Masekela",
+      "unique_full": 0,
+      "external": 33,
+      "unique_results": 33,
+      "decoded": 0,
+      "samples": [],
+      "provider_errors": {
+        "OPENVERSE": "HTTP 429",
+        "CCMIXTER": "HTTP 503"
+      },
+      "diagnostics": {
+        "AUDIUS": {
+          "providerRows": 1,
+          "strictMatchRejects": 1,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "AUDIUS_ALBUMS": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "COMMONS": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "OPENVERSE": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "ARCHIVE": {
+          "providerRows": 1,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "STORE": {
+          "providerRows": 50,
+          "strictMatchRejects": 8,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "CCMIXTER": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        }
+      },
+      "external_http_probes": {
+        "Apple": {
+          "url": "https://music.apple.com/za/album/thanayi/307252135?i=307252183&uo=4",
+          "http": 200,
+          "final_host": "music.apple.com",
+          "curl_exit": 0
+        },
+        "Spotify": {
+          "url": "https://open.spotify.com/search/Hugh%20Masekela",
+          "http": 200,
+          "final_host": "open.spotify.com",
+          "curl_exit": 0
+        },
+        "YouTube Music": {
+          "url": "https://music.youtube.com/search?q=Hugh%20Masekela",
+          "http": 200,
+          "final_host": "music.youtube.com",
+          "curl_exit": 0
+        }
+      },
+      "decode_failures": 0,
+      "passed": null
+    },
+    {
+      "group": "南非歌手",
+      "query": "Ladysmith Black Mambazo",
+      "unique_full": 0,
+      "external": 19,
+      "unique_results": 19,
+      "decoded": 0,
+      "samples": [],
+      "provider_errors": {
+        "OPENVERSE": "HTTP 429"
+      },
+      "diagnostics": {
+        "AUDIUS": {
+          "providerRows": 1,
+          "strictMatchRejects": 1,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "AUDIUS_ALBUMS": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "COMMONS": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "OPENVERSE": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "ARCHIVE": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "STORE": {
+          "providerRows": 50,
+          "strictMatchRejects": 30,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "CCMIXTER": {
+          "providerRows": 20,
+          "strictMatchRejects": 20,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        }
+      },
+      "external_http_probes": {
+        "Apple": {
+          "url": "https://music.apple.com/za/album/hello-my-baby/302138028?i=302138066&uo=4",
+          "http": 200,
+          "final_host": "music.apple.com",
+          "curl_exit": 0
+        },
+        "Spotify": {
+          "url": "https://open.spotify.com/search/Ladysmith%20Black%20Mambazo",
+          "http": 200,
+          "final_host": "open.spotify.com",
+          "curl_exit": 0
+        },
+        "YouTube Music": {
+          "url": "https://music.youtube.com/search?q=Ladysmith%20Black%20Mambazo",
+          "http": 200,
+          "final_host": "music.youtube.com",
+          "curl_exit": 0
+        }
+      },
+      "decode_failures": 0,
+      "passed": null
+    },
+    {
+      "group": "南非歌手",
+      "query": "Miriam Makeba",
+      "unique_full": 0,
+      "external": 41,
+      "unique_results": 41,
+      "decoded": 0,
+      "samples": [],
+      "provider_errors": {
+        "OPENVERSE": "HTTP 429"
+      },
+      "diagnostics": {
+        "AUDIUS": {
+          "providerRows": 7,
+          "strictMatchRejects": 7,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "AUDIUS_ALBUMS": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "COMMONS": {
+          "providerRows": 2,
+          "strictMatchRejects": 2,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "OPENVERSE": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "ARCHIVE": {
+          "providerRows": 1,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 2,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 2
+        },
+        "STORE": {
+          "providerRows": 50,
+          "strictMatchRejects": 6,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "CCMIXTER": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        }
+      },
+      "external_http_probes": {
+        "Apple": {
+          "url": "https://music.apple.com/za/album/the-click-song/598979882?i=598980944&uo=4",
+          "http": 200,
+          "final_host": "music.apple.com",
+          "curl_exit": 0
+        },
+        "Spotify": {
+          "url": "https://open.spotify.com/search/Miriam%20Makeba",
+          "http": 200,
+          "final_host": "open.spotify.com",
+          "curl_exit": 0
+        },
+        "YouTube Music": {
+          "url": "https://music.youtube.com/search?q=Miriam%20Makeba",
+          "http": 200,
+          "final_host": "music.youtube.com",
+          "curl_exit": 0
+        }
+      },
+      "decode_failures": 0,
+      "passed": null
+    },
+    {
+      "group": "古典器乐",
+      "query": "Beethoven",
+      "unique_full": 96,
+      "external": 27,
+      "unique_results": 123,
+      "decoded": 0,
+      "samples": [
+        {
+          "title": "PassionⅠ(Beethoven style)",
+          "artist": "Jijikita",
+          "source": "Audius",
+          "http": 0,
+          "first_byte_ms": 7114,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Beethoven - Moonlight Sonata (arr. piano violin viola)",
+          "artist": "Violin Soundscapes",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 7478,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Symphony9-3 Beethoven",
+          "artist": "Jijikita",
+          "source": "Audius",
+          "http": 302,
+          "first_byte_ms": 7161,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Beethoven - Moonlight Sonata",
+          "artist": "Classical",
+          "source": "Audius",
+          "http": 0,
+          "first_byte_ms": 4032,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Moonlight (Beethoven Piano Sonata No. 14 Op. 27 No.2 Part I.)",
+          "artist": "Elay Arson",
+          "source": "Audius",
+          "http": 302,
+          "first_byte_ms": 7053,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Beethoven - Dubstep Trap Remix <reupload>",
+          "artist": "N0N3",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 10835,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        }
+      ],
+      "provider_errors": {
+        "OPENVERSE": "HTTP 429"
+      },
+      "diagnostics": {
+        "AUDIUS": {
+          "providerRows": 40,
+          "strictMatchRejects": 1,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "AUDIUS_ALBUMS": {
+          "providerRows": 22,
+          "strictMatchRejects": 10,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "COMMONS": {
+          "providerRows": 40,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "OPENVERSE": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "ARCHIVE": {
+          "providerRows": 10,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 40,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "STORE": {
+          "providerRows": 50,
+          "strictMatchRejects": 22,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "CCMIXTER": {
+          "providerRows": 11,
+          "strictMatchRejects": 7,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        }
+      },
+      "external_http_probes": {},
+      "decode_failures": 6,
+      "passed": false
+    },
+    {
+      "group": "古典器乐",
+      "query": "Chopin",
+      "unique_full": 63,
+      "external": 39,
+      "unique_results": 102,
+      "decoded": 1,
+      "samples": [
+        {
+          "title": "Chopin - Raindrop Prélude",
+          "artist": "Classical",
+          "source": "Audius",
+          "http": 302,
+          "first_byte_ms": 6978,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Chopin's Dream",
+          "artist": "wilhelm",
+          "source": "Audius",
+          "http": 0,
+          "first_byte_ms": 3809,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Chopin",
+          "artist": " ",
+          "source": "Audius",
+          "http": 206,
+          "first_byte_ms": 7192,
+          "audio_decoded": true,
+          "failure": ""
+        },
+        {
+          "title": "Chopin - Nocturne op.9, No.2",
+          "artist": "Claudia The Violinist",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 9382,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Preludio Opus 28 Número 4 en Mi menor - Chopin",
+          "artist": "Hernán Brignani",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 6845,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Frederic Chopin",
+          "artist": "Hypothalamus",
+          "source": "Audius",
+          "http": 0,
+          "first_byte_ms": 3957,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        }
+      ],
+      "provider_errors": {
+        "OPENVERSE": "HTTP 429"
+      },
+      "diagnostics": {
+        "AUDIUS": {
+          "providerRows": 40,
+          "strictMatchRejects": 26,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "AUDIUS_ALBUMS": {
+          "providerRows": 18,
+          "strictMatchRejects": 16,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "COMMONS": {
+          "providerRows": 40,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "OPENVERSE": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "ARCHIVE": {
+          "providerRows": 10,
+          "strictMatchRejects": 2,
+          "archiveAudioCandidates": 19,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "STORE": {
+          "providerRows": 50,
+          "strictMatchRejects": 11,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "CCMIXTER": {
+          "providerRows": 6,
+          "strictMatchRejects": 2,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        }
+      },
+      "external_http_probes": {},
+      "decode_failures": 5,
+      "passed": false
+    },
+    {
+      "group": "古典器乐",
+      "query": "Johann Sebastian Bach",
+      "unique_full": 59,
+      "external": 0,
+      "unique_results": 59,
+      "decoded": 3,
+      "samples": [
+        {
+          "title": "Johann Sebastian BACH - BWV - 0787 No - 01 3 - Part Sinfonia In C",
+          "artist": "Audiartist",
+          "source": "Audius",
+          "http": 302,
+          "first_byte_ms": 6977,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "JOHN MICHEL CELLO-J S BACH CELLO SUITE 1 in G Allemande",
+          "artist": "John Michel",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 4027,
+          "audio_decoded": true,
+          "failure": ""
+        },
+        {
+          "title": "JOHN MICHEL CELLO-J S BACH CELLO SUITE 1 in G Prelude",
+          "artist": "Johann Sebastian Bach",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 4740,
+          "audio_decoded": true,
+          "failure": ""
+        },
+        {
+          "title": "Johann Sebastian Bach - Sonata in G minor BWV 1001 Presto - Arr for alto saxophone - David Hernando Vitores",
+          "artist": "Johann Sebastian Bach",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 3921,
+          "audio_decoded": true,
+          "failure": ""
+        }
+      ],
+      "provider_errors": {
+        "OPENVERSE": "HTTP 429"
+      },
+      "diagnostics": {
+        "AUDIUS": {
+          "providerRows": 2,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "AUDIUS_ALBUMS": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "COMMONS": {
+          "providerRows": 40,
+          "strictMatchRejects": 9,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "OPENVERSE": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "ARCHIVE": {
+          "providerRows": 10,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 40,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "STORE": {
+          "providerRows": 100,
+          "strictMatchRejects": 100,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "CCMIXTER": {
+          "providerRows": 20,
+          "strictMatchRejects": 18,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        }
+      },
+      "external_http_probes": {},
+      "decode_failures": 1,
+      "passed": true
+    },
+    {
+      "group": "古典器乐",
+      "query": "Mozart",
+      "unique_full": 74,
+      "external": 44,
+      "unique_results": 118,
+      "decoded": 1,
+      "samples": [
+        {
+          "title": "hello mozart.[tuggie]",
+          "artist": "Sunset Voices",
+          "source": "Audius",
+          "http": 302,
+          "first_byte_ms": 6934,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Classical music. Tchaikovsky, Mozart, Vivaldi",
+          "artist": "Best classical acoustic music",
+          "source": "Audius",
+          "http": 0,
+          "first_byte_ms": 3854,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Mozart - Piano concerto No. 24 - Electric guitar/bass version",
+          "artist": "NFBOfficial",
+          "source": "Audius",
+          "http": 206,
+          "first_byte_ms": 7211,
+          "audio_decoded": true,
+          "failure": ""
+        },
+        {
+          "title": "dance with mozart.[tuggie]",
+          "artist": "Sunset Voices",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 9406,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Mozart - Clarinet Concerto in A K  622, II  Adagio (128 kbps)",
+          "artist": "ale ger",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 7002,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Mozart - SYMPHONY No 43 - FREE PARTY",
+          "artist": "DACS Dragon",
+          "source": "Audius",
+          "http": 302,
+          "first_byte_ms": 4786,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        }
+      ],
+      "provider_errors": {
+        "AUDIUS_ALBUMS": "Response exceeds byte limit",
+        "OPENVERSE": "HTTP 429"
+      },
+      "diagnostics": {
+        "AUDIUS": {
+          "providerRows": 40,
+          "strictMatchRejects": 17,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "AUDIUS_ALBUMS": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "COMMONS": {
+          "providerRows": 40,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "OPENVERSE": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "ARCHIVE": {
+          "providerRows": 10,
+          "strictMatchRejects": 3,
+          "archiveAudioCandidates": 43,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "STORE": {
+          "providerRows": 50,
+          "strictMatchRejects": 4,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "CCMIXTER": {
+          "providerRows": 11,
+          "strictMatchRejects": 8,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        }
+      },
+      "external_http_probes": {},
+      "decode_failures": 5,
+      "passed": false
+    },
+    {
+      "group": "古典器乐",
+      "query": "piano",
+      "unique_full": 118,
+      "external": 41,
+      "unique_results": 159,
+      "decoded": 1,
+      "samples": [
+        {
+          "title": "Piano Fala",
+          "artist": "wn6",
+          "source": "Audius",
+          "http": 0,
+          "first_byte_ms": 3818,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Z Piano Medley",
+          "artist": "SNOmad1🦄",
+          "source": "Audius",
+          "http": 206,
+          "first_byte_ms": 7116,
+          "audio_decoded": true,
+          "failure": ""
+        },
+        {
+          "title": "Piano Jam For Studying and Sleeping",
+          "artist": "SNOmad1🦄",
+          "source": "Audius",
+          "http": 0,
+          "first_byte_ms": 2061,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Where Is My Mind Raining (Piano)",
+          "artist": "SNOmad1🦄",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 7032,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Piano cordas B1",
+          "artist": "arcinstalles13",
+          "source": "Audius",
+          "http": 302,
+          "first_byte_ms": 4892,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Piano cordas E1",
+          "artist": "arcinstalles13",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 10846,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        }
+      ],
+      "provider_errors": {
+        "OPENVERSE": "HTTP 429"
+      },
+      "diagnostics": {
+        "AUDIUS": {
+          "providerRows": 40,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "AUDIUS_ALBUMS": {
+          "providerRows": 43,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "COMMONS": {
+          "providerRows": 40,
+          "strictMatchRejects": 7,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "OPENVERSE": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "ARCHIVE": {
+          "providerRows": 10,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 21,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "STORE": {
+          "providerRows": 50,
+          "strictMatchRejects": 7,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "CCMIXTER": {
+          "providerRows": 20,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        }
+      },
+      "external_http_probes": {},
+      "decode_failures": 5,
+      "passed": false
+    },
+    {
+      "group": "英文歌手",
+      "query": "Adele",
+      "unique_full": 0,
+      "external": 43,
+      "unique_results": 43,
+      "decoded": 0,
+      "samples": [],
+      "provider_errors": {
+        "OPENVERSE": "HTTP 429"
+      },
+      "diagnostics": {
+        "AUDIUS": {
+          "providerRows": 40,
+          "strictMatchRejects": 39,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 1
+        },
+        "AUDIUS_ALBUMS": {
+          "providerRows": 9,
+          "strictMatchRejects": 9,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "COMMONS": {
+          "providerRows": 40,
+          "strictMatchRejects": 29,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "OPENVERSE": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "ARCHIVE": {
+          "providerRows": 10,
+          "strictMatchRejects": 11,
+          "archiveAudioCandidates": 11,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "STORE": {
+          "providerRows": 50,
+          "strictMatchRejects": 1,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "CCMIXTER": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        }
+      },
+      "external_http_probes": {
+        "Apple": {
+          "url": "https://music.apple.com/za/album/someone-like-you/403037872?i=403037927&uo=4",
+          "http": 200,
+          "final_host": "music.apple.com",
+          "curl_exit": 0
+        },
+        "Spotify": {
+          "url": "https://open.spotify.com/search/Adele",
+          "http": 200,
+          "final_host": "open.spotify.com",
+          "curl_exit": 0
+        },
+        "YouTube Music": {
+          "url": "https://music.youtube.com/search?q=Adele",
+          "http": 200,
+          "final_host": "music.youtube.com",
+          "curl_exit": 0
+        }
+      },
+      "decode_failures": 0,
+      "passed": null
+    },
+    {
+      "group": "英文歌手",
+      "query": "Ed Sheeran",
+      "unique_full": 0,
+      "external": 35,
+      "unique_results": 35,
+      "decoded": 0,
+      "samples": [],
+      "provider_errors": {
+        "AUDIUS_ALBUMS": "Response exceeds byte limit",
+        "OPENVERSE": "HTTP 429",
+        "CCMIXTER": "HTTP 503"
+      },
+      "diagnostics": {
+        "AUDIUS": {
+          "providerRows": 40,
+          "strictMatchRejects": 39,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 1
+        },
+        "AUDIUS_ALBUMS": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "COMMONS": {
+          "providerRows": 9,
+          "strictMatchRejects": 9,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "OPENVERSE": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "ARCHIVE": {
+          "providerRows": 10,
+          "strictMatchRejects": 7,
+          "archiveAudioCandidates": 10,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 3
+        },
+        "STORE": {
+          "providerRows": 49,
+          "strictMatchRejects": 12,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "CCMIXTER": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        }
+      },
+      "external_http_probes": {
+        "Apple": {
+          "url": "https://music.apple.com/za/album/perfect/1193701079?i=1193701400&uo=4",
+          "http": 200,
+          "final_host": "music.apple.com",
+          "curl_exit": 0
+        },
+        "Spotify": {
+          "url": "https://open.spotify.com/search/Ed%20Sheeran",
+          "http": 200,
+          "final_host": "open.spotify.com",
+          "curl_exit": 0
+        },
+        "YouTube Music": {
+          "url": "https://music.youtube.com/search?q=Ed%20Sheeran",
+          "http": 200,
+          "final_host": "music.youtube.com",
+          "curl_exit": 0
+        }
+      },
+      "decode_failures": 0,
+      "passed": null
+    },
+    {
+      "group": "英文歌手",
+      "query": "Michael Jackson",
+      "unique_full": 0,
+      "external": 35,
+      "unique_results": 35,
+      "decoded": 0,
+      "samples": [],
+      "provider_errors": {
+        "OPENVERSE": "HTTP 429"
+      },
+      "diagnostics": {
+        "AUDIUS": {
+          "providerRows": 40,
+          "strictMatchRejects": 40,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "AUDIUS_ALBUMS": {
+          "providerRows": 17,
+          "strictMatchRejects": 1,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 13
+        },
+        "COMMONS": {
+          "providerRows": 40,
+          "strictMatchRejects": 14,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "OPENVERSE": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "ARCHIVE": {
+          "providerRows": 10,
+          "strictMatchRejects": 17,
+          "archiveAudioCandidates": 34,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 17
+        },
+        "STORE": {
+          "providerRows": 50,
+          "strictMatchRejects": 6,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "CCMIXTER": {
+          "providerRows": 20,
+          "strictMatchRejects": 20,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        }
+      },
+      "external_http_probes": {
+        "Apple": {
+          "url": "https://music.apple.com/za/album/beat-it/269572838?i=269573341&uo=4",
+          "http": 200,
+          "final_host": "music.apple.com",
+          "curl_exit": 0
+        },
+        "Spotify": {
+          "url": "https://open.spotify.com/search/Michael%20Jackson",
+          "http": 200,
+          "final_host": "open.spotify.com",
+          "curl_exit": 0
+        },
+        "YouTube Music": {
+          "url": "https://music.youtube.com/search?q=Michael%20Jackson",
+          "http": 200,
+          "final_host": "music.youtube.com",
+          "curl_exit": 0
+        }
+      },
+      "decode_failures": 0,
+      "passed": null
+    },
+    {
+      "group": "英文歌手",
+      "query": "Taylor Swift",
+      "unique_full": 0,
+      "external": 42,
+      "unique_results": 42,
+      "decoded": 0,
+      "samples": [],
+      "provider_errors": {
+        "OPENVERSE": "HTTP 429"
+      },
+      "diagnostics": {
+        "AUDIUS": {
+          "providerRows": 40,
+          "strictMatchRejects": 40,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "AUDIUS_ALBUMS": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "COMMONS": {
+          "providerRows": 6,
+          "strictMatchRejects": 2,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "OPENVERSE": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "ARCHIVE": {
+          "providerRows": 10,
+          "strictMatchRejects": 15,
+          "archiveAudioCandidates": 29,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 14
+        },
+        "STORE": {
+          "providerRows": 49,
+          "strictMatchRejects": 3,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "CCMIXTER": {
+          "providerRows": 3,
+          "strictMatchRejects": 3,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        }
+      },
+      "external_http_probes": {
+        "Apple": {
+          "url": "https://music.apple.com/za/album/patient-zero/6814997249?i=6814997425&uo=4",
+          "http": 200,
+          "final_host": "music.apple.com",
+          "curl_exit": 0
+        },
+        "Spotify": {
+          "url": "https://open.spotify.com/search/Taylor%20Swift",
+          "http": 200,
+          "final_host": "open.spotify.com",
+          "curl_exit": 0
+        },
+        "YouTube Music": {
+          "url": "https://music.youtube.com/search?q=Taylor%20Swift",
+          "http": 200,
+          "final_host": "music.youtube.com",
+          "curl_exit": 0
+        }
+      },
+      "decode_failures": 0,
+      "passed": null
+    },
+    {
+      "group": "英文歌手",
+      "query": "The Beatles",
+      "unique_full": 0,
+      "external": 34,
+      "unique_results": 34,
+      "decoded": 0,
+      "samples": [],
+      "provider_errors": {
+        "AUDIUS_ALBUMS": "Response exceeds byte limit",
+        "OPENVERSE": "HTTP 429"
+      },
+      "diagnostics": {
+        "AUDIUS": {
+          "providerRows": 40,
+          "strictMatchRejects": 39,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "AUDIUS_ALBUMS": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "COMMONS": {
+          "providerRows": 40,
+          "strictMatchRejects": 32,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "OPENVERSE": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "ARCHIVE": {
+          "providerRows": 10,
+          "strictMatchRejects": 6,
+          "archiveAudioCandidates": 7,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 1
+        },
+        "STORE": {
+          "providerRows": 50,
+          "strictMatchRejects": 1,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "CCMIXTER": {
+          "providerRows": 20,
+          "strictMatchRejects": 20,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        }
+      },
+      "external_http_probes": {
+        "Apple": {
+          "url": "https://music.apple.com/za/album/here-comes-the-sun/1441164426?i=1441164589&uo=4",
+          "http": 200,
+          "final_host": "music.apple.com",
+          "curl_exit": 0
+        },
+        "Spotify": {
+          "url": "https://open.spotify.com/search/The%20Beatles",
+          "http": 200,
+          "final_host": "open.spotify.com",
+          "curl_exit": 0
+        },
+        "YouTube Music": {
+          "url": "https://music.youtube.com/search?q=The%20Beatles",
+          "http": 200,
+          "final_host": "music.youtube.com",
+          "curl_exit": 0
+        }
+      },
+      "decode_failures": 0,
+      "passed": null
+    }
+  ]
+}
