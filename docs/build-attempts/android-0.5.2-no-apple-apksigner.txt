@@ -1,0 +1,18 @@
+8d9234a3311777e1441426a07f6fe61beb11bed35f1dc27be0a1f47dfcfcc995  Global-Music-Android-0.5.2-alpha.apk
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=Global Music Android Release
+Signer #1 certificate SHA-256 digest: 0533d934a3f115f89f238e5819a6f8ca9578888460a7ce8af7ab35f41d0d821e
+Signer #1 certificate SHA-1 digest: 97e36f564c6b0caa99e8b96aad40b2bab000c7e1
+Signer #1 certificate MD5 digest: 0d2e3fdfa33ccb0562b03f7144759eea
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 4096
+Signer #1 public key SHA-256 digest: 72f7b7001a4fb357c86fe9334b0834f84511ccff1beaa3b21875ef0b51d8741a
+Signer #1 public key SHA-1 digest: a9a041aa4238de704e55c9adda645a4238977b53
+Signer #1 public key MD5 digest: 6f64351edb48f3b9448c35894c0b060d

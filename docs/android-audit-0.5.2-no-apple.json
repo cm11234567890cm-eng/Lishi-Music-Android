@@ -1,0 +1,5035 @@
+{
+  "before": [
+    {
+      "group": "中文歌手",
+      "query": "Beyond",
+      "unique_full": 0,
+      "external": 0,
+      "unique_results": 0,
+      "decoded": 0,
+      "samples": [],
+      "provider_errors": {
+        "AUDIUS": "HTTP 429"
+      },
+      "diagnostics": {
+        "AUDIUS": {},
+        "AUDIUS_ALBUMS": {},
+        "COMMONS": {},
+        "OPENVERSE": {},
+        "ARCHIVE": {}
+      },
+      "external_http_probes": {},
+      "decode_failures": 0,
+      "passed": null
+    },
+    {
+      "group": "中文歌手",
+      "query": "刘德华",
+      "unique_full": 0,
+      "external": 0,
+      "unique_results": 0,
+      "decoded": 0,
+      "samples": [],
+      "provider_errors": {
+        "AUDIUS": "HTTP 429"
+      },
+      "diagnostics": {
+        "AUDIUS": {},
+        "AUDIUS_ALBUMS": {},
+        "COMMONS": {},
+        "OPENVERSE": {},
+        "ARCHIVE": {}
+      },
+      "external_http_probes": {},
+      "decode_failures": 0,
+      "passed": null
+    },
+    {
+      "group": "中文歌手",
+      "query": "周杰伦",
+      "unique_full": 0,
+      "external": 0,
+      "unique_results": 0,
+      "decoded": 0,
+      "samples": [],
+      "provider_errors": {
+        "AUDIUS": "HTTP 429"
+      },
+      "diagnostics": {
+        "AUDIUS": {},
+        "AUDIUS_ALBUMS": {},
+        "COMMONS": {},
+        "OPENVERSE": {},
+        "ARCHIVE": {}
+      },
+      "external_http_probes": {},
+      "decode_failures": 0,
+      "passed": null
+    },
+    {
+      "group": "中文歌手",
+      "query": "张学友",
+      "unique_full": 0,
+      "external": 0,
+      "unique_results": 0,
+      "decoded": 0,
+      "samples": [],
+      "provider_errors": {
+        "AUDIUS": "HTTP 429"
+      },
+      "diagnostics": {
+        "AUDIUS": {},
+        "AUDIUS_ALBUMS": {},
+        "COMMONS": {},
+        "OPENVERSE": {},
+        "ARCHIVE": {}
+      },
+      "external_http_probes": {},
+      "decode_failures": 0,
+      "passed": null
+    },
+    {
+      "group": "中文歌手",
+      "query": "邓丽君",
+      "unique_full": 0,
+      "external": 0,
+      "unique_results": 0,
+      "decoded": 0,
+      "samples": [],
+      "provider_errors": {
+        "AUDIUS": "HTTP 429"
+      },
+      "diagnostics": {
+        "AUDIUS": {},
+        "AUDIUS_ALBUMS": {},
+        "COMMONS": {},
+        "OPENVERSE": {},
+        "ARCHIVE": {}
+      },
+      "external_http_probes": {},
+      "decode_failures": 0,
+      "passed": null
+    },
+    {
+      "group": "南非歌手",
+      "query": "Brenda Fassie",
+      "unique_full": 1,
+      "external": 0,
+      "unique_results": 1,
+      "decoded": 0,
+      "samples": [
+        {
+          "title": "4. brenda fassie",
+          "artist": "lindokuhle el",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 8137,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        }
+      ],
+      "provider_errors": {},
+      "diagnostics": {
+        "AUDIUS": {},
+        "AUDIUS_ALBUMS": {},
+        "COMMONS": {},
+        "OPENVERSE": {},
+        "ARCHIVE": {}
+      },
+      "external_http_probes": {},
+      "decode_failures": 1,
+      "passed": null
+    },
+    {
+      "group": "南非歌手",
+      "query": "Busi Mhlongo",
+      "unique_full": 0,
+      "external": 0,
+      "unique_results": 0,
+      "decoded": 0,
+      "samples": [],
+      "provider_errors": {},
+      "diagnostics": {
+        "AUDIUS": {},
+        "AUDIUS_ALBUMS": {},
+        "COMMONS": {},
+        "OPENVERSE": {},
+        "ARCHIVE": {}
+      },
+      "external_http_probes": {},
+      "decode_failures": 0,
+      "passed": null
+    },
+    {
+      "group": "南非歌手",
+      "query": "Hugh Masekela",
+      "unique_full": 1,
+      "external": 0,
+      "unique_results": 1,
+      "decoded": 0,
+      "samples": [
+        {
+          "title": "Hugh Masekela - Don't Go loose it  (Lyfoos Rmx)",
+          "artist": "Lyfoos",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 8139,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        }
+      ],
+      "provider_errors": {},
+      "diagnostics": {
+        "AUDIUS": {},
+        "AUDIUS_ALBUMS": {},
+        "COMMONS": {},
+        "OPENVERSE": {},
+        "ARCHIVE": {}
+      },
+      "external_http_probes": {},
+      "decode_failures": 1,
+      "passed": null
+    },
+    {
+      "group": "南非歌手",
+      "query": "Ladysmith Black Mambazo",
+      "unique_full": 2,
+      "external": 0,
+      "unique_results": 2,
+      "decoded": 1,
+      "samples": [
+        {
+          "title": "Rainforest ft. Ladysmith Black Mambazo",
+          "artist": "Sainte Barbe",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 8158,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Ladysmith Black Mambazo Does Not Run From Aliens",
+          "artist": "Paul Beaton",
+          "source": "Openverse",
+          "http": 206,
+          "first_byte_ms": 4810,
+          "audio_decoded": true,
+          "failure": ""
+        }
+      ],
+      "provider_errors": {},
+      "diagnostics": {
+        "AUDIUS": {},
+        "AUDIUS_ALBUMS": {},
+        "COMMONS": {},
+        "OPENVERSE": {},
+        "ARCHIVE": {}
+      },
+      "external_http_probes": {},
+      "decode_failures": 1,
+      "passed": null
+    },
+    {
+      "group": "南非歌手",
+      "query": "Miriam Makeba",
+      "unique_full": 3,
+      "external": 0,
+      "unique_results": 3,
+      "decoded": 1,
+      "samples": [
+        {
+          "title": "[AFRICAN TRIBUTE]: Miriam Makeba - Liwa Wechi (Jan Larz Remix) ",
+          "artist": "Jan Larz",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 8138,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Miriam Makeba - Pata Pata (Ric de Large Remix)",
+          "artist": "Ric de Large",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 8308,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Zenzile Miriam Makeba name",
+          "artist": "Bobbyshabangu (talk) 19:20, 20 September 2024 (UTC)",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 6061,
+          "audio_decoded": true,
+          "failure": ""
+        }
+      ],
+      "provider_errors": {},
+      "diagnostics": {
+        "AUDIUS": {},
+        "AUDIUS_ALBUMS": {},
+        "COMMONS": {},
+        "OPENVERSE": {},
+        "ARCHIVE": {}
+      },
+      "external_http_probes": {},
+      "decode_failures": 2,
+      "passed": null
+    },
+    {
+      "group": "古典器乐",
+      "query": "Beethoven",
+      "unique_full": 29,
+      "external": 0,
+      "unique_results": 29,
+      "decoded": 3,
+      "samples": [
+        {
+          "title": "Beethoven Prometheus Creatures Op. 43 No. 14 - Solo della signora Cassentini",
+          "artist": "Ludwig van Beethoven",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 7130,
+          "audio_decoded": true,
+          "failure": ""
+        },
+        {
+          "title": "De-Ludwig van Beethoven (2 Varianten)",
+          "artist": "Mravinszky",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 7070,
+          "audio_decoded": true,
+          "failure": ""
+        },
+        {
+          "title": "Hy-Լյուդվիգ վան Բեթհովեն (Ludwig van Beethoven)",
+          "artist": "Speaker: Arusik Grigoryan / Արուսիկ Գրիգորյան\n\nAuthors of the article",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 6786,
+          "audio_decoded": true,
+          "failure": ""
+        }
+      ],
+      "provider_errors": {
+        "AUDIUS": "HTTP 429",
+        "AUDIUS_ALBUMS": "HTTP 429"
+      },
+      "diagnostics": {
+        "AUDIUS": {},
+        "AUDIUS_ALBUMS": {},
+        "COMMONS": {},
+        "OPENVERSE": {},
+        "ARCHIVE": {}
+      },
+      "external_http_probes": {},
+      "decode_failures": 0,
+      "passed": true
+    },
+    {
+      "group": "古典器乐",
+      "query": "Chopin",
+      "unique_full": 27,
+      "external": 0,
+      "unique_results": 27,
+      "decoded": 3,
+      "samples": [
+        {
+          "title": "Muriel-Nguyen-Xuan-Chopin-valse-opus64-1",
+          "artist": "Frédéric Chopin",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 7079,
+          "audio_decoded": true,
+          "failure": ""
+        },
+        {
+          "title": "Chopin Black-keys Flat G Etude (Exercise), player JMC, Han",
+          "artist": "Jason M. C., Han",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 7038,
+          "audio_decoded": true,
+          "failure": ""
+        },
+        {
+          "title": "Chopin - Scherzo in C-sharp (Piano Performance by eldüendesüarez)",
+          "artist": "Chopin",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 6700,
+          "audio_decoded": true,
+          "failure": ""
+        }
+      ],
+      "provider_errors": {
+        "AUDIUS": "HTTP 429",
+        "AUDIUS_ALBUMS": "HTTP 429"
+      },
+      "diagnostics": {
+        "AUDIUS": {},
+        "AUDIUS_ALBUMS": {},
+        "COMMONS": {},
+        "OPENVERSE": {},
+        "ARCHIVE": {}
+      },
+      "external_http_probes": {},
+      "decode_failures": 0,
+      "passed": true
+    },
+    {
+      "group": "古典器乐",
+      "query": "Johann Sebastian Bach",
+      "unique_full": 41,
+      "external": 0,
+      "unique_results": 41,
+      "decoded": 3,
+      "samples": [
+        {
+          "title": "Johann Sebastian BACH - BWV - 0787 No - 01 3 - Part Sinfonia In C",
+          "artist": "Audiartist",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 8137,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "JOHN MICHEL CELLO-J S BACH CELLO SUITE 1 in G Prelude",
+          "artist": "Johann Sebastian Bach",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 3233,
+          "audio_decoded": true,
+          "failure": ""
+        },
+        {
+          "title": "Johann Sebastian Bach - Sonata in G minor BWV 1001 Presto - Arr for alto saxophone - David Hernando Vitores",
+          "artist": "Johann Sebastian Bach",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 6872,
+          "audio_decoded": true,
+          "failure": ""
+        },
+        {
+          "title": "De-Johann Sebastian Bach",
+          "artist": "Jeuwre",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 6919,
+          "audio_decoded": true,
+          "failure": ""
+        }
+      ],
+      "provider_errors": {},
+      "diagnostics": {
+        "AUDIUS": {},
+        "AUDIUS_ALBUMS": {},
+        "COMMONS": {},
+        "OPENVERSE": {},
+        "ARCHIVE": {}
+      },
+      "external_http_probes": {},
+      "decode_failures": 1,
+      "passed": true
+    },
+    {
+      "group": "古典器乐",
+      "query": "Mozart",
+      "unique_full": 27,
+      "external": 0,
+      "unique_results": 27,
+      "decoded": 3,
+      "samples": [
+        {
+          "title": "Mozart - Eine kleine Nachtmusik - 1. Allegro",
+          "artist": "Wolfgang Amadeus Mozart",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 7043,
+          "audio_decoded": true,
+          "failure": ""
+        },
+        {
+          "title": "Turkey March for Mozart and Memory JMC, Han",
+          "artist": "Wolfgang Amadeus Mozart",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 7069,
+          "audio_decoded": true,
+          "failure": ""
+        },
+        {
+          "title": "Wolfgang Amadeus Mozart - Serenade K.375 - 3. Adagio",
+          "artist": "Wolfgang Amadeus Mozart",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 6732,
+          "audio_decoded": true,
+          "failure": ""
+        }
+      ],
+      "provider_errors": {
+        "AUDIUS": "HTTP 429",
+        "AUDIUS_ALBUMS": "响应过大"
+      },
+      "diagnostics": {
+        "AUDIUS": {},
+        "AUDIUS_ALBUMS": {},
+        "COMMONS": {},
+        "OPENVERSE": {},
+        "ARCHIVE": {}
+      },
+      "external_http_probes": {},
+      "decode_failures": 0,
+      "passed": true
+    },
+    {
+      "group": "古典器乐",
+      "query": "piano",
+      "unique_full": 34,
+      "external": 0,
+      "unique_results": 34,
+      "decoded": 3,
+      "samples": [
+        {
+          "title": "Outing- Chinese kids' Piano Song - Junjun's edition (selected from real piano lesson)",
+          "artist": "Jason M. C., Han",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 3347,
+          "audio_decoded": true,
+          "failure": ""
+        },
+        {
+          "title": "Cole Porter’s “I Love You” - JMC, Han's Piano Edition",
+          "artist": "Jason M. C., Han",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 6676,
+          "audio_decoded": true,
+          "failure": ""
+        },
+        {
+          "title": "Blue Danube (Exercise and variations-collections in piano) JMC, Han",
+          "artist": "Jason M. C., Han",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 6855,
+          "audio_decoded": true,
+          "failure": ""
+        }
+      ],
+      "provider_errors": {
+        "AUDIUS": "HTTP 429",
+        "AUDIUS_ALBUMS": "HTTP 429"
+      },
+      "diagnostics": {
+        "AUDIUS": {},
+        "AUDIUS_ALBUMS": {},
+        "COMMONS": {},
+        "OPENVERSE": {},
+        "ARCHIVE": {}
+      },
+      "external_http_probes": {},
+      "decode_failures": 0,
+      "passed": true
+    },
+    {
+      "group": "英文歌手",
+      "query": "Adele",
+      "unique_full": 16,
+      "external": 0,
+      "unique_results": 16,
+      "decoded": 3,
+      "samples": [
+        {
+          "title": "Nl-adele",
+          "artist": "Marcel Coenders",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 3355,
+          "audio_decoded": true,
+          "failure": ""
+        },
+        {
+          "title": "De-Adele",
+          "artist": "Jeuwre",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 6871,
+          "audio_decoded": true,
+          "failure": ""
+        },
+        {
+          "title": "Adele-tulli-by-camelia-boban-2024",
+          "artist": "Kaethe17",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 6938,
+          "audio_decoded": true,
+          "failure": ""
+        }
+      ],
+      "provider_errors": {
+        "AUDIUS": "Read timed out",
+        "AUDIUS_ALBUMS": "HTTP 429"
+      },
+      "diagnostics": {
+        "AUDIUS": {},
+        "AUDIUS_ALBUMS": {},
+        "COMMONS": {},
+        "OPENVERSE": {},
+        "ARCHIVE": {}
+      },
+      "external_http_probes": {},
+      "decode_failures": 0,
+      "passed": null
+    },
+    {
+      "group": "英文歌手",
+      "query": "Ed Sheeran",
+      "unique_full": 2,
+      "external": 0,
+      "unique_results": 2,
+      "decoded": 2,
+      "samples": [
+        {
+          "title": "Forvo.com Pronunciation of Ed Sheeran",
+          "artist": "Pronunciation by dorabora (Female from United Kingdom)",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 4704,
+          "audio_decoded": true,
+          "failure": ""
+        },
+        {
+          "title": "Ed Sheeran – Shivers sample",
+          "artist": "Warner Music New Zealand",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 6915,
+          "audio_decoded": true,
+          "failure": ""
+        }
+      ],
+      "provider_errors": {
+        "AUDIUS": "HTTP 429",
+        "AUDIUS_ALBUMS": "Read timed out"
+      },
+      "diagnostics": {
+        "AUDIUS": {},
+        "AUDIUS_ALBUMS": {},
+        "COMMONS": {},
+        "OPENVERSE": {},
+        "ARCHIVE": {}
+      },
+      "external_http_probes": {},
+      "decode_failures": 0,
+      "passed": null
+    },
+    {
+      "group": "英文歌手",
+      "query": "Michael Jackson",
+      "unique_full": 20,
+      "external": 0,
+      "unique_results": 20,
+      "decoded": 3,
+      "samples": [
+        {
+          "title": "Hy-Մայքլ Ջեքսոն (Michael Jackson)",
+          "artist": "Speaker: Hayk Petrosyan\n\nAuthors of the article",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 6946,
+          "audio_decoded": true,
+          "failure": ""
+        },
+        {
+          "title": "EN-UK Michael Jackson film This Is It to be premiered in at least 15 world cities simultaneously",
+          "artist": "Speaker: Matthew_Gall\n\nAuthors of the article",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 3375,
+          "audio_decoded": true,
+          "failure": ""
+        },
+        {
+          "title": "En-Michael Jackson-article",
+          "artist": "Speaker: TeragR\n\nAuthors of the article",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 4565,
+          "audio_decoded": true,
+          "failure": ""
+        }
+      ],
+      "provider_errors": {
+        "AUDIUS": "HTTP 429",
+        "AUDIUS_ALBUMS": "HTTP 429"
+      },
+      "diagnostics": {
+        "AUDIUS": {},
+        "AUDIUS_ALBUMS": {},
+        "COMMONS": {},
+        "OPENVERSE": {},
+        "ARCHIVE": {}
+      },
+      "external_http_probes": {},
+      "decode_failures": 0,
+      "passed": null
+    },
+    {
+      "group": "英文歌手",
+      "query": "Taylor Swift",
+      "unique_full": 6,
+      "external": 0,
+      "unique_results": 6,
+      "decoded": 2,
+      "samples": [
+        {
+          "title": "Spoken Wikipedia recording for Love Story (Taylor Swift song)",
+          "artist": "Nick Marinovich",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 6957,
+          "audio_decoded": true,
+          "failure": ""
+        },
+        {
+          "title": "Taylor Swift",
+          "artist": "DJ Marco el Bulo",
+          "source": "Openverse",
+          "http": 206,
+          "first_byte_ms": 7497,
+          "audio_decoded": true,
+          "failure": ""
+        },
+        {
+          "title": "Ultratechnical - Tribute to taylor swift 01. Country girl",
+          "artist": "Ultratechnical",
+          "source": "Internet Archive",
+          "http": 302,
+          "first_byte_ms": 6735,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Ultratechnical - Tribute to taylor swift 02. Playing country music",
+          "artist": "Ultratechnical",
+          "source": "Internet Archive",
+          "http": 206,
+          "first_byte_ms": 10976,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Ultratechnical - Tribute to taylor swift 03. We love Taylor",
+          "artist": "Ultratechnical",
+          "source": "Internet Archive",
+          "http": 302,
+          "first_byte_ms": 7060,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Ultratechnical - Tribute to taylor swift 04. More Taylor in this world",
+          "artist": "Ultratechnical",
+          "source": "Internet Archive",
+          "http": 206,
+          "first_byte_ms": 10977,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        }
+      ],
+      "provider_errors": {
+        "AUDIUS": "HTTP 429"
+      },
+      "diagnostics": {
+        "AUDIUS": {},
+        "AUDIUS_ALBUMS": {},
+        "COMMONS": {},
+        "OPENVERSE": {},
+        "ARCHIVE": {}
+      },
+      "external_http_probes": {},
+      "decode_failures": 4,
+      "passed": null
+    },
+    {
+      "group": "英文歌手",
+      "query": "The Beatles",
+      "unique_full": 12,
+      "external": 0,
+      "unique_results": 12,
+      "decoded": 3,
+      "samples": [
+        {
+          "title": "Ru-The beatles (intro)",
+          "artist": "Speaker: Andrew Krizhanovsky and Tatiana Stepkina, incorporating:\n\nLJ SEB - En compagnie des poissons / 01 - Rencontre de cetacees (by-sa 3.0, en:Jamendo)\nAuthors of the article",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 6928,
+          "audio_decoded": true,
+          "failure": ""
+        },
+        {
+          "title": "De-The Beatles pt1-article",
+          "artist": "Speaker: Havelbaude\n\nAuthors of the article",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 3426,
+          "audio_decoded": true,
+          "failure": ""
+        },
+        {
+          "title": "De-The Beatles pt3-article",
+          "artist": "Speaker: Havelbaude\n\nAuthors of the article",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 4704,
+          "audio_decoded": true,
+          "failure": ""
+        }
+      ],
+      "provider_errors": {
+        "AUDIUS": "HTTP 429",
+        "AUDIUS_ALBUMS": "响应过大"
+      },
+      "diagnostics": {
+        "AUDIUS": {},
+        "AUDIUS_ALBUMS": {},
+        "COMMONS": {},
+        "OPENVERSE": {},
+        "ARCHIVE": {}
+      },
+      "external_http_probes": {},
+      "decode_failures": 0,
+      "passed": null
+    }
+  ],
+  "after": [
+    {
+      "group": "中文歌手",
+      "query": "Beyond",
+      "unique_full": 0,
+      "external": 0,
+      "unique_results": 0,
+      "decoded": 0,
+      "samples": [],
+      "provider_errors": {},
+      "diagnostics": {
+        "AUDIUS": {
+          "providerRows": 40,
+          "strictMatchRejects": 39,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "AUDIUS_ALBUMS": {
+          "providerRows": 19,
+          "strictMatchRejects": 18,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "COMMONS": {
+          "providerRows": 40,
+          "strictMatchRejects": 27,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "OPENVERSE": {
+          "providerRows": 20,
+          "strictMatchRejects": 20,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "ARCHIVE": {
+          "providerRows": 10,
+          "strictMatchRejects": 37,
+          "archiveAudioCandidates": 37,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "CCMIXTER": {
+          "providerRows": 20,
+          "strictMatchRejects": 20,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        }
+      },
+      "external_http_probes": {
+        "Spotify": {
+          "url": "https://open.spotify.com/search/Beyond",
+          "http": 200,
+          "final_host": "open.spotify.com",
+          "curl_exit": 0
+        },
+        "YouTube Music": {
+          "url": "https://music.youtube.com/search?q=Beyond",
+          "http": 200,
+          "final_host": "music.youtube.com",
+          "curl_exit": 0
+        }
+      },
+      "decode_failures": 0,
+      "passed": null
+    },
+    {
+      "group": "中文歌手",
+      "query": "刘德华",
+      "unique_full": 0,
+      "external": 0,
+      "unique_results": 0,
+      "decoded": 0,
+      "samples": [],
+      "provider_errors": {},
+      "diagnostics": {
+        "AUDIUS": {
+          "providerRows": 40,
+          "strictMatchRejects": 40,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "AUDIUS_ALBUMS": {
+          "providerRows": 1,
+          "strictMatchRejects": 1,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "COMMONS": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "OPENVERSE": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "ARCHIVE": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "CCMIXTER": {
+          "providerRows": 20,
+          "strictMatchRejects": 19,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        }
+      },
+      "external_http_probes": {
+        "Spotify": {
+          "url": "https://open.spotify.com/search/%E5%88%98%E5%BE%B7%E5%8D%8E",
+          "http": 200,
+          "final_host": "open.spotify.com",
+          "curl_exit": 0
+        },
+        "YouTube Music": {
+          "url": "https://music.youtube.com/search?q=%E5%88%98%E5%BE%B7%E5%8D%8E",
+          "http": 200,
+          "final_host": "music.youtube.com",
+          "curl_exit": 0
+        }
+      },
+      "decode_failures": 0,
+      "passed": null
+    },
+    {
+      "group": "中文歌手",
+      "query": "周杰伦",
+      "unique_full": 0,
+      "external": 0,
+      "unique_results": 0,
+      "decoded": 0,
+      "samples": [],
+      "provider_errors": {},
+      "diagnostics": {
+        "AUDIUS": {
+          "providerRows": 17,
+          "strictMatchRejects": 17,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "AUDIUS_ALBUMS": {
+          "providerRows": 12,
+          "strictMatchRejects": 12,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "COMMONS": {
+          "providerRows": 2,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "OPENVERSE": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "ARCHIVE": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "CCMIXTER": {
+          "providerRows": 20,
+          "strictMatchRejects": 20,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        }
+      },
+      "external_http_probes": {
+        "Spotify": {
+          "url": "https://open.spotify.com/search/%E5%91%A8%E6%9D%B0%E4%BC%A6",
+          "http": 200,
+          "final_host": "open.spotify.com",
+          "curl_exit": 0
+        },
+        "YouTube Music": {
+          "url": "https://music.youtube.com/search?q=%E5%91%A8%E6%9D%B0%E4%BC%A6",
+          "http": 200,
+          "final_host": "music.youtube.com",
+          "curl_exit": 0
+        }
+      },
+      "decode_failures": 0,
+      "passed": null
+    },
+    {
+      "group": "中文歌手",
+      "query": "张学友",
+      "unique_full": 0,
+      "external": 0,
+      "unique_results": 0,
+      "decoded": 0,
+      "samples": [],
+      "provider_errors": {},
+      "diagnostics": {
+        "AUDIUS": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "AUDIUS_ALBUMS": {
+          "providerRows": 3,
+          "strictMatchRejects": 3,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "COMMONS": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "OPENVERSE": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "ARCHIVE": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "CCMIXTER": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        }
+      },
+      "external_http_probes": {
+        "Spotify": {
+          "url": "https://open.spotify.com/search/%E5%BC%A0%E5%AD%A6%E5%8F%8B",
+          "http": 200,
+          "final_host": "open.spotify.com",
+          "curl_exit": 0
+        },
+        "YouTube Music": {
+          "url": "https://music.youtube.com/search?q=%E5%BC%A0%E5%AD%A6%E5%8F%8B",
+          "http": 200,
+          "final_host": "music.youtube.com",
+          "curl_exit": 0
+        }
+      },
+      "decode_failures": 0,
+      "passed": null
+    },
+    {
+      "group": "中文歌手",
+      "query": "邓丽君",
+      "unique_full": 0,
+      "external": 0,
+      "unique_results": 0,
+      "decoded": 0,
+      "samples": [],
+      "provider_errors": {},
+      "diagnostics": {
+        "AUDIUS": {
+          "providerRows": 6,
+          "strictMatchRejects": 6,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "AUDIUS_ALBUMS": {
+          "providerRows": 3,
+          "strictMatchRejects": 3,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "COMMONS": {
+          "providerRows": 2,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "OPENVERSE": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "ARCHIVE": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "CCMIXTER": {
+          "providerRows": 2,
+          "strictMatchRejects": 1,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        }
+      },
+      "external_http_probes": {
+        "Spotify": {
+          "url": "https://open.spotify.com/search/%E9%82%93%E4%B8%BD%E5%90%9B",
+          "http": 200,
+          "final_host": "open.spotify.com",
+          "curl_exit": 0
+        },
+        "YouTube Music": {
+          "url": "https://music.youtube.com/search?q=%E9%82%93%E4%B8%BD%E5%90%9B",
+          "http": 200,
+          "final_host": "music.youtube.com",
+          "curl_exit": 0
+        }
+      },
+      "decode_failures": 0,
+      "passed": null
+    },
+    {
+      "group": "南非歌手",
+      "query": "Brenda Fassie",
+      "unique_full": 0,
+      "external": 0,
+      "unique_results": 0,
+      "decoded": 0,
+      "samples": [],
+      "provider_errors": {},
+      "diagnostics": {
+        "AUDIUS": {
+          "providerRows": 6,
+          "strictMatchRejects": 6,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "AUDIUS_ALBUMS": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "COMMONS": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "OPENVERSE": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "ARCHIVE": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "CCMIXTER": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        }
+      },
+      "external_http_probes": {
+        "Spotify": {
+          "url": "https://open.spotify.com/search/Brenda%20Fassie",
+          "http": 200,
+          "final_host": "open.spotify.com",
+          "curl_exit": 0
+        },
+        "YouTube Music": {
+          "url": "https://music.youtube.com/search?q=Brenda%20Fassie",
+          "http": 200,
+          "final_host": "music.youtube.com",
+          "curl_exit": 0
+        }
+      },
+      "decode_failures": 0,
+      "passed": null
+    },
+    {
+      "group": "南非歌手",
+      "query": "Busi Mhlongo",
+      "unique_full": 0,
+      "external": 0,
+      "unique_results": 0,
+      "decoded": 0,
+      "samples": [],
+      "provider_errors": {},
+      "diagnostics": {
+        "AUDIUS": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "AUDIUS_ALBUMS": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "COMMONS": {
+          "providerRows": 1,
+          "strictMatchRejects": 1,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "OPENVERSE": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "ARCHIVE": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "CCMIXTER": {
+          "providerRows": 20,
+          "strictMatchRejects": 16,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        }
+      },
+      "external_http_probes": {
+        "Spotify": {
+          "url": "https://open.spotify.com/search/Busi%20Mhlongo",
+          "http": 200,
+          "final_host": "open.spotify.com",
+          "curl_exit": 0
+        },
+        "YouTube Music": {
+          "url": "https://music.youtube.com/search?q=Busi%20Mhlongo",
+          "http": 200,
+          "final_host": "music.youtube.com",
+          "curl_exit": 0
+        }
+      },
+      "decode_failures": 0,
+      "passed": null
+    },
+    {
+      "group": "南非歌手",
+      "query": "Hugh Masekela",
+      "unique_full": 0,
+      "external": 0,
+      "unique_results": 0,
+      "decoded": 0,
+      "samples": [],
+      "provider_errors": {},
+      "diagnostics": {
+        "AUDIUS": {
+          "providerRows": 1,
+          "strictMatchRejects": 1,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "AUDIUS_ALBUMS": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "COMMONS": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "OPENVERSE": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "ARCHIVE": {
+          "providerRows": 1,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "CCMIXTER": {
+          "providerRows": 3,
+          "strictMatchRejects": 3,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        }
+      },
+      "external_http_probes": {
+        "Spotify": {
+          "url": "https://open.spotify.com/search/Hugh%20Masekela",
+          "http": 200,
+          "final_host": "open.spotify.com",
+          "curl_exit": 0
+        },
+        "YouTube Music": {
+          "url": "https://music.youtube.com/search?q=Hugh%20Masekela",
+          "http": 200,
+          "final_host": "music.youtube.com",
+          "curl_exit": 0
+        }
+      },
+      "decode_failures": 0,
+      "passed": null
+    },
+    {
+      "group": "南非歌手",
+      "query": "Ladysmith Black Mambazo",
+      "unique_full": 0,
+      "external": 0,
+      "unique_results": 0,
+      "decoded": 0,
+      "samples": [],
+      "provider_errors": {},
+      "diagnostics": {
+        "AUDIUS": {
+          "providerRows": 1,
+          "strictMatchRejects": 1,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "AUDIUS_ALBUMS": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "COMMONS": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "OPENVERSE": {
+          "providerRows": 1,
+          "strictMatchRejects": 1,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "ARCHIVE": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "CCMIXTER": {
+          "providerRows": 20,
+          "strictMatchRejects": 20,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        }
+      },
+      "external_http_probes": {
+        "Spotify": {
+          "url": "https://open.spotify.com/search/Ladysmith%20Black%20Mambazo",
+          "http": 200,
+          "final_host": "open.spotify.com",
+          "curl_exit": 0
+        },
+        "YouTube Music": {
+          "url": "https://music.youtube.com/search?q=Ladysmith%20Black%20Mambazo",
+          "http": 200,
+          "final_host": "music.youtube.com",
+          "curl_exit": 0
+        }
+      },
+      "decode_failures": 0,
+      "passed": null
+    },
+    {
+      "group": "南非歌手",
+      "query": "Miriam Makeba",
+      "unique_full": 0,
+      "external": 0,
+      "unique_results": 0,
+      "decoded": 0,
+      "samples": [],
+      "provider_errors": {
+        "AUDIUS_ALBUMS": "HTTP 429"
+      },
+      "diagnostics": {
+        "AUDIUS": {
+          "providerRows": 7,
+          "strictMatchRejects": 7,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "AUDIUS_ALBUMS": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "COMMONS": {
+          "providerRows": 2,
+          "strictMatchRejects": 2,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "OPENVERSE": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "ARCHIVE": {
+          "providerRows": 1,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 2,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 2
+        },
+        "CCMIXTER": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        }
+      },
+      "external_http_probes": {
+        "Spotify": {
+          "url": "https://open.spotify.com/search/Miriam%20Makeba",
+          "http": 200,
+          "final_host": "open.spotify.com",
+          "curl_exit": 0
+        },
+        "YouTube Music": {
+          "url": "https://music.youtube.com/search?q=Miriam%20Makeba",
+          "http": 200,
+          "final_host": "music.youtube.com",
+          "curl_exit": 0
+        }
+      },
+      "decode_failures": 0,
+      "passed": null
+    },
+    {
+      "group": "古典器乐",
+      "query": "Beethoven",
+      "unique_full": 53,
+      "external": 0,
+      "unique_results": 53,
+      "decoded": 3,
+      "samples": [
+        {
+          "title": "Beethoven Prometheus Creatures Op. 43 No. 14 - Solo della signora Cassentini",
+          "artist": "Ludwig van Beethoven",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 7130,
+          "audio_decoded": true,
+          "failure": ""
+        },
+        {
+          "title": "De-Ludwig van Beethoven (2 Varianten)",
+          "artist": "Mravinszky",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 7070,
+          "audio_decoded": true,
+          "failure": ""
+        },
+        {
+          "title": "Hy-Լյուդվիգ վան Բեթհովեն (Ludwig van Beethoven)",
+          "artist": "Speaker: Arusik Grigoryan / Արուսիկ Գրիգորյան\n\nAuthors of the article",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 6786,
+          "audio_decoded": true,
+          "failure": ""
+        }
+      ],
+      "provider_errors": {
+        "AUDIUS": "HTTP 429",
+        "AUDIUS_ALBUMS": "HTTP 429"
+      },
+      "diagnostics": {
+        "AUDIUS": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "AUDIUS_ALBUMS": {
+          "providerRows": 13,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "COMMONS": {
+          "providerRows": 40,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "OPENVERSE": {
+          "providerRows": 20,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "ARCHIVE": {
+          "providerRows": 10,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 13,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "CCMIXTER": {
+          "providerRows": 11,
+          "strictMatchRejects": 7,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        }
+      },
+      "external_http_probes": {},
+      "decode_failures": 0,
+      "passed": true
+    },
+    {
+      "group": "古典器乐",
+      "query": "Chopin",
+      "unique_full": 79,
+      "external": 0,
+      "unique_results": 79,
+      "decoded": 0,
+      "samples": [
+        {
+          "title": "Chopin - Raindrop Prélude",
+          "artist": "Classical",
+          "source": "Audius",
+          "http": 302,
+          "first_byte_ms": 7286,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Chopin's Dream",
+          "artist": "wilhelm",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 10811,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Chopin",
+          "artist": " ",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 9164,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Chopin - Nocturne op.9, No.2",
+          "artist": "Claudia The Violinist",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 6759,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Preludio Opus 28 Número 4 en Mi menor - Chopin",
+          "artist": "Hernán Brignani",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 9510,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Frederic Chopin",
+          "artist": "Hypothalamus",
+          "source": "Audius",
+          "http": 302,
+          "first_byte_ms": 5935,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        }
+      ],
+      "provider_errors": {
+        "AUDIUS_ALBUMS": "HTTP 429"
+      },
+      "diagnostics": {
+        "AUDIUS": {
+          "providerRows": 40,
+          "strictMatchRejects": 26,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "AUDIUS_ALBUMS": {
+          "providerRows": 17,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "COMMONS": {
+          "providerRows": 40,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "OPENVERSE": {
+          "providerRows": 20,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "ARCHIVE": {
+          "providerRows": 10,
+          "strictMatchRejects": 3,
+          "archiveAudioCandidates": 15,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "CCMIXTER": {
+          "providerRows": 6,
+          "strictMatchRejects": 2,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        }
+      },
+      "external_http_probes": {},
+      "decode_failures": 6,
+      "passed": false
+    },
+    {
+      "group": "古典器乐",
+      "query": "Johann Sebastian Bach",
+      "unique_full": 66,
+      "external": 0,
+      "unique_results": 66,
+      "decoded": 3,
+      "samples": [
+        {
+          "title": "Johann Sebastian BACH - BWV - 0787 No - 01 3 - Part Sinfonia In C",
+          "artist": "Audiartist",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 8137,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "JOHN MICHEL CELLO-J S BACH CELLO SUITE 1 in G Allemande",
+          "artist": "John Michel",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 3712,
+          "audio_decoded": true,
+          "failure": ""
+        },
+        {
+          "title": "JOHN MICHEL CELLO-J S BACH CELLO SUITE 1 in G Prelude",
+          "artist": "Johann Sebastian Bach",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 3233,
+          "audio_decoded": true,
+          "failure": ""
+        },
+        {
+          "title": "Johann Sebastian Bach - Sonata in G minor BWV 1001 Presto - Arr for alto saxophone - David Hernando Vitores",
+          "artist": "Johann Sebastian Bach",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 6872,
+          "audio_decoded": true,
+          "failure": ""
+        }
+      ],
+      "provider_errors": {},
+      "diagnostics": {
+        "AUDIUS": {
+          "providerRows": 2,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "AUDIUS_ALBUMS": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "COMMONS": {
+          "providerRows": 40,
+          "strictMatchRejects": 9,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "OPENVERSE": {
+          "providerRows": 20,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "ARCHIVE": {
+          "providerRows": 10,
+          "strictMatchRejects": 7,
+          "archiveAudioCandidates": 39,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "CCMIXTER": {
+          "providerRows": 20,
+          "strictMatchRejects": 18,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        }
+      },
+      "external_http_probes": {},
+      "decode_failures": 1,
+      "passed": true
+    },
+    {
+      "group": "古典器乐",
+      "query": "Mozart",
+      "unique_full": 55,
+      "external": 0,
+      "unique_results": 55,
+      "decoded": 3,
+      "samples": [
+        {
+          "title": "Mozart - Eine kleine Nachtmusik - 1. Allegro",
+          "artist": "Wolfgang Amadeus Mozart",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 7043,
+          "audio_decoded": true,
+          "failure": ""
+        },
+        {
+          "title": "Turkey March for Mozart and Memory JMC, Han",
+          "artist": "Wolfgang Amadeus Mozart",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 7069,
+          "audio_decoded": true,
+          "failure": ""
+        },
+        {
+          "title": "Wolfgang Amadeus Mozart - Serenade K.375 - 3. Adagio",
+          "artist": "Wolfgang Amadeus Mozart",
+          "source": "Wikimedia Commons",
+          "http": 206,
+          "first_byte_ms": 6732,
+          "audio_decoded": true,
+          "failure": ""
+        }
+      ],
+      "provider_errors": {
+        "AUDIUS": "Read timed out",
+        "AUDIUS_ALBUMS": "Read timed out"
+      },
+      "diagnostics": {
+        "AUDIUS": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "AUDIUS_ALBUMS": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "COMMONS": {
+          "providerRows": 40,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "OPENVERSE": {
+          "providerRows": 20,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "ARCHIVE": {
+          "providerRows": 10,
+          "strictMatchRejects": 1,
+          "archiveAudioCandidates": 8,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "CCMIXTER": {
+          "providerRows": 11,
+          "strictMatchRejects": 8,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        }
+      },
+      "external_http_probes": {},
+      "decode_failures": 0,
+      "passed": true
+    },
+    {
+      "group": "古典器乐",
+      "query": "piano",
+      "unique_full": 123,
+      "external": 0,
+      "unique_results": 123,
+      "decoded": 0,
+      "samples": [
+        {
+          "title": "Piano Fala",
+          "artist": "wn6",
+          "source": "Audius",
+          "http": 302,
+          "first_byte_ms": 7235,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Z Piano Medley",
+          "artist": "SNOmad1🦄",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 10815,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Piano Jam For Studying and Sleeping",
+          "artist": "SNOmad1🦄",
+          "source": "Audius",
+          "http": 200,
+          "first_byte_ms": 10670,
+          "audio_decoded": false,
+          "failure": "curl_exit_63"
+        },
+        {
+          "title": "Where Is My Mind Raining (Piano)",
+          "artist": "SNOmad1🦄",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 6983,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Piano cordas B1",
+          "artist": "arcinstalles13",
+          "source": "Audius",
+          "http": 307,
+          "first_byte_ms": 9484,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        },
+        {
+          "title": "Piano cordas E1",
+          "artist": "arcinstalles13",
+          "source": "Audius",
+          "http": 302,
+          "first_byte_ms": 5906,
+          "audio_decoded": false,
+          "failure": "curl_exit_28"
+        }
+      ],
+      "provider_errors": {
+        "AUDIUS_ALBUMS": "HTTP 429"
+      },
+      "diagnostics": {
+        "AUDIUS": {
+          "providerRows": 40,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "AUDIUS_ALBUMS": {
+          "providerRows": 26,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "COMMONS": {
+          "providerRows": 40,
+          "strictMatchRejects": 7,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "OPENVERSE": {
+          "providerRows": 20,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "ARCHIVE": {
+          "providerRows": 10,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 31,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "CCMIXTER": {
+          "providerRows": 20,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        }
+      },
+      "external_http_probes": {},
+      "decode_failures": 6,
+      "passed": false
+    },
+    {
+      "group": "英文歌手",
+      "query": "Adele",
+      "unique_full": 0,
+      "external": 0,
+      "unique_results": 0,
+      "decoded": 0,
+      "samples": [],
+      "provider_errors": {
+        "AUDIUS": "HTTP 429",
+        "AUDIUS_ALBUMS": "HTTP 429"
+      },
+      "diagnostics": {
+        "AUDIUS": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "AUDIUS_ALBUMS": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "COMMONS": {
+          "providerRows": 40,
+          "strictMatchRejects": 29,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "OPENVERSE": {
+          "providerRows": 12,
+          "strictMatchRejects": 12,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "ARCHIVE": {
+          "providerRows": 10,
+          "strictMatchRejects": 19,
+          "archiveAudioCandidates": 19,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "CCMIXTER": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        }
+      },
+      "external_http_probes": {
+        "Spotify": {
+          "url": "https://open.spotify.com/search/Adele",
+          "http": 200,
+          "final_host": "open.spotify.com",
+          "curl_exit": 0
+        },
+        "YouTube Music": {
+          "url": "https://music.youtube.com/search?q=Adele",
+          "http": 200,
+          "final_host": "music.youtube.com",
+          "curl_exit": 0
+        }
+      },
+      "decode_failures": 0,
+      "passed": null
+    },
+    {
+      "group": "英文歌手",
+      "query": "Ed Sheeran",
+      "unique_full": 0,
+      "external": 0,
+      "unique_results": 0,
+      "decoded": 0,
+      "samples": [],
+      "provider_errors": {
+        "AUDIUS": "HTTP 429",
+        "AUDIUS_ALBUMS": "Response exceeds byte limit"
+      },
+      "diagnostics": {
+        "AUDIUS": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "AUDIUS_ALBUMS": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "COMMONS": {
+          "providerRows": 9,
+          "strictMatchRejects": 9,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "OPENVERSE": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "ARCHIVE": {
+          "providerRows": 10,
+          "strictMatchRejects": 7,
+          "archiveAudioCandidates": 10,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 3
+        },
+        "CCMIXTER": {
+          "providerRows": 20,
+          "strictMatchRejects": 19,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        }
+      },
+      "external_http_probes": {
+        "Spotify": {
+          "url": "https://open.spotify.com/search/Ed%20Sheeran",
+          "http": 200,
+          "final_host": "open.spotify.com",
+          "curl_exit": 0
+        },
+        "YouTube Music": {
+          "url": "https://music.youtube.com/search?q=Ed%20Sheeran",
+          "http": 200,
+          "final_host": "music.youtube.com",
+          "curl_exit": 0
+        }
+      },
+      "decode_failures": 0,
+      "passed": null
+    },
+    {
+      "group": "英文歌手",
+      "query": "Michael Jackson",
+      "unique_full": 0,
+      "external": 0,
+      "unique_results": 0,
+      "decoded": 0,
+      "samples": [],
+      "provider_errors": {
+        "AUDIUS_ALBUMS": "HTTP 429"
+      },
+      "diagnostics": {
+        "AUDIUS": {
+          "providerRows": 40,
+          "strictMatchRejects": 40,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "AUDIUS_ALBUMS": {
+          "providerRows": 4,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "COMMONS": {
+          "providerRows": 40,
+          "strictMatchRejects": 14,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "OPENVERSE": {
+          "providerRows": 8,
+          "strictMatchRejects": 8,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "ARCHIVE": {
+          "providerRows": 10,
+          "strictMatchRejects": 24,
+          "archiveAudioCandidates": 40,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 16
+        },
+        "CCMIXTER": {
+          "providerRows": 20,
+          "strictMatchRejects": 20,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        }
+      },
+      "external_http_probes": {
+        "Spotify": {
+          "url": "https://open.spotify.com/search/Michael%20Jackson",
+          "http": 200,
+          "final_host": "open.spotify.com",
+          "curl_exit": 0
+        },
+        "YouTube Music": {
+          "url": "https://music.youtube.com/search?q=Michael%20Jackson",
+          "http": 200,
+          "final_host": "music.youtube.com",
+          "curl_exit": 0
+        }
+      },
+      "decode_failures": 0,
+      "passed": null
+    },
+    {
+      "group": "英文歌手",
+      "query": "Taylor Swift",
+      "unique_full": 0,
+      "external": 0,
+      "unique_results": 0,
+      "decoded": 0,
+      "samples": [],
+      "provider_errors": {
+        "AUDIUS": "HTTP 429",
+        "AUDIUS_ALBUMS": "HTTP 429"
+      },
+      "diagnostics": {
+        "AUDIUS": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "AUDIUS_ALBUMS": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "COMMONS": {
+          "providerRows": 6,
+          "strictMatchRejects": 2,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "OPENVERSE": {
+          "providerRows": 1,
+          "strictMatchRejects": 1,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "ARCHIVE": {
+          "providerRows": 10,
+          "strictMatchRejects": 10,
+          "archiveAudioCandidates": 12,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 2
+        },
+        "CCMIXTER": {
+          "providerRows": 3,
+          "strictMatchRejects": 3,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        }
+      },
+      "external_http_probes": {
+        "Spotify": {
+          "url": "https://open.spotify.com/search/Taylor%20Swift",
+          "http": 200,
+          "final_host": "open.spotify.com",
+          "curl_exit": 0
+        },
+        "YouTube Music": {
+          "url": "https://music.youtube.com/search?q=Taylor%20Swift",
+          "http": 200,
+          "final_host": "music.youtube.com",
+          "curl_exit": 0
+        }
+      },
+      "decode_failures": 0,
+      "passed": null
+    },
+    {
+      "group": "英文歌手",
+      "query": "The Beatles",
+      "unique_full": 0,
+      "external": 0,
+      "unique_results": 0,
+      "decoded": 0,
+      "samples": [],
+      "provider_errors": {
+        "AUDIUS_ALBUMS": "Response exceeds byte limit"
+      },
+      "diagnostics": {
+        "AUDIUS": {
+          "providerRows": 40,
+          "strictMatchRejects": 39,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "AUDIUS_ALBUMS": {
+          "providerRows": 0,
+          "strictMatchRejects": 0,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "COMMONS": {
+          "providerRows": 40,
+          "strictMatchRejects": 32,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "OPENVERSE": {
+          "providerRows": 20,
+          "strictMatchRejects": 19,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        },
+        "ARCHIVE": {
+          "providerRows": 10,
+          "strictMatchRejects": 1,
+          "archiveAudioCandidates": 41,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 40
+        },
+        "CCMIXTER": {
+          "providerRows": 20,
+          "strictMatchRejects": 20,
+          "archiveAudioCandidates": 0,
+          "archiveItemFetchErrors": 0,
+          "commercialRightsRejects": 0
+        }
+      },
+      "external_http_probes": {
+        "Spotify": {
+          "url": "https://open.spotify.com/search/The%20Beatles",
+          "http": 200,
+          "final_host": "open.spotify.com",
+          "curl_exit": 0
+        },
+        "YouTube Music": {
+          "url": "https://music.youtube.com/search?q=The%20Beatles",
+          "http": 200,
+          "final_host": "music.youtube.com",
+          "curl_exit": 0
+        }
+      },
+      "decode_failures": 0,
+      "passed": null
+    }
+  ],
+  "source_rotation": {
+    "before": [
+      {
+        "group": "古典器乐",
+        "query": "Beethoven",
+        "unique_full": 29,
+        "external": 0,
+        "unique_results": 29,
+        "decoded": 3,
+        "samples": [
+          {
+            "title": "Beethoven Prometheus Creatures Op. 43 No. 14 - Solo della signora Cassentini",
+            "artist": "Ludwig van Beethoven",
+            "source": "Wikimedia Commons",
+            "http": 206,
+            "first_byte_ms": 7130,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "title": "Ludwig Van Beethoven-Godalni Kvartet V F Molu Opus 95",
+            "artist": "Ludwig Van Beethoven",
+            "source": "Internet Archive",
+            "http": 206,
+            "first_byte_ms": 8564,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "title": "Beethoven, Ludwig van: Sonata no. 30 in E major, op. 109 - 3. Gesangvoll, mit innigster Empfindung (Andante molto cantabile ed e",
+            "artist": "Marco Tezza",
+            "source": "Openverse",
+            "http": 206,
+            "first_byte_ms": 4320,
+            "audio_decoded": true,
+            "failure": ""
+          }
+        ],
+        "provider_errors": {
+          "AUDIUS": "HTTP 429",
+          "AUDIUS_ALBUMS": "HTTP 429"
+        },
+        "diagnostics": {
+          "AUDIUS": {},
+          "AUDIUS_ALBUMS": {},
+          "COMMONS": {},
+          "OPENVERSE": {},
+          "ARCHIVE": {}
+        },
+        "external_http_probes": {},
+        "decode_failures": 0,
+        "passed": true
+      },
+      {
+        "group": "古典器乐",
+        "query": "Chopin",
+        "unique_full": 27,
+        "external": 0,
+        "unique_results": 27,
+        "decoded": 3,
+        "samples": [
+          {
+            "title": "Muriel-Nguyen-Xuan-Chopin-valse-opus64-1",
+            "artist": "Frédéric Chopin",
+            "source": "Wikimedia Commons",
+            "http": 206,
+            "first_byte_ms": 7079,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "title": "Frédéric François Chopin-Rondo A La Mazur Za Klavir V F Duru Op. 5",
+            "artist": "Frederic Francois Chopin",
+            "source": "Internet Archive",
+            "http": 206,
+            "first_byte_ms": 8484,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "title": "Fryderyk Chopin: Scherzo in b-flat minor, Op. 31",
+            "artist": "OnClassical",
+            "source": "Openverse",
+            "http": 206,
+            "first_byte_ms": 4379,
+            "audio_decoded": true,
+            "failure": ""
+          }
+        ],
+        "provider_errors": {
+          "AUDIUS": "HTTP 429",
+          "AUDIUS_ALBUMS": "HTTP 429"
+        },
+        "diagnostics": {
+          "AUDIUS": {},
+          "AUDIUS_ALBUMS": {},
+          "COMMONS": {},
+          "OPENVERSE": {},
+          "ARCHIVE": {}
+        },
+        "external_http_probes": {},
+        "decode_failures": 0,
+        "passed": true
+      },
+      {
+        "group": "古典器乐",
+        "query": "Johann Sebastian Bach",
+        "unique_full": 41,
+        "external": 0,
+        "unique_results": 41,
+        "decoded": 3,
+        "samples": [
+          {
+            "title": "JOHN MICHEL CELLO-J S BACH CELLO SUITE 1 in G Prelude",
+            "artist": "Johann Sebastian Bach",
+            "source": "Wikimedia Commons",
+            "http": 206,
+            "first_byte_ms": 3233,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "title": "Johann Sebastian Bach-Brandenburški koncert V F Duru Št. 2",
+            "artist": "Johann Sebastian Bach",
+            "source": "Internet Archive",
+            "http": 206,
+            "first_byte_ms": 9255,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "title": "Johann Sebastian Bach: Partita in c-minor, BWV 826 - I.Sinfonia",
+            "artist": "OnClassical",
+            "source": "Openverse",
+            "http": 206,
+            "first_byte_ms": 3824,
+            "audio_decoded": true,
+            "failure": ""
+          }
+        ],
+        "provider_errors": {},
+        "diagnostics": {
+          "AUDIUS": {},
+          "AUDIUS_ALBUMS": {},
+          "COMMONS": {},
+          "OPENVERSE": {},
+          "ARCHIVE": {}
+        },
+        "external_http_probes": {},
+        "decode_failures": 0,
+        "passed": true
+      },
+      {
+        "group": "古典器乐",
+        "query": "Mozart",
+        "unique_full": 27,
+        "external": 0,
+        "unique_results": 27,
+        "decoded": 3,
+        "samples": [
+          {
+            "title": "Mozart - Eine kleine Nachtmusik - 1. Allegro",
+            "artist": "Wolfgang Amadeus Mozart",
+            "source": "Wikimedia Commons",
+            "http": 206,
+            "first_byte_ms": 7043,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "title": "Wolfgang Amadeus Mozart-Koncert Za Rog In Orkester Št. 2 V Es Duru Köchel 417",
+            "artist": "Wolfgang Amadeus Mozart",
+            "source": "Internet Archive",
+            "http": 206,
+            "first_byte_ms": 8520,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "title": "Mozart, W.A.: Sonata No. 16 in C Major, K. 545 - II. Andante",
+            "artist": "OnClassical",
+            "source": "Openverse",
+            "http": 206,
+            "first_byte_ms": 4445,
+            "audio_decoded": true,
+            "failure": ""
+          }
+        ],
+        "provider_errors": {
+          "AUDIUS": "HTTP 429",
+          "AUDIUS_ALBUMS": "响应过大"
+        },
+        "diagnostics": {
+          "AUDIUS": {},
+          "AUDIUS_ALBUMS": {},
+          "COMMONS": {},
+          "OPENVERSE": {},
+          "ARCHIVE": {}
+        },
+        "external_http_probes": {},
+        "decode_failures": 0,
+        "passed": true
+      },
+      {
+        "group": "古典器乐",
+        "query": "piano",
+        "unique_full": 34,
+        "external": 0,
+        "unique_results": 34,
+        "decoded": 3,
+        "samples": [
+          {
+            "title": "Outing- Chinese kids' Piano Song - Junjun's edition (selected from real piano lesson)",
+            "artist": "Jason M. C., Han",
+            "source": "Wikimedia Commons",
+            "http": 206,
+            "first_byte_ms": 3347,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "title": "Untitled song - Soundtrap - Google Chrome",
+            "artist": "the effects of moudly noise",
+            "source": "Internet Archive",
+            "http": 206,
+            "first_byte_ms": 8580,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "title": "Old Movie Ragtime Piano",
+            "artist": "Akashic Records",
+            "source": "Openverse",
+            "http": 206,
+            "first_byte_ms": 4420,
+            "audio_decoded": true,
+            "failure": ""
+          }
+        ],
+        "provider_errors": {
+          "AUDIUS": "HTTP 429",
+          "AUDIUS_ALBUMS": "HTTP 429"
+        },
+        "diagnostics": {
+          "AUDIUS": {},
+          "AUDIUS_ALBUMS": {},
+          "COMMONS": {},
+          "OPENVERSE": {},
+          "ARCHIVE": {}
+        },
+        "external_http_probes": {},
+        "decode_failures": 0,
+        "passed": true
+      }
+    ],
+    "after": [
+      {
+        "group": "古典器乐",
+        "query": "Beethoven",
+        "unique_full": 53,
+        "external": 0,
+        "unique_results": 53,
+        "decoded": 3,
+        "samples": [
+          {
+            "title": "Beethoven Prometheus Creatures Op. 43 No. 14 - Solo della signora Cassentini",
+            "artist": "Ludwig van Beethoven",
+            "source": "Wikimedia Commons",
+            "http": 206,
+            "first_byte_ms": 7130,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "title": "Beethoven - Symphony No.5 in C minor Op.67 - I. Allegro con brio",
+            "artist": "Ludwig van Beethoven",
+            "source": "Internet Archive",
+            "http": 206,
+            "first_byte_ms": 8592,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "title": "Beethoven - Ode To Joy",
+            "artist": "coruscate",
+            "source": "ccMixter",
+            "http": 403,
+            "first_byte_ms": 5173,
+            "audio_decoded": false,
+            "failure": "curl_exit_22"
+          },
+          {
+            "title": "Beethoven, Ludwig van: Sonata no. 30 in E major, op. 109 - 3. Gesangvoll, mit innigster Empfindung (Andante molto cantabile ed e",
+            "artist": "Marco Tezza",
+            "source": "Openverse",
+            "http": 206,
+            "first_byte_ms": 4320,
+            "audio_decoded": true,
+            "failure": ""
+          }
+        ],
+        "provider_errors": {
+          "AUDIUS": "HTTP 429",
+          "AUDIUS_ALBUMS": "HTTP 429"
+        },
+        "diagnostics": {
+          "AUDIUS": {
+            "providerRows": 0,
+            "strictMatchRejects": 0,
+            "archiveAudioCandidates": 0,
+            "archiveItemFetchErrors": 0,
+            "commercialRightsRejects": 0
+          },
+          "AUDIUS_ALBUMS": {
+            "providerRows": 13,
+            "strictMatchRejects": 0,
+            "archiveAudioCandidates": 0,
+            "archiveItemFetchErrors": 0,
+            "commercialRightsRejects": 0
+          },
+          "COMMONS": {
+            "providerRows": 40,
+            "strictMatchRejects": 0,
+            "archiveAudioCandidates": 0,
+            "archiveItemFetchErrors": 0,
+            "commercialRightsRejects": 0
+          },
+          "OPENVERSE": {
+            "providerRows": 20,
+            "strictMatchRejects": 0,
+            "archiveAudioCandidates": 0,
+            "archiveItemFetchErrors": 0,
+            "commercialRightsRejects": 0
+          },
+          "ARCHIVE": {
+            "providerRows": 10,
+            "strictMatchRejects": 0,
+            "archiveAudioCandidates": 13,
+            "archiveItemFetchErrors": 0,
+            "commercialRightsRejects": 0
+          },
+          "CCMIXTER": {
+            "providerRows": 11,
+            "strictMatchRejects": 7,
+            "archiveAudioCandidates": 0,
+            "archiveItemFetchErrors": 0,
+            "commercialRightsRejects": 0
+          }
+        },
+        "external_http_probes": {},
+        "decode_failures": 1,
+        "passed": true
+      },
+      {
+        "group": "古典器乐",
+        "query": "Chopin",
+        "unique_full": 79,
+        "external": 0,
+        "unique_results": 79,
+        "decoded": 3,
+        "samples": [
+          {
+            "title": "Muriel-Nguyen-Xuan-Chopin-valse-opus64-1",
+            "artist": "Frédéric Chopin",
+            "source": "Wikimedia Commons",
+            "http": 206,
+            "first_byte_ms": 7079,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "title": "01. I. Grave",
+            "artist": "Sergei Rachmaninoff, piano",
+            "source": "Internet Archive",
+            "http": 206,
+            "first_byte_ms": 8678,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "title": "Progression Labs - Chopin's Nocturne in C Sharp Minor",
+            "artist": "Progression Labs",
+            "source": "ccMixter",
+            "http": 403,
+            "first_byte_ms": 4948,
+            "audio_decoded": false,
+            "failure": "curl_exit_22"
+          },
+          {
+            "title": "Fryderyk Chopin: Scherzo in b-flat minor, Op. 31",
+            "artist": "OnClassical",
+            "source": "Openverse",
+            "http": 206,
+            "first_byte_ms": 4379,
+            "audio_decoded": true,
+            "failure": ""
+          }
+        ],
+        "provider_errors": {
+          "AUDIUS_ALBUMS": "HTTP 429"
+        },
+        "diagnostics": {
+          "AUDIUS": {
+            "providerRows": 40,
+            "strictMatchRejects": 26,
+            "archiveAudioCandidates": 0,
+            "archiveItemFetchErrors": 0,
+            "commercialRightsRejects": 0
+          },
+          "AUDIUS_ALBUMS": {
+            "providerRows": 17,
+            "strictMatchRejects": 0,
+            "archiveAudioCandidates": 0,
+            "archiveItemFetchErrors": 0,
+            "commercialRightsRejects": 0
+          },
+          "COMMONS": {
+            "providerRows": 40,
+            "strictMatchRejects": 0,
+            "archiveAudioCandidates": 0,
+            "archiveItemFetchErrors": 0,
+            "commercialRightsRejects": 0
+          },
+          "OPENVERSE": {
+            "providerRows": 20,
+            "strictMatchRejects": 0,
+            "archiveAudioCandidates": 0,
+            "archiveItemFetchErrors": 0,
+            "commercialRightsRejects": 0
+          },
+          "ARCHIVE": {
+            "providerRows": 10,
+            "strictMatchRejects": 3,
+            "archiveAudioCandidates": 15,
+            "archiveItemFetchErrors": 0,
+            "commercialRightsRejects": 0
+          },
+          "CCMIXTER": {
+            "providerRows": 6,
+            "strictMatchRejects": 2,
+            "archiveAudioCandidates": 0,
+            "archiveItemFetchErrors": 0,
+            "commercialRightsRejects": 0
+          }
+        },
+        "external_http_probes": {},
+        "decode_failures": 1,
+        "passed": true
+      },
+      {
+        "group": "古典器乐",
+        "query": "Johann Sebastian Bach",
+        "unique_full": 66,
+        "external": 0,
+        "unique_results": 66,
+        "decoded": 3,
+        "samples": [
+          {
+            "title": "JOHN MICHEL CELLO-J S BACH CELLO SUITE 1 in G Allemande",
+            "artist": "John Michel",
+            "source": "Wikimedia Commons",
+            "http": 206,
+            "first_byte_ms": 3712,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "title": "Toccata & Fugue in D Minor BWV 565 - II. Fugue",
+            "artist": "Johann Sebastian Bach",
+            "source": "Internet Archive",
+            "http": 206,
+            "first_byte_ms": 8489,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "title": "Johann Sebastian Bach: Partita in c-minor, BWV 826 - I.Sinfonia",
+            "artist": "OnClassical",
+            "source": "Openverse",
+            "http": 206,
+            "first_byte_ms": 3824,
+            "audio_decoded": true,
+            "failure": ""
+          }
+        ],
+        "provider_errors": {},
+        "diagnostics": {
+          "AUDIUS": {
+            "providerRows": 2,
+            "strictMatchRejects": 0,
+            "archiveAudioCandidates": 0,
+            "archiveItemFetchErrors": 0,
+            "commercialRightsRejects": 0
+          },
+          "AUDIUS_ALBUMS": {
+            "providerRows": 0,
+            "strictMatchRejects": 0,
+            "archiveAudioCandidates": 0,
+            "archiveItemFetchErrors": 0,
+            "commercialRightsRejects": 0
+          },
+          "COMMONS": {
+            "providerRows": 40,
+            "strictMatchRejects": 9,
+            "archiveAudioCandidates": 0,
+            "archiveItemFetchErrors": 0,
+            "commercialRightsRejects": 0
+          },
+          "OPENVERSE": {
+            "providerRows": 20,
+            "strictMatchRejects": 0,
+            "archiveAudioCandidates": 0,
+            "archiveItemFetchErrors": 0,
+            "commercialRightsRejects": 0
+          },
+          "ARCHIVE": {
+            "providerRows": 10,
+            "strictMatchRejects": 7,
+            "archiveAudioCandidates": 39,
+            "archiveItemFetchErrors": 0,
+            "commercialRightsRejects": 0
+          },
+          "CCMIXTER": {
+            "providerRows": 20,
+            "strictMatchRejects": 18,
+            "archiveAudioCandidates": 0,
+            "archiveItemFetchErrors": 0,
+            "commercialRightsRejects": 0
+          }
+        },
+        "external_http_probes": {},
+        "decode_failures": 0,
+        "passed": true
+      },
+      {
+        "group": "古典器乐",
+        "query": "Mozart",
+        "unique_full": 55,
+        "external": 0,
+        "unique_results": 55,
+        "decoded": 3,
+        "samples": [
+          {
+            "title": "Mozart - Eine kleine Nachtmusik - 1. Allegro",
+            "artist": "Wolfgang Amadeus Mozart",
+            "source": "Wikimedia Commons",
+            "http": 206,
+            "first_byte_ms": 7043,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "title": "3Credo",
+            "artist": "Robert Buchanan",
+            "source": "Internet Archive",
+            "http": 206,
+            "first_byte_ms": 8735,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "title": "Mozart & ccMixter Drums",
+            "artist": "texasradiofish",
+            "source": "ccMixter",
+            "http": 403,
+            "first_byte_ms": 5201,
+            "audio_decoded": false,
+            "failure": "curl_exit_22"
+          },
+          {
+            "title": "Mozart, W.A.: Sonata No. 16 in C Major, K. 545 - II. Andante",
+            "artist": "OnClassical",
+            "source": "Openverse",
+            "http": 206,
+            "first_byte_ms": 4445,
+            "audio_decoded": true,
+            "failure": ""
+          }
+        ],
+        "provider_errors": {
+          "AUDIUS": "Read timed out",
+          "AUDIUS_ALBUMS": "Read timed out"
+        },
+        "diagnostics": {
+          "AUDIUS": {
+            "providerRows": 0,
+            "strictMatchRejects": 0,
+            "archiveAudioCandidates": 0,
+            "archiveItemFetchErrors": 0,
+            "commercialRightsRejects": 0
+          },
+          "AUDIUS_ALBUMS": {
+            "providerRows": 0,
+            "strictMatchRejects": 0,
+            "archiveAudioCandidates": 0,
+            "archiveItemFetchErrors": 0,
+            "commercialRightsRejects": 0
+          },
+          "COMMONS": {
+            "providerRows": 40,
+            "strictMatchRejects": 0,
+            "archiveAudioCandidates": 0,
+            "archiveItemFetchErrors": 0,
+            "commercialRightsRejects": 0
+          },
+          "OPENVERSE": {
+            "providerRows": 20,
+            "strictMatchRejects": 0,
+            "archiveAudioCandidates": 0,
+            "archiveItemFetchErrors": 0,
+            "commercialRightsRejects": 0
+          },
+          "ARCHIVE": {
+            "providerRows": 10,
+            "strictMatchRejects": 1,
+            "archiveAudioCandidates": 8,
+            "archiveItemFetchErrors": 0,
+            "commercialRightsRejects": 0
+          },
+          "CCMIXTER": {
+            "providerRows": 11,
+            "strictMatchRejects": 8,
+            "archiveAudioCandidates": 0,
+            "archiveItemFetchErrors": 0,
+            "commercialRightsRejects": 0
+          }
+        },
+        "external_http_probes": {},
+        "decode_failures": 1,
+        "passed": true
+      },
+      {
+        "group": "古典器乐",
+        "query": "piano",
+        "unique_full": 123,
+        "external": 0,
+        "unique_results": 123,
+        "decoded": 3,
+        "samples": [
+          {
+            "title": "Outing- Chinese kids' Piano Song - Junjun's edition (selected from real piano lesson)",
+            "artist": "Jason M. C., Han",
+            "source": "Wikimedia Commons",
+            "http": 206,
+            "first_byte_ms": 3347,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "title": "Piano Nocturne No. 2 (A Loving Venus Brought You Stars)",
+            "artist": "Peter Bille Larsen",
+            "source": "Internet Archive",
+            "http": 206,
+            "first_byte_ms": 8982,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "title": "3 kings",
+            "artist": "Stefan Kartenberg",
+            "source": "ccMixter",
+            "http": 403,
+            "first_byte_ms": 4719,
+            "audio_decoded": false,
+            "failure": "curl_exit_22"
+          },
+          {
+            "title": "Old Movie Ragtime Piano",
+            "artist": "Akashic Records",
+            "source": "Openverse",
+            "http": 206,
+            "first_byte_ms": 4420,
+            "audio_decoded": true,
+            "failure": ""
+          }
+        ],
+        "provider_errors": {
+          "AUDIUS_ALBUMS": "HTTP 429"
+        },
+        "diagnostics": {
+          "AUDIUS": {
+            "providerRows": 40,
+            "strictMatchRejects": 0,
+            "archiveAudioCandidates": 0,
+            "archiveItemFetchErrors": 0,
+            "commercialRightsRejects": 0
+          },
+          "AUDIUS_ALBUMS": {
+            "providerRows": 26,
+            "strictMatchRejects": 0,
+            "archiveAudioCandidates": 0,
+            "archiveItemFetchErrors": 0,
+            "commercialRightsRejects": 0
+          },
+          "COMMONS": {
+            "providerRows": 40,
+            "strictMatchRejects": 7,
+            "archiveAudioCandidates": 0,
+            "archiveItemFetchErrors": 0,
+            "commercialRightsRejects": 0
+          },
+          "OPENVERSE": {
+            "providerRows": 20,
+            "strictMatchRejects": 0,
+            "archiveAudioCandidates": 0,
+            "archiveItemFetchErrors": 0,
+            "commercialRightsRejects": 0
+          },
+          "ARCHIVE": {
+            "providerRows": 10,
+            "strictMatchRejects": 0,
+            "archiveAudioCandidates": 31,
+            "archiveItemFetchErrors": 0,
+            "commercialRightsRejects": 0
+          },
+          "CCMIXTER": {
+            "providerRows": 20,
+            "strictMatchRejects": 0,
+            "archiveAudioCandidates": 0,
+            "archiveItemFetchErrors": 0,
+            "commercialRightsRejects": 0
+          }
+        },
+        "external_http_probes": {},
+        "decode_failures": 1,
+        "passed": true
+      }
+    ]
+  },
+  "per_provider": {
+    "before": [
+      {
+        "provider": "ARCHIVE",
+        "query": "Beethoven",
+        "candidate_count": 4,
+        "samples": [
+          {
+            "key": "ludwigvanbeethovengodalnikvartetvfmoluopus95|ludwigvanbeethoven",
+            "title": "Ludwig Van Beethoven-Godalni Kvartet V F Molu Opus 95",
+            "artist": "Ludwig Van Beethoven",
+            "http": 206,
+            "first_byte_ms": 8564,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "nwtwo0071srečkofijavžbeethovensonatano23appassionataallegroassailiveinkranj2572009|srečkofijavžbeethoven",
+            "title": "NWTWO0071-Srečko Fijavž-Beethoven-Sonata No. 23 Appassionata-Allegro Assai-Live In Kranj 25. 7. 2009",
+            "artist": "Srečko Fijavž Beethoven",
+            "http": 206,
+            "first_byte_ms": 10416,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "killingcampervanbeethoven|davidnemeth",
+            "title": "Killing Camper Van Beethoven",
+            "artist": "David Nemeth",
+            "http": 206,
+            "first_byte_ms": 5561,
+            "audio_decoded": false,
+            "failure": "ffmpeg_no_decodable_audio"
+          },
+          {
+            "key": "elevatormusic|davidnemeth",
+            "title": "Elevator Music",
+            "artist": "David Nemeth",
+            "http": 206,
+            "first_byte_ms": 7679,
+            "audio_decoded": false,
+            "failure": "ffmpeg_no_decodable_audio"
+          }
+        ]
+      },
+      {
+        "provider": "ARCHIVE",
+        "query": "Chopin",
+        "candidate_count": 3,
+        "samples": [
+          {
+            "key": "frédéricfrançoischopinrondoalamazurzaklavirvfduruop5|fredericfrancoischopin",
+            "title": "Frédéric François Chopin-Rondo A La Mazur Za Klavir V F Duru Op. 5",
+            "artist": "Frederic Francois Chopin",
+            "http": 206,
+            "first_byte_ms": 8484,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "fryderykfranciszekchopinvalčekzaklavirvesduruopus18velikibriljantnivalček|fryderykfranciszekchopin",
+            "title": "Fryderyk Franciszek Chopin-Valček Za Klavir v Es Duru Opus 18, Veliki Briljantni Valček",
+            "artist": "Fryderyk Franciszek Chopin",
+            "http": 206,
+            "first_byte_ms": 8097,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "fryderykfranciszekchopinscherzošt2vbmoluopus31|fryderykfranciszekchopin",
+            "title": "Fryderyk Franciszek Chopin-Scherzo Št. 2 V B Molu Opus 31",
+            "artist": "Fryderyk Franciszek Chopin",
+            "http": 206,
+            "first_byte_ms": 7857,
+            "audio_decoded": true,
+            "failure": ""
+          }
+        ]
+      },
+      {
+        "provider": "ARCHIVE",
+        "query": "Johann Sebastian Bach",
+        "candidate_count": 16,
+        "samples": [
+          {
+            "key": "johannsebastianbachbrandenburškikoncertvfdurušt2|johannsebastianbach",
+            "title": "Johann Sebastian Bach-Brandenburški koncert V F Duru Št. 2",
+            "artist": "Johann Sebastian Bach",
+            "http": 206,
+            "first_byte_ms": 9255,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "01matthiasweckmanntoccatainreminore|matthiasweckmannjohannsebastianbachorlandogibbonsjunelaurenprescott",
+            "title": "01-matthias_weckmann_-_toccata_in_re_minore",
+            "artist": "matthias weckmann, johann sebastian bach, orlando gibbons, june lauren prescott",
+            "http": 206,
+            "first_byte_ms": 8506,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "02johannsebastianbachtoccatainfamaggiorebwv540|matthiasweckmannjohannsebastianbachorlandogibbonsjunelaurenprescott",
+            "title": "02-johann_sebastian_bach_-_toccata_in_fa_maggiore_bwv_540",
+            "artist": "matthias weckmann, johann sebastian bach, orlando gibbons, june lauren prescott",
+            "http": 206,
+            "first_byte_ms": 7293,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "03orlandogibbonsfantasiainlaminore|matthiasweckmannjohannsebastianbachorlandogibbonsjunelaurenprescott",
+            "title": "03-orlando_gibbons_-_fantasia_in_la_minore",
+            "artist": "matthias weckmann, johann sebastian bach, orlando gibbons, june lauren prescott",
+            "http": 206,
+            "first_byte_ms": 8065,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "04josephbodindeboismortierladecharnee|matthiasweckmannjohannsebastianbachorlandogibbonsjunelaurenprescott",
+            "title": "04-joseph_bodin_de_boismortier_-_la_decharnee",
+            "artist": "matthias weckmann, johann sebastian bach, orlando gibbons, june lauren prescott",
+            "http": 206,
+            "first_byte_ms": 7843,
+            "audio_decoded": true,
+            "failure": ""
+          }
+        ]
+      },
+      {
+        "provider": "ARCHIVE",
+        "query": "Mozart",
+        "candidate_count": 2,
+        "samples": [
+          {
+            "key": "wolfgangamadeusmozartkoncertzaroginorkesteršt2vesduruköchel417|wolfgangamadeusmozart",
+            "title": "Wolfgang Amadeus Mozart-Koncert Za Rog In Orkester Št. 2 V Es Duru Köchel 417",
+            "artist": "Wolfgang Amadeus Mozart",
+            "http": 206,
+            "first_byte_ms": 8520,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "wolfgangamadeusmozartfantasiavcmolu|wolfgangamadeusmozart",
+            "title": "Wolfgang Amadeus Mozart-Fantasia V C Molu",
+            "artist": "Wolfgang Amadeus Mozart",
+            "http": 206,
+            "first_byte_ms": 8861,
+            "audio_decoded": true,
+            "failure": ""
+          }
+        ]
+      },
+      {
+        "provider": "ARCHIVE",
+        "query": "piano",
+        "candidate_count": 8,
+        "samples": [
+          {
+            "key": "untitledsongsoundtrapgooglechrome|theeffectsofmoudlynoise",
+            "title": "Untitled song - Soundtrap - Google Chrome",
+            "artist": "the effects of moudly noise",
+            "http": 206,
+            "first_byte_ms": 8580,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "pianoconcertomovimientoi|jaimeheras",
+            "title": "Piano Concerto - Movimiento I",
+            "artist": "Jaime Heras",
+            "http": 206,
+            "first_byte_ms": 7897,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "pianoconcertomovimientoii|jaimeheras",
+            "title": "Piano Concerto - Movimiento II",
+            "artist": "Jaime Heras",
+            "http": 206,
+            "first_byte_ms": 8668,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "pianoconcertomovimientoiii|jaimeheras",
+            "title": "Piano Concerto - Movimiento III",
+            "artist": "Jaime Heras",
+            "http": 206,
+            "first_byte_ms": 8446,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "pianoconcertomovimientoiv|jaimeheras",
+            "title": "Piano Concerto - Movimiento IV",
+            "artist": "Jaime Heras",
+            "http": 206,
+            "first_byte_ms": 6739,
+            "audio_decoded": true,
+            "failure": ""
+          }
+        ]
+      },
+      {
+        "provider": "Audius",
+        "query": "Beethoven",
+        "candidate_count": 0,
+        "samples": []
+      },
+      {
+        "provider": "Audius",
+        "query": "Chopin",
+        "candidate_count": 0,
+        "samples": []
+      },
+      {
+        "provider": "Audius",
+        "query": "Johann Sebastian Bach",
+        "candidate_count": 1,
+        "samples": [
+          {
+            "key": "johannsebastianbachbwv0787no013partsinfoniainc|audiartist",
+            "title": "Johann Sebastian BACH - BWV - 0787 No - 01 3 - Part Sinfonia In C",
+            "artist": "Audiartist",
+            "http": 307,
+            "first_byte_ms": 8137,
+            "audio_decoded": false,
+            "failure": "curl_exit_28"
+          }
+        ]
+      },
+      {
+        "provider": "Audius",
+        "query": "Mozart",
+        "candidate_count": 0,
+        "samples": []
+      },
+      {
+        "provider": "Audius",
+        "query": "piano",
+        "candidate_count": 0,
+        "samples": []
+      },
+      {
+        "provider": "COMMONS",
+        "query": "Beethoven",
+        "candidate_count": 10,
+        "samples": [
+          {
+            "key": "beethovenprometheuscreaturesop43no14solodellasignoracassentini|ludwigvanbeethoven",
+            "title": "Beethoven Prometheus Creatures Op. 43 No. 14 - Solo della signora Cassentini",
+            "artist": "Ludwig van Beethoven",
+            "http": 206,
+            "first_byte_ms": 7130,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "deludwigvanbeethoven2varianten|mravinszky",
+            "title": "De-Ludwig van Beethoven (2 Varianten)",
+            "artist": "Mravinszky",
+            "http": 206,
+            "first_byte_ms": 7070,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "hyլյուդվիգվանբեթհովենludwigvanbeethoven|speakerarusikgrigoryanարուսիկգրիգորյանauthorsofthearticle",
+            "title": "Hy-Լյուդվիգ վան Բեթհովեն (Ludwig van Beethoven)",
+            "artist": "Speaker: Arusik Grigoryan / Արուսիկ Գրիգորյան\n\nAuthors of the article",
+            "http": 206,
+            "first_byte_ms": 6786,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "deludwigvanbeethoven|jeuwre",
+            "title": "De-Ludwig van Beethoven",
+            "artist": "Jeuwre",
+            "http": 206,
+            "first_byte_ms": 3960,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "ludwigvanbeethoventurkishmarch|ludwigvanbeethoven",
+            "title": "Ludwig van Beethoven - Turkish March",
+            "artist": "Ludwig van Beethoven",
+            "http": 206,
+            "first_byte_ms": 3580,
+            "audio_decoded": true,
+            "failure": ""
+          }
+        ]
+      },
+      {
+        "provider": "COMMONS",
+        "query": "Chopin",
+        "candidate_count": 9,
+        "samples": [
+          {
+            "key": "murielnguyenxuanchopinvalseopus641|frédéricchopin",
+            "title": "Muriel-Nguyen-Xuan-Chopin-valse-opus64-1",
+            "artist": "Frédéric Chopin",
+            "http": 206,
+            "first_byte_ms": 7079,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "chopinblackkeysflatgetudeexerciseplayerjmchan|jasonmchan",
+            "title": "Chopin Black-keys Flat G Etude (Exercise), player JMC, Han",
+            "artist": "Jason M. C., Han",
+            "http": 206,
+            "first_byte_ms": 7038,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "chopinscherzoincsharppianoperformancebyeldüendesüarez|chopin",
+            "title": "Chopin - Scherzo in C-sharp (Piano Performance by eldüendesüarez)",
+            "artist": "Chopin",
+            "http": 206,
+            "first_byte_ms": 6700,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "chopinfrédéricopus25twelvegrandetudesaminor2|frédéricchopin",
+            "title": "Chopin, Frédéric - Opus 25 - Twelve Grand Etudes - a minor (2)",
+            "artist": "Frédéric Chopin",
+            "http": 206,
+            "first_byte_ms": 3938,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "chopinwaltzineopposthpianoperformancebyeldüendesüarez|chopin",
+            "title": "Chopin - Waltz in E Op-Posth (Piano Performance by eldüendesüarez)",
+            "artist": "Chopin",
+            "http": 206,
+            "first_byte_ms": 3530,
+            "audio_decoded": true,
+            "failure": ""
+          }
+        ]
+      },
+      {
+        "provider": "COMMONS",
+        "query": "Johann Sebastian Bach",
+        "candidate_count": 9,
+        "samples": [
+          {
+            "key": "johnmichelcellojsbachcellosuite1ingprelude|johannsebastianbach",
+            "title": "JOHN MICHEL CELLO-J S BACH CELLO SUITE 1 in G Prelude",
+            "artist": "Johann Sebastian Bach",
+            "http": 206,
+            "first_byte_ms": 3233,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "johannsebastianbachsonataingminorbwv1001prestoarrforaltosaxophonedavidhernandovitores|johannsebastianbach",
+            "title": "Johann Sebastian Bach - Sonata in G minor BWV 1001 Presto - Arr for alto saxophone - David Hernando Vitores",
+            "artist": "Johann Sebastian Bach",
+            "http": 206,
+            "first_byte_ms": 6872,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "dejohannsebastianbach|jeuwre",
+            "title": "De-Johann Sebastian Bach",
+            "artist": "Jeuwre",
+            "http": 206,
+            "first_byte_ms": 6919,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "dejohannsebastianbach|quedza",
+            "title": "De-Johann Sebastian Bach",
+            "artist": "Quedza",
+            "http": 206,
+            "first_byte_ms": 3914,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "rujohannsebastianbachintro|speakerandrewkrizhanovskyandsergeykrizhanovskyincorporatingdanielbautistamaderaybronce04bachaufdergitarrebysa30enjamendofileruaudiotemplatewikipedia2oggbysa30authorsofthearticle",
+            "title": "Ru-Johann Sebastian Bach (intro)",
+            "artist": "Speaker: Andrew Krizhanovsky and Sergey Krizhanovsky, incorporating:\n\nDaniel Bautista - Madera Y Bronce / 04 - Bach Auf Der Gitarre (by-sa 3.0, en:Jamendo)\nFile:Ru-audio template-Wikipedia2.ogg (by-sa 3.0)\nAuthors of the article",
+            "http": 206,
+            "first_byte_ms": 3632,
+            "audio_decoded": true,
+            "failure": ""
+          }
+        ]
+      },
+      {
+        "provider": "COMMONS",
+        "query": "Mozart",
+        "candidate_count": 10,
+        "samples": [
+          {
+            "key": "mozarteinekleinenachtmusik1allegro|wolfgangamadeusmozart",
+            "title": "Mozart - Eine kleine Nachtmusik - 1. Allegro",
+            "artist": "Wolfgang Amadeus Mozart",
+            "http": 206,
+            "first_byte_ms": 7043,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "turkeymarchformozartandmemoryjmchan|wolfgangamadeusmozart",
+            "title": "Turkey March for Mozart and Memory JMC, Han",
+            "artist": "Wolfgang Amadeus Mozart",
+            "http": 206,
+            "first_byte_ms": 7069,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "wolfgangamadeusmozartserenadek3753adagio|wolfgangamadeusmozart",
+            "title": "Wolfgang Amadeus Mozart - Serenade K.375 - 3. Adagio",
+            "artist": "Wolfgang Amadeus Mozart",
+            "http": 206,
+            "first_byte_ms": 6732,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "wolfgangamadeusmozartserenadek3754menuetto|membersofthesoniventorumwindquintetplusotherperformersoboeslailastorchandovehansonclarinetswilliammccollandjulieosterhornschristopherleubaanddavidcottrellbassoonsarthurgrossmanandterryewell",
+            "title": "Wolfgang Amadeus Mozart - Serenade K.375 - 4. Menuetto",
+            "artist": "members of the Soni Ventorum Wind Quintet, plus other performers.\n\nOboes: Laila Storch and Ove Hanson\nClarinets: William McColl and Julie Oster\nHorns: Christopher Leuba and David Cottrell\nBassoons: Arthur Grossman and Terry Ewell",
+            "http": 206,
+            "first_byte_ms": 3795,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "wolfgangamadeusmozartserenadek3752menuetto|wolfgangamadeusmozart",
+            "title": "Wolfgang Amadeus Mozart - Serenade K.375 - 2. Menuetto",
+            "artist": "Wolfgang Amadeus Mozart",
+            "http": 206,
+            "first_byte_ms": 3598,
+            "audio_decoded": true,
+            "failure": ""
+          }
+        ]
+      },
+      {
+        "provider": "COMMONS",
+        "query": "piano",
+        "candidate_count": 11,
+        "samples": [
+          {
+            "key": "outingchinesekidspianosongjunjunseditionselectedfromrealpianolesson|jasonmchan",
+            "title": "Outing- Chinese kids' Piano Song - Junjun's edition (selected from real piano lesson)",
+            "artist": "Jason M. C., Han",
+            "http": 206,
+            "first_byte_ms": 3347,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "coleportersiloveyoujmchanspianoedition|jasonmchan",
+            "title": "Cole Porter’s “I Love You” - JMC, Han's Piano Edition",
+            "artist": "Jason M. C., Han",
+            "http": 206,
+            "first_byte_ms": 6676,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "bluedanubeexerciseandvariationscollectionsinpianojmchan|jasonmchan",
+            "title": "Blue Danube (Exercise and variations-collections in piano) JMC, Han",
+            "artist": "Jason M. C., Han",
+            "http": 206,
+            "first_byte_ms": 6855,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "teamsongofchinayoungpioneerpianopupilchencao|jasonmchan",
+            "title": "Team-Song of China Young Pioneer, Piano Pupil - Chen Cao",
+            "artist": "Jason M. C., Han",
+            "http": 206,
+            "first_byte_ms": 3990,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "listentomothersoldstorypianopupilyiwencui|jasonmchan",
+            "title": "Listen to Mother's Old Story - Piano Pupil Yiwen, Cui",
+            "artist": "Jason M. C., Han",
+            "http": 206,
+            "first_byte_ms": 3526,
+            "audio_decoded": true,
+            "failure": ""
+          }
+        ]
+      },
+      {
+        "provider": "OPENVERSE",
+        "query": "Beethoven",
+        "candidate_count": 15,
+        "samples": [
+          {
+            "key": "beethovenludwigvansonatano30inemajorop1093gesangvollmitinnigsterempfindungandantemoltocantabileede|marcotezza",
+            "title": "Beethoven, Ludwig van: Sonata no. 30 in E major, op. 109 - 3. Gesangvoll, mit innigster Empfindung (Andante molto cantabile ed e",
+            "artist": "Marco Tezza",
+            "http": 206,
+            "first_byte_ms": 4320,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "beethovenlvanbagatelleno25inaminorwoo59andbia515füreliseforelise|onclassical",
+            "title": "Beethoven, L. van: Bagatelle No. 25 in A Minor (WoO 59 and Bia 515), 'Für Elise' (For Elise)",
+            "artist": "OnClassical",
+            "http": 206,
+            "first_byte_ms": 3838,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "beethovenlvanadieutothepianoanh15|onclassical",
+            "title": "Beethoven, L. van: Adieu to the Piano, Anh. 15",
+            "artist": "OnClassical",
+            "http": 206,
+            "first_byte_ms": 3593,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "beethovenludwigvansonatano30inemajorop1091vivace|marcotezza",
+            "title": "Beethoven, Ludwig van: Sonata no. 30 in E major, op. 109 - 1. Vivace",
+            "artist": "Marco Tezza",
+            "http": 206,
+            "first_byte_ms": 6594,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "beethovenlvanpianosonatano14incsharpminorop27no2moonlight|onclassical",
+            "title": "Beethoven, L. van: Piano Sonata No. 14 in C-sharp Minor, Op. 27 No. 2 'Moonlight'",
+            "artist": "OnClassical",
+            "http": 206,
+            "first_byte_ms": 6977,
+            "audio_decoded": true,
+            "failure": ""
+          }
+        ]
+      },
+      {
+        "provider": "OPENVERSE",
+        "query": "Chopin",
+        "candidate_count": 15,
+        "samples": [
+          {
+            "key": "fryderykchopinscherzoinbflatminorop31|onclassical",
+            "title": "Fryderyk Chopin: Scherzo in b-flat minor, Op. 31",
+            "artist": "OnClassical",
+            "http": 206,
+            "first_byte_ms": 4379,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "chopinfnocturneno2ineflatmajorop9no2|onclassical",
+            "title": "Chopin, F.: Nocturne No. 2 in E-flat Major, Op. 9, No. 2",
+            "artist": "OnClassical",
+            "http": 206,
+            "first_byte_ms": 3872,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "chopinflentocongranespressionenocturneno20incsharpminorp1no16kkiva16|onclassical",
+            "title": "Chopin, F.: Lento con gran espressione (Nocturne No. 20), in C-sharp Minor, P 1, No. 16, KKIVa/16",
+            "artist": "OnClassical",
+            "http": 206,
+            "first_byte_ms": 3567,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "chopinstudioop10n2|maurobertoli",
+            "title": "Chopin Studio op.10 n.2",
+            "artist": "Mauro Bertoli",
+            "http": 206,
+            "first_byte_ms": 6387,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "nocturninfminorfredericchopin|colinnewcomer",
+            "title": "Nocturn in F Minor, Frederic Chopin",
+            "artist": "Colin Newcomer",
+            "http": 206,
+            "first_byte_ms": 7057,
+            "audio_decoded": true,
+            "failure": ""
+          }
+        ]
+      },
+      {
+        "provider": "OPENVERSE",
+        "query": "Johann Sebastian Bach",
+        "candidate_count": 15,
+        "samples": [
+          {
+            "key": "johannsebastianbachpartitaincminorbwv826isinfonia|onclassical",
+            "title": "Johann Sebastian Bach: Partita in c-minor, BWV 826 - I.Sinfonia",
+            "artist": "OnClassical",
+            "http": 206,
+            "first_byte_ms": 3824,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "johannsebastianbachtriosonatainbflatmajor|artsomerville",
+            "title": "Johann Sebastian Bach: Trio Sonata in B flat Major",
+            "artist": "ARTSomerville",
+            "http": 206,
+            "first_byte_ms": 7256,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "johannsebastianbachgair|kangaroomusique",
+            "title": "Johann Sebastian Bach - G$=_Air_",
+            "artist": "Kangaroo MusiQue",
+            "http": 206,
+            "first_byte_ms": 6366,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "airjohannsebastianbach1685175004|ronnymatthesgemafreiemusikweihnachtsmusik",
+            "title": "Air - Johann Sebastian Bach (1685-1750) (04)",
+            "artist": "Ronny Matthes (Gemafreie Musik - Weihnachtsmusik)",
+            "http": 206,
+            "first_byte_ms": 6863,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "airjohannsebastianbach1685175004|ronnymatthespianistundkomponistgemafreiroyaltyfree",
+            "title": "Air - Johann Sebastian Bach (1685-1750) (04)",
+            "artist": "Ronny Matthes - Pianist und Komponist (GEMA-frei / Royalty Free)",
+            "http": 206,
+            "first_byte_ms": 5085,
+            "audio_decoded": true,
+            "failure": ""
+          }
+        ]
+      },
+      {
+        "provider": "OPENVERSE",
+        "query": "Mozart",
+        "candidate_count": 15,
+        "samples": [
+          {
+            "key": "mozartwasonatano16incmajork545iiandante|onclassical",
+            "title": "Mozart, W.A.: Sonata No. 16 in C Major, K. 545 - II. Andante",
+            "artist": "OnClassical",
+            "http": 206,
+            "first_byte_ms": 4445,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "wamozartquartetingminorkv478iallegroquartettoavos|onclassical",
+            "title": "W.A. Mozart - Quartet in G minor, KV 478 - I. Allegro - Quartetto Avos",
+            "artist": "OnClassical",
+            "http": 206,
+            "first_byte_ms": 7080,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "mozartsonatano12infmajorkv332iiiallegroassaijeongungyung|variousartists",
+            "title": "Mozart. Sonata No. 12 in F Major, KV 332 - III. Allegro assai - Jeong Ungyung",
+            "artist": "Various artists",
+            "http": 206,
+            "first_byte_ms": 6303,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "mozartwasonatano11inamajork331iiirondoallaturcaturkishmarch|onclassical",
+            "title": "Mozart, W.A.: Sonata No. 11 in A Major, K. 331 - III. Rondo alla turca (Turkish March)",
+            "artist": "OnClassical",
+            "http": 206,
+            "first_byte_ms": 6101,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "mozarthummelfantasinaonfigaro|gianlucaluisi",
+            "title": "Mozart-Hummel - Fantasina on Figaro",
+            "artist": "Gianluca Luisi",
+            "http": 206,
+            "first_byte_ms": 4647,
+            "audio_decoded": true,
+            "failure": ""
+          }
+        ]
+      },
+      {
+        "provider": "OPENVERSE",
+        "query": "piano",
+        "candidate_count": 15,
+        "samples": [
+          {
+            "key": "oldmovieragtimepiano|akashicrecords",
+            "title": "Old Movie Ragtime Piano",
+            "artist": "Akashic Records",
+            "http": 206,
+            "first_byte_ms": 4420,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "inspiringcinematicpianoversion1|makesound",
+            "title": "Inspiring Cinematic Piano (Version 1)",
+            "artist": "makesound",
+            "http": 206,
+            "first_byte_ms": 6941,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "ludwigthuillepianosextetinbflatmajorop6iiigavotte|onclassical",
+            "title": "Ludwig Thuille: Piano Sextet in B-flat major, Op. 6 - III.Gavotte",
+            "artist": "OnClassical",
+            "http": 206,
+            "first_byte_ms": 6839,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "christmasmerrychristmassilentnightpiano|frozensilence",
+            "title": "Christmas - Merry Christmas - Silent night (piano)",
+            "artist": "Frozen Silence",
+            "http": 206,
+            "first_byte_ms": 6327,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "fallingstarspianoetorchestre|oursvince",
+            "title": "Falling Stars (Piano et orchestre)",
+            "artist": "Oursvince",
+            "http": 206,
+            "first_byte_ms": 5000,
+            "audio_decoded": true,
+            "failure": ""
+          }
+        ]
+      }
+    ],
+    "after": [
+      {
+        "provider": "ARCHIVE",
+        "query": "Beethoven",
+        "candidate_count": 9,
+        "samples": [
+          {
+            "key": "beethovensymphonyno5incminorop67iallegroconbrio|ludwigvanbeethoven",
+            "title": "Beethoven - Symphony No.5 in C minor Op.67 - I. Allegro con brio",
+            "artist": "Ludwig van Beethoven",
+            "http": 206,
+            "first_byte_ms": 8592,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "01iallegro|weingartnerwithodnoposoffaubermorales",
+            "title": "01. I. Allegro",
+            "artist": "Weingartner with Odnoposoff/Auber/Morales",
+            "http": 206,
+            "first_byte_ms": 7682,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "02iilargo|weingartnerwithodnoposoffaubermorales",
+            "title": "02. II. Largo",
+            "artist": "Weingartner with Odnoposoff/Auber/Morales",
+            "http": 206,
+            "first_byte_ms": 9164,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "03iiirondoallapolacca|weingartnerwithodnoposoffaubermorales",
+            "title": "03. III. Rondo alla Polacca",
+            "artist": "Weingartner with Odnoposoff/Auber/Morales",
+            "http": 206,
+            "first_byte_ms": 7245,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "01iallegroconbrio|hanspfitznerconductor",
+            "title": "01. I. Allegro con brio",
+            "artist": "Hans Pfitzner, conductor",
+            "http": 206,
+            "first_byte_ms": 9146,
+            "audio_decoded": true,
+            "failure": ""
+          }
+        ]
+      },
+      {
+        "provider": "ARCHIVE",
+        "query": "Chopin",
+        "candidate_count": 9,
+        "samples": [
+          {
+            "key": "01igrave|sergeirachmaninoffpiano",
+            "title": "01. I. Grave",
+            "artist": "Sergei Rachmaninoff, piano",
+            "http": 206,
+            "first_byte_ms": 8678,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "02iischerzo|sergeirachmaninoffpiano",
+            "title": "02. II. Scherzo",
+            "artist": "Sergei Rachmaninoff, piano",
+            "http": 206,
+            "first_byte_ms": 7764,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "03iiimarchefunèbre|sergeirachmaninoffpiano",
+            "title": "03. III. Marche funèbre",
+            "artist": "Sergei Rachmaninoff, piano",
+            "http": 206,
+            "first_byte_ms": 8664,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "04ivfinalepresto|sergeirachmaninoffpiano",
+            "title": "04. IV. Finale - Presto",
+            "artist": "Sergei Rachmaninoff, piano",
+            "http": 206,
+            "first_byte_ms": 7516,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "chopinoct17th1955|theleslieflinteducationaltrust",
+            "title": "Chopin - Oct 17th 1955",
+            "artist": "The Leslie Flint Educational Trust",
+            "http": 206,
+            "first_byte_ms": 9095,
+            "audio_decoded": true,
+            "failure": ""
+          }
+        ]
+      },
+      {
+        "provider": "ARCHIVE",
+        "query": "Johann Sebastian Bach",
+        "candidate_count": 20,
+        "samples": [
+          {
+            "key": "toccatafugueindminorbwv565iifugue|johannsebastianbach",
+            "title": "Toccata & Fugue in D Minor BWV 565 - II. Fugue",
+            "artist": "Johann Sebastian Bach",
+            "http": 206,
+            "first_byte_ms": 8489,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "esistvollbrachtkantate159|elisabethschumannsopran",
+            "title": "Es ist vollbracht Kantate 159",
+            "artist": "Elisabeth SCHUMANN - Sopran",
+            "http": 206,
+            "first_byte_ms": 8097,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "ohnetitelp|johannsebastianbach",
+            "title": "ohne Titel (p)",
+            "artist": "Johann Sebastian Bach",
+            "http": 206,
+            "first_byte_ms": 8916,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "01|johannsebastianbach",
+            "title": "01",
+            "artist": "Johann Sebastian Bach",
+            "http": 206,
+            "first_byte_ms": 7508,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "gravep|johannsebastianbach",
+            "title": "Grave (p)",
+            "artist": "Johann Sebastian Bach",
+            "http": 206,
+            "first_byte_ms": 10904,
+            "audio_decoded": false,
+            "failure": "curl_exit_28"
+          }
+        ]
+      },
+      {
+        "provider": "ARCHIVE",
+        "query": "Mozart",
+        "candidate_count": 6,
+        "samples": [
+          {
+            "key": "3credo|robertbuchanan",
+            "title": "3Credo",
+            "artist": "Robert Buchanan",
+            "http": 206,
+            "first_byte_ms": 8735,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "outtamymindlikemozart|ossiandox",
+            "title": "Outta My Mind (Like Mozart)",
+            "artist": "Ossian Dox",
+            "http": 206,
+            "first_byte_ms": 8127,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "outtamymindmp3|ossiandox",
+            "title": "outtamymind.mp3",
+            "artist": "Ossian Dox",
+            "http": 206,
+            "first_byte_ms": 8969,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "track104|léo472",
+            "title": "Track104",
+            "artist": "léo472",
+            "http": 302,
+            "first_byte_ms": 4987,
+            "audio_decoded": false,
+            "failure": "curl_exit_28"
+          },
+          {
+            "key": "músicaparatrabajaryconcentrarseymemorizarmozartmúsicaclásicarelajantedeviolin|leonardogonzalez",
+            "title": "Música para Trabajar y Concentrarse y Memorizar Mozart _ Música Clásica Relajante de Violin",
+            "artist": "Leonardo Gonzalez",
+            "http": 206,
+            "first_byte_ms": 9275,
+            "audio_decoded": true,
+            "failure": ""
+          }
+        ]
+      },
+      {
+        "provider": "ARCHIVE",
+        "query": "piano",
+        "candidate_count": 18,
+        "samples": [
+          {
+            "key": "pianonocturneno2alovingvenusbroughtyoustars|peterbillelarsen",
+            "title": "Piano Nocturne No. 2 (A Loving Venus Brought You Stars)",
+            "artist": "Peter Bille Larsen",
+            "http": 206,
+            "first_byte_ms": 8982,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "2peterbillelarsencreativepatriot|peterbillelarsen",
+            "title": "2-peterbillelarsen-creativepatriot",
+            "artist": "Peter Bille Larsen",
+            "http": 206,
+            "first_byte_ms": 7949,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "prokofievsuggestiondiabolique|edchang",
+            "title": "Prokofiev Suggestion Diabolique",
+            "artist": "Ed Chang",
+            "http": 206,
+            "first_byte_ms": 8908,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "prokofievtoccataop11|edchang",
+            "title": "Prokofiev Toccata Op. 11",
+            "artist": "Ed Chang",
+            "http": 206,
+            "first_byte_ms": 7362,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "20040716persistingresisting|tentativelyaconvenience",
+            "title": "2004.07.16 Persisting Resisting",
+            "artist": "tENTATIVELY, a cONVENIENCE",
+            "http": 206,
+            "first_byte_ms": 8508,
+            "audio_decoded": true,
+            "failure": ""
+          }
+        ]
+      },
+      {
+        "provider": "Audius",
+        "query": "Beethoven",
+        "candidate_count": 0,
+        "samples": []
+      },
+      {
+        "provider": "Audius",
+        "query": "Chopin",
+        "candidate_count": 13,
+        "samples": [
+          {
+            "key": "chopinraindropprélude|classical",
+            "title": "Chopin - Raindrop Prélude",
+            "artist": "Classical",
+            "http": 302,
+            "first_byte_ms": 7286,
+            "audio_decoded": false,
+            "failure": "curl_exit_28"
+          },
+          {
+            "key": "chopinsdream|wilhelm",
+            "title": "Chopin's Dream",
+            "artist": "wilhelm",
+            "http": 307,
+            "first_byte_ms": 10811,
+            "audio_decoded": false,
+            "failure": "curl_exit_28"
+          },
+          {
+            "key": "chopin|",
+            "title": "Chopin",
+            "artist": " ",
+            "http": 307,
+            "first_byte_ms": 9164,
+            "audio_decoded": false,
+            "failure": "curl_exit_28"
+          },
+          {
+            "key": "chopinnocturneop9no2|claudiatheviolinist",
+            "title": "Chopin - Nocturne op.9, No.2",
+            "artist": "Claudia The Violinist",
+            "http": 307,
+            "first_byte_ms": 6759,
+            "audio_decoded": false,
+            "failure": "curl_exit_28"
+          },
+          {
+            "key": "preludioopus28número4enmimenorchopin|hernánbrignani",
+            "title": "Preludio Opus 28 Número 4 en Mi menor - Chopin",
+            "artist": "Hernán Brignani",
+            "http": 307,
+            "first_byte_ms": 9510,
+            "audio_decoded": false,
+            "failure": "curl_exit_28"
+          }
+        ]
+      },
+      {
+        "provider": "Audius",
+        "query": "Johann Sebastian Bach",
+        "candidate_count": 1,
+        "samples": [
+          {
+            "key": "johannsebastianbachbwv0787no013partsinfoniainc|audiartist",
+            "title": "Johann Sebastian BACH - BWV - 0787 No - 01 3 - Part Sinfonia In C",
+            "artist": "Audiartist",
+            "http": 307,
+            "first_byte_ms": 8137,
+            "audio_decoded": false,
+            "failure": "curl_exit_28"
+          }
+        ]
+      },
+      {
+        "provider": "Audius",
+        "query": "Mozart",
+        "candidate_count": 0,
+        "samples": []
+      },
+      {
+        "provider": "Audius",
+        "query": "piano",
+        "candidate_count": 40,
+        "samples": [
+          {
+            "key": "pianofala|wn6",
+            "title": "Piano Fala",
+            "artist": "wn6",
+            "http": 302,
+            "first_byte_ms": 7235,
+            "audio_decoded": false,
+            "failure": "curl_exit_28"
+          },
+          {
+            "key": "zpianomedley|snomad1",
+            "title": "Z Piano Medley",
+            "artist": "SNOmad1🦄",
+            "http": 307,
+            "first_byte_ms": 10815,
+            "audio_decoded": false,
+            "failure": "curl_exit_28"
+          },
+          {
+            "key": "pianojamforstudyingandsleeping|snomad1",
+            "title": "Piano Jam For Studying and Sleeping",
+            "artist": "SNOmad1🦄",
+            "http": 200,
+            "first_byte_ms": 10670,
+            "audio_decoded": false,
+            "failure": "curl_exit_63"
+          },
+          {
+            "key": "whereismymindrainingpiano|snomad1",
+            "title": "Where Is My Mind Raining (Piano)",
+            "artist": "SNOmad1🦄",
+            "http": 307,
+            "first_byte_ms": 6983,
+            "audio_decoded": false,
+            "failure": "curl_exit_28"
+          },
+          {
+            "key": "pianocordasb1|arcinstalles13",
+            "title": "Piano cordas B1",
+            "artist": "arcinstalles13",
+            "http": 307,
+            "first_byte_ms": 9484,
+            "audio_decoded": false,
+            "failure": "curl_exit_28"
+          }
+        ]
+      },
+      {
+        "provider": "CCMIXTER",
+        "query": "Beethoven",
+        "candidate_count": 4,
+        "samples": [
+          {
+            "key": "beethovenodetojoy|coruscate",
+            "title": "Beethoven - Ode To Joy",
+            "artist": "coruscate",
+            "http": 403,
+            "first_byte_ms": 5173,
+            "audio_decoded": false,
+            "failure": "curl_exit_22"
+          },
+          {
+            "key": "beethovens9th|wolfsebastian",
+            "title": "Beethoven's 9th",
+            "artist": "wolf sebastian",
+            "http": 403,
+            "first_byte_ms": 5104,
+            "audio_decoded": false,
+            "failure": "curl_exit_22"
+          },
+          {
+            "key": "beethovens5thdimension|wolfsebastian",
+            "title": "Beethoven's 5th Dimension",
+            "artist": "wolf sebastian",
+            "http": 403,
+            "first_byte_ms": 4422,
+            "audio_decoded": false,
+            "failure": "curl_exit_22"
+          },
+          {
+            "key": "buddhistbeethoven|kirkoid",
+            "title": "Buddhist Beethoven",
+            "artist": "Kirkoid",
+            "http": 403,
+            "first_byte_ms": 3613,
+            "audio_decoded": false,
+            "failure": "curl_exit_22"
+          }
+        ]
+      },
+      {
+        "provider": "CCMIXTER",
+        "query": "Chopin",
+        "candidate_count": 4,
+        "samples": [
+          {
+            "key": "progressionlabschopinsnocturneincsharpminor|progressionlabs",
+            "title": "Progression Labs - Chopin's Nocturne in C Sharp Minor",
+            "artist": "Progression Labs",
+            "http": 403,
+            "first_byte_ms": 4948,
+            "audio_decoded": false,
+            "failure": "curl_exit_22"
+          },
+          {
+            "key": "chopinepreludeno5|hektorthilletcoffeeeurope",
+            "title": "CHOPINE PRELUDE NO.5",
+            "artist": "HEKTOR THILLET (coffeeeurope)",
+            "http": 403,
+            "first_byte_ms": 4900,
+            "audio_decoded": false,
+            "failure": "curl_exit_22"
+          },
+          {
+            "key": "chopinpreludeno20op28indamix|markneumann",
+            "title": "Chopin Prelude, No. 20, Op. 28 /Indamix/",
+            "artist": "Mark Neumann",
+            "http": 403,
+            "first_byte_ms": 4422,
+            "audio_decoded": false,
+            "failure": "curl_exit_22"
+          },
+          {
+            "key": "chopinnocturneopusposthumous72number1|cbarker31",
+            "title": "Chopin Nocturne, Opus Posthumous 72, Number 1",
+            "artist": "cbarker31",
+            "http": 403,
+            "first_byte_ms": 4030,
+            "audio_decoded": false,
+            "failure": "curl_exit_22"
+          }
+        ]
+      },
+      {
+        "provider": "CCMIXTER",
+        "query": "Johann Sebastian Bach",
+        "candidate_count": 0,
+        "samples": []
+      },
+      {
+        "provider": "CCMIXTER",
+        "query": "Mozart",
+        "candidate_count": 3,
+        "samples": [
+          {
+            "key": "mozartccmixterdrums|texasradiofish",
+            "title": "Mozart & ccMixter Drums",
+            "artist": "texasradiofish",
+            "http": 403,
+            "first_byte_ms": 5201,
+            "audio_decoded": false,
+            "failure": "curl_exit_22"
+          },
+          {
+            "key": "mozartpianosonatano16allegronoreverb|thealsajoproject",
+            "title": "Mozart - Piano Sonata No 16 Allegro - No Reverb",
+            "artist": "The Alsajo Project",
+            "http": 403,
+            "first_byte_ms": 5091,
+            "audio_decoded": false,
+            "failure": "curl_exit_22"
+          },
+          {
+            "key": "reloadedmozartpianosonatano16allegro|thealsajoproject",
+            "title": "Reloaded Mozart - Piano Sonata No. 16 - Allegro",
+            "artist": "The Alsajo Project",
+            "http": 403,
+            "first_byte_ms": 4637,
+            "audio_decoded": false,
+            "failure": "curl_exit_22"
+          }
+        ]
+      },
+      {
+        "provider": "CCMIXTER",
+        "query": "piano",
+        "candidate_count": 20,
+        "samples": [
+          {
+            "key": "3kings|stefankartenberg",
+            "title": "3 kings",
+            "artist": "Stefan Kartenberg",
+            "http": 403,
+            "first_byte_ms": 4719,
+            "audio_decoded": false,
+            "failure": "curl_exit_22"
+          },
+          {
+            "key": "calmingpianooctobersky|matthewcwright",
+            "title": "Calming Piano - \"October Sky\"",
+            "artist": "matthew_c_wright",
+            "http": 403,
+            "first_byte_ms": 4901,
+            "audio_decoded": false,
+            "failure": "curl_exit_22"
+          },
+          {
+            "key": "rainshadow|javolenus",
+            "title": "Rainshadow",
+            "artist": "Javolenus",
+            "http": 403,
+            "first_byte_ms": 4423,
+            "audio_decoded": false,
+            "failure": "curl_exit_22"
+          },
+          {
+            "key": "marchingwiththekings|radioontheshelf",
+            "title": "Marching With The Kings",
+            "artist": "Radioontheshelf",
+            "http": 403,
+            "first_byte_ms": 4453,
+            "audio_decoded": false,
+            "failure": "curl_exit_22"
+          },
+          {
+            "key": "obscuringphenomena|javolenus",
+            "title": "Obscuring Phenomena",
+            "artist": "Javolenus",
+            "http": 403,
+            "first_byte_ms": 4212,
+            "audio_decoded": false,
+            "failure": "curl_exit_22"
+          }
+        ]
+      },
+      {
+        "provider": "COMMONS",
+        "query": "Beethoven",
+        "candidate_count": 21,
+        "samples": [
+          {
+            "key": "beethovenprometheuscreaturesop43no14solodellasignoracassentini|ludwigvanbeethoven",
+            "title": "Beethoven Prometheus Creatures Op. 43 No. 14 - Solo della signora Cassentini",
+            "artist": "Ludwig van Beethoven",
+            "http": 206,
+            "first_byte_ms": 7130,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "deludwigvanbeethoven2varianten|mravinszky",
+            "title": "De-Ludwig van Beethoven (2 Varianten)",
+            "artist": "Mravinszky",
+            "http": 206,
+            "first_byte_ms": 7070,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "hyլյուդվիգվանբեթհովենludwigvanbeethoven|speakerarusikgrigoryanարուսիկգրիգորյանauthorsofthearticle",
+            "title": "Hy-Լյուդվիգ վան Բեթհովեն (Ludwig van Beethoven)",
+            "artist": "Speaker: Arusik Grigoryan / Արուսիկ Գրիգորյան\n\nAuthors of the article",
+            "http": 206,
+            "first_byte_ms": 6786,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "deludwigvanbeethoven|jeuwre",
+            "title": "De-Ludwig van Beethoven",
+            "artist": "Jeuwre",
+            "http": 206,
+            "first_byte_ms": 3960,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "ludwigvanbeethoventurkishmarch|ludwigvanbeethoven",
+            "title": "Ludwig van Beethoven - Turkish March",
+            "artist": "Ludwig van Beethoven",
+            "http": 206,
+            "first_byte_ms": 3580,
+            "audio_decoded": true,
+            "failure": ""
+          }
+        ]
+      },
+      {
+        "provider": "COMMONS",
+        "query": "Chopin",
+        "candidate_count": 33,
+        "samples": [
+          {
+            "key": "murielnguyenxuanchopinvalseopus641|frédéricchopin",
+            "title": "Muriel-Nguyen-Xuan-Chopin-valse-opus64-1",
+            "artist": "Frédéric Chopin",
+            "http": 206,
+            "first_byte_ms": 7079,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "chopinblackkeysflatgetudeexerciseplayerjmchan|jasonmchan",
+            "title": "Chopin Black-keys Flat G Etude (Exercise), player JMC, Han",
+            "artist": "Jason M. C., Han",
+            "http": 206,
+            "first_byte_ms": 7038,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "chopinscherzoincsharppianoperformancebyeldüendesüarez|chopin",
+            "title": "Chopin - Scherzo in C-sharp (Piano Performance by eldüendesüarez)",
+            "artist": "Chopin",
+            "http": 206,
+            "first_byte_ms": 6700,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "chopinfrédéricopus25twelvegrandetudesaminor2|frédéricchopin",
+            "title": "Chopin, Frédéric - Opus 25 - Twelve Grand Etudes - a minor (2)",
+            "artist": "Frédéric Chopin",
+            "http": 206,
+            "first_byte_ms": 3938,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "chopinwaltzineopposthpianoperformancebyeldüendesüarez|chopin",
+            "title": "Chopin - Waltz in E Op-Posth (Piano Performance by eldüendesüarez)",
+            "artist": "Chopin",
+            "http": 206,
+            "first_byte_ms": 3530,
+            "audio_decoded": true,
+            "failure": ""
+          }
+        ]
+      },
+      {
+        "provider": "COMMONS",
+        "query": "Johann Sebastian Bach",
+        "candidate_count": 25,
+        "samples": [
+          {
+            "key": "johnmichelcellojsbachcellosuite1ingallemande|johnmichel",
+            "title": "JOHN MICHEL CELLO-J S BACH CELLO SUITE 1 in G Allemande",
+            "artist": "John Michel",
+            "http": 206,
+            "first_byte_ms": 3712,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "johnmichelcellojsbachcellosuite1ingprelude|johannsebastianbach",
+            "title": "JOHN MICHEL CELLO-J S BACH CELLO SUITE 1 in G Prelude",
+            "artist": "Johann Sebastian Bach",
+            "http": 206,
+            "first_byte_ms": 3233,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "johannsebastianbachsonataingminorbwv1001prestoarrforaltosaxophonedavidhernandovitores|johannsebastianbach",
+            "title": "Johann Sebastian Bach - Sonata in G minor BWV 1001 Presto - Arr for alto saxophone - David Hernando Vitores",
+            "artist": "Johann Sebastian Bach",
+            "http": 206,
+            "first_byte_ms": 6872,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "dejohannsebastianbach|jeuwre",
+            "title": "De-Johann Sebastian Bach",
+            "artist": "Jeuwre",
+            "http": 206,
+            "first_byte_ms": 6919,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "dejohannsebastianbach|quedza",
+            "title": "De-Johann Sebastian Bach",
+            "artist": "Quedza",
+            "http": 206,
+            "first_byte_ms": 3914,
+            "audio_decoded": true,
+            "failure": ""
+          }
+        ]
+      },
+      {
+        "provider": "COMMONS",
+        "query": "Mozart",
+        "candidate_count": 26,
+        "samples": [
+          {
+            "key": "mozarteinekleinenachtmusik1allegro|wolfgangamadeusmozart",
+            "title": "Mozart - Eine kleine Nachtmusik - 1. Allegro",
+            "artist": "Wolfgang Amadeus Mozart",
+            "http": 206,
+            "first_byte_ms": 7043,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "turkeymarchformozartandmemoryjmchan|wolfgangamadeusmozart",
+            "title": "Turkey March for Mozart and Memory JMC, Han",
+            "artist": "Wolfgang Amadeus Mozart",
+            "http": 206,
+            "first_byte_ms": 7069,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "wolfgangamadeusmozartserenadek3753adagio|wolfgangamadeusmozart",
+            "title": "Wolfgang Amadeus Mozart - Serenade K.375 - 3. Adagio",
+            "artist": "Wolfgang Amadeus Mozart",
+            "http": 206,
+            "first_byte_ms": 6732,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "wolfgangamadeusmozartserenadek3754menuetto|membersofthesoniventorumwindquintetplusotherperformersoboeslailastorchandovehansonclarinetswilliammccollandjulieosterhornschristopherleubaanddavidcottrellbassoonsarthurgrossmanandterryewell",
+            "title": "Wolfgang Amadeus Mozart - Serenade K.375 - 4. Menuetto",
+            "artist": "members of the Soni Ventorum Wind Quintet, plus other performers.\n\nOboes: Laila Storch and Ove Hanson\nClarinets: William McColl and Julie Oster\nHorns: Christopher Leuba and David Cottrell\nBassoons: Arthur Grossman and Terry Ewell",
+            "http": 206,
+            "first_byte_ms": 3795,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "wolfgangamadeusmozartserenadek3752menuetto|wolfgangamadeusmozart",
+            "title": "Wolfgang Amadeus Mozart - Serenade K.375 - 2. Menuetto",
+            "artist": "Wolfgang Amadeus Mozart",
+            "http": 206,
+            "first_byte_ms": 3598,
+            "audio_decoded": true,
+            "failure": ""
+          }
+        ]
+      },
+      {
+        "provider": "COMMONS",
+        "query": "piano",
+        "candidate_count": 25,
+        "samples": [
+          {
+            "key": "outingchinesekidspianosongjunjunseditionselectedfromrealpianolesson|jasonmchan",
+            "title": "Outing- Chinese kids' Piano Song - Junjun's edition (selected from real piano lesson)",
+            "artist": "Jason M. C., Han",
+            "http": 206,
+            "first_byte_ms": 3347,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "coleportersiloveyoujmchanspianoedition|jasonmchan",
+            "title": "Cole Porter’s “I Love You” - JMC, Han's Piano Edition",
+            "artist": "Jason M. C., Han",
+            "http": 206,
+            "first_byte_ms": 6676,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "bluedanubeexerciseandvariationscollectionsinpianojmchan|jasonmchan",
+            "title": "Blue Danube (Exercise and variations-collections in piano) JMC, Han",
+            "artist": "Jason M. C., Han",
+            "http": 206,
+            "first_byte_ms": 6855,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "teamsongofchinayoungpioneerpianopupilchencao|jasonmchan",
+            "title": "Team-Song of China Young Pioneer, Piano Pupil - Chen Cao",
+            "artist": "Jason M. C., Han",
+            "http": 206,
+            "first_byte_ms": 3990,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "listentomothersoldstorypianopupilyiwencui|jasonmchan",
+            "title": "Listen to Mother's Old Story - Piano Pupil Yiwen, Cui",
+            "artist": "Jason M. C., Han",
+            "http": 206,
+            "first_byte_ms": 3526,
+            "audio_decoded": true,
+            "failure": ""
+          }
+        ]
+      },
+      {
+        "provider": "OPENVERSE",
+        "query": "Beethoven",
+        "candidate_count": 19,
+        "samples": [
+          {
+            "key": "beethovenludwigvansonatano30inemajorop1093gesangvollmitinnigsterempfindungandantemoltocantabileede|marcotezza",
+            "title": "Beethoven, Ludwig van: Sonata no. 30 in E major, op. 109 - 3. Gesangvoll, mit innigster Empfindung (Andante molto cantabile ed e",
+            "artist": "Marco Tezza",
+            "http": 206,
+            "first_byte_ms": 4320,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "beethovenlvanbagatelleno25inaminorwoo59andbia515füreliseforelise|onclassical",
+            "title": "Beethoven, L. van: Bagatelle No. 25 in A Minor (WoO 59 and Bia 515), 'Für Elise' (For Elise)",
+            "artist": "OnClassical",
+            "http": 206,
+            "first_byte_ms": 3838,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "beethovenlvanadieutothepianoanh15|onclassical",
+            "title": "Beethoven, L. van: Adieu to the Piano, Anh. 15",
+            "artist": "OnClassical",
+            "http": 206,
+            "first_byte_ms": 3593,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "beethovenludwigvansonatano30inemajorop1091vivace|marcotezza",
+            "title": "Beethoven, Ludwig van: Sonata no. 30 in E major, op. 109 - 1. Vivace",
+            "artist": "Marco Tezza",
+            "http": 206,
+            "first_byte_ms": 6594,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "beethovenlvanpianosonatano14incsharpminorop27no2moonlight|onclassical",
+            "title": "Beethoven, L. van: Piano Sonata No. 14 in C-sharp Minor, Op. 27 No. 2 'Moonlight'",
+            "artist": "OnClassical",
+            "http": 206,
+            "first_byte_ms": 6977,
+            "audio_decoded": true,
+            "failure": ""
+          }
+        ]
+      },
+      {
+        "provider": "OPENVERSE",
+        "query": "Chopin",
+        "candidate_count": 20,
+        "samples": [
+          {
+            "key": "fryderykchopinscherzoinbflatminorop31|onclassical",
+            "title": "Fryderyk Chopin: Scherzo in b-flat minor, Op. 31",
+            "artist": "OnClassical",
+            "http": 206,
+            "first_byte_ms": 4379,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "chopinfnocturneno2ineflatmajorop9no2|onclassical",
+            "title": "Chopin, F.: Nocturne No. 2 in E-flat Major, Op. 9, No. 2",
+            "artist": "OnClassical",
+            "http": 206,
+            "first_byte_ms": 3872,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "chopinflentocongranespressionenocturneno20incsharpminorp1no16kkiva16|onclassical",
+            "title": "Chopin, F.: Lento con gran espressione (Nocturne No. 20), in C-sharp Minor, P 1, No. 16, KKIVa/16",
+            "artist": "OnClassical",
+            "http": 206,
+            "first_byte_ms": 3567,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "chopinstudioop10n2|maurobertoli",
+            "title": "Chopin Studio op.10 n.2",
+            "artist": "Mauro Bertoli",
+            "http": 206,
+            "first_byte_ms": 6387,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "nocturninfminorfredericchopin|colinnewcomer",
+            "title": "Nocturn in F Minor, Frederic Chopin",
+            "artist": "Colin Newcomer",
+            "http": 206,
+            "first_byte_ms": 7057,
+            "audio_decoded": true,
+            "failure": ""
+          }
+        ]
+      },
+      {
+        "provider": "OPENVERSE",
+        "query": "Johann Sebastian Bach",
+        "candidate_count": 20,
+        "samples": [
+          {
+            "key": "johannsebastianbachpartitaincminorbwv826isinfonia|onclassical",
+            "title": "Johann Sebastian Bach: Partita in c-minor, BWV 826 - I.Sinfonia",
+            "artist": "OnClassical",
+            "http": 206,
+            "first_byte_ms": 3824,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "johannsebastianbachtriosonatainbflatmajor|artsomerville",
+            "title": "Johann Sebastian Bach: Trio Sonata in B flat Major",
+            "artist": "ARTSomerville",
+            "http": 206,
+            "first_byte_ms": 7256,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "johannsebastianbachgair|kangaroomusique",
+            "title": "Johann Sebastian Bach - G$=_Air_",
+            "artist": "Kangaroo MusiQue",
+            "http": 206,
+            "first_byte_ms": 6366,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "airjohannsebastianbach1685175004|ronnymatthesgemafreiemusikweihnachtsmusik",
+            "title": "Air - Johann Sebastian Bach (1685-1750) (04)",
+            "artist": "Ronny Matthes (Gemafreie Musik - Weihnachtsmusik)",
+            "http": 206,
+            "first_byte_ms": 6863,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "airjohannsebastianbach1685175004|ronnymatthespianistundkomponistgemafreiroyaltyfree",
+            "title": "Air - Johann Sebastian Bach (1685-1750) (04)",
+            "artist": "Ronny Matthes - Pianist und Komponist (GEMA-frei / Royalty Free)",
+            "http": 206,
+            "first_byte_ms": 5085,
+            "audio_decoded": true,
+            "failure": ""
+          }
+        ]
+      },
+      {
+        "provider": "OPENVERSE",
+        "query": "Mozart",
+        "candidate_count": 20,
+        "samples": [
+          {
+            "key": "mozartwasonatano16incmajork545iiandante|onclassical",
+            "title": "Mozart, W.A.: Sonata No. 16 in C Major, K. 545 - II. Andante",
+            "artist": "OnClassical",
+            "http": 206,
+            "first_byte_ms": 4445,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "wamozartquartetingminorkv478iallegroquartettoavos|onclassical",
+            "title": "W.A. Mozart - Quartet in G minor, KV 478 - I. Allegro - Quartetto Avos",
+            "artist": "OnClassical",
+            "http": 206,
+            "first_byte_ms": 7080,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "mozartsonatano12infmajorkv332iiiallegroassaijeongungyung|variousartists",
+            "title": "Mozart. Sonata No. 12 in F Major, KV 332 - III. Allegro assai - Jeong Ungyung",
+            "artist": "Various artists",
+            "http": 206,
+            "first_byte_ms": 6303,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "mozartwasonatano11inamajork331iiirondoallaturcaturkishmarch|onclassical",
+            "title": "Mozart, W.A.: Sonata No. 11 in A Major, K. 331 - III. Rondo alla turca (Turkish March)",
+            "artist": "OnClassical",
+            "http": 206,
+            "first_byte_ms": 6101,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "mozarthummelfantasinaonfigaro|gianlucaluisi",
+            "title": "Mozart-Hummel - Fantasina on Figaro",
+            "artist": "Gianluca Luisi",
+            "http": 206,
+            "first_byte_ms": 4647,
+            "audio_decoded": true,
+            "failure": ""
+          }
+        ]
+      },
+      {
+        "provider": "OPENVERSE",
+        "query": "piano",
+        "candidate_count": 20,
+        "samples": [
+          {
+            "key": "oldmovieragtimepiano|akashicrecords",
+            "title": "Old Movie Ragtime Piano",
+            "artist": "Akashic Records",
+            "http": 206,
+            "first_byte_ms": 4420,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "inspiringcinematicpianoversion1|makesound",
+            "title": "Inspiring Cinematic Piano (Version 1)",
+            "artist": "makesound",
+            "http": 206,
+            "first_byte_ms": 6941,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "ludwigthuillepianosextetinbflatmajorop6iiigavotte|onclassical",
+            "title": "Ludwig Thuille: Piano Sextet in B-flat major, Op. 6 - III.Gavotte",
+            "artist": "OnClassical",
+            "http": 206,
+            "first_byte_ms": 6839,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "christmasmerrychristmassilentnightpiano|frozensilence",
+            "title": "Christmas - Merry Christmas - Silent night (piano)",
+            "artist": "Frozen Silence",
+            "http": 206,
+            "first_byte_ms": 6327,
+            "audio_decoded": true,
+            "failure": ""
+          },
+          {
+            "key": "fallingstarspianoetorchestre|oursvince",
+            "title": "Falling Stars (Piano et orchestre)",
+            "artist": "Oursvince",
+            "http": 206,
+            "first_byte_ms": 5000,
+            "audio_decoded": true,
+            "failure": ""
+          }
+        ]
+      }
+    ]
+  },
+  "external_semantic_spot_checks": [
+    {
+      "platform": "YouTube Music",
+      "query": "周杰伦",
+      "url": "https://music.youtube.com/search?q=%E5%91%A8%E6%9D%B0%E4%BC%A6",
+      "exact_artist_match": [
+        {
+          "name": "Jay Chou",
+          "kind": "Artist",
+          "browse_id": "UCL2MDNdwEtV6aYUgNjFQGZA",
+          "result": "top card"
+        }
+      ]
+    },
+    {
+      "platform": "Spotify",
+      "query": "周杰伦",
+      "url": "https://open.spotify.com/search/%E5%91%A8%E6%9D%B0%E4%BC%A6",
+      "document_title": "Spotify – Web Player",
+      "exact_artist_match": null,
+      "reason": "Search HTML only identifies the submitted query. No artist cards were available in this response."
+    },
+    {
+      "platform": "YouTube Music",
+      "query": "Miriam Makeba",
+      "url": "https://music.youtube.com/search?q=Miriam%20Makeba",
+      "exact_artist_match": [
+        {
+          "name": "Miriam Makeba",
+          "kind": "Artist",
+          "browse_id": "UCtG-0YfpANb1eiCDlxWDJuQ",
+          "result": "top card"
+        }
+      ]
+    },
+    {
+      "platform": "Spotify",
+      "query": "Miriam Makeba",
+      "url": "https://open.spotify.com/search/Miriam%20Makeba",
+      "document_title": "Spotify – Web Player",
+      "exact_artist_match": null,
+      "reason": "Search HTML only identifies the submitted query. No artist cards were available in this response."
+    },
+    {
+      "platform": "YouTube Music",
+      "query": "Taylor Swift",
+      "url": "https://music.youtube.com/search?q=Taylor%20Swift",
+      "exact_artist_match": [
+        {
+          "name": "Taylor Swift",
+          "kind": "Artist",
+          "browse_id": "UCPC0L1d253x-KuMNwa05TpA",
+          "result": "top card"
+        }
+      ]
+    },
+    {
+      "platform": "Spotify",
+      "query": "Taylor Swift",
+      "url": "https://open.spotify.com/search/Taylor%20Swift",
+      "document_title": "Spotify – Web Player",
+      "exact_artist_match": null,
+      "reason": "Search HTML only identifies the submitted query. No artist cards were available in this response."
+    }
+  ]
+}
