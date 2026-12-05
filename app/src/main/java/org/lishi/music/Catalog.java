@@ -45,6 +45,10 @@ final class Catalog {
     }
 
     static String readJson(String address, boolean chart) throws Exception {
+        return readJson(address, chart, 2_000_000);
+    }
+
+    static String readJson(String address, boolean chart, int maxBytes) throws Exception {
         HttpURLConnection connection = (HttpURLConnection) new URL(address).openConnection();
         connection.setInstanceFollowRedirects(false);
         connection.setConnectTimeout(chart ? 15000 : 8000);
@@ -55,7 +59,7 @@ final class Catalog {
             int code = connection.getResponseCode();
             if (code != 200) throw new IOException("HTTP " + code);
             try (InputStream input = connection.getInputStream()) {
-                return new String(readBounded(input, 2_000_000), StandardCharsets.UTF_8);
+                return new String(readBounded(input, maxBytes), StandardCharsets.UTF_8);
             }
         } finally {
             connection.disconnect();
@@ -83,8 +87,9 @@ final class Catalog {
         String term = SearchMatch.lookupTerm(query);
         JSONArray rows = json(AUDIUS_BASE + "tracks/search?limit=40&offset=" + (page * 40)
                 + "&query=" + encode(term)).getJSONArray("data");
+        SearchDiagnostics.rows(rows.length());
         for (Track track : audiusTracks(rows, "")) {
-            if (SearchMatch.matches(query, track.title, track.creator, track.album)) result.add(track);
+            if (SearchDiagnostics.match(SearchMatch.matches(query, track.title, track.creator, track.album))) result.add(track);
         }
         return result;
     }
@@ -102,6 +107,7 @@ final class Catalog {
         JSONArray rows = json("https://itunes.apple.com/search?media=music&entity=song&limit=50&country="
                 + region + "&term=" + encode(term)
                 + (SearchMatch.artistQuery(query) ? "&attribute=artistTerm" : "")).getJSONArray("results");
+        SearchDiagnostics.rows(rows.length());
         ArrayList<Track> result = new ArrayList<>();
         for (int i = 0; i < rows.length(); i++) {
             JSONObject song = rows.optJSONObject(i);
@@ -110,7 +116,7 @@ final class Catalog {
             String album = song.optString("collectionName"), page = song.optString("trackViewUrl");
             if (title.isEmpty() || !Track.https(page)
                     || !java.net.URI.create(page).getHost().matches("(music|itunes)\\.apple\\.com")
-                    || !SearchMatch.matches(query, title, artist, album)) continue;
+                    || !SearchDiagnostics.match(SearchMatch.matches(query, title, artist, album))) continue;
             result.add(new Track(title, artist, "iTunes Store · " + region.toUpperCase(java.util.Locale.ROOT), "", "", "", page, album, "", ""));
         }
         return result;
@@ -169,6 +175,7 @@ final class Catalog {
     private static List<Track> audiusAlbums(String query) throws Exception {
         JSONArray albums = json(AUDIUS_BASE + "search/full?limit=20&query=" + encode(query))
                 .getJSONObject("data").getJSONArray("albums");
+        SearchDiagnostics.rows(albums.length());
         ArrayList<Track> result = new ArrayList<>();
         int fetched = 0;
         for (int i = 0; i < albums.length() && fetched < 5; i++) {
@@ -179,13 +186,14 @@ final class Catalog {
             String creator = owner == null ? "" : owner.optString("name");
             if (!album.optBoolean("is_album") || album.optBoolean("is_private")
                     || album.optBoolean("is_stream_gated") || !id.matches("[A-Za-z0-9]+")
-                    || !SearchMatch.matches(query, name, creator, "")) continue;
+                    || !SearchDiagnostics.match(SearchMatch.matches(query, name, creator, ""))) continue;
             JSONObject access = album.optJSONObject("access");
             if (access != null && !access.optBoolean("stream", true)) continue;
             fetched++;
             JSONArray songs = json(AUDIUS_BASE + "playlists/" + id + "/tracks?limit=50").getJSONArray("data");
+            SearchDiagnostics.rows(songs.length());
             for (Track track : audiusTracks(songs, name)) {
-                if ((SearchMatch.matches(query, track.title, track.creator, track.album)
+                if (SearchDiagnostics.match(SearchMatch.matches(query, track.title, track.creator, track.album)
                         || (!SearchMatch.artistQuery(query) && SearchMatch.matches(query, name, creator, "")))
                         && result.stream().noneMatch(t -> t.audio.equals(track.audio))) result.add(track);
             }
@@ -252,6 +260,7 @@ final class Catalog {
         JSONArray rows = found == null ? null : found.optJSONArray("pages");
         ArrayList<Track> result = new ArrayList<>();
         if (rows == null) return result;
+        SearchDiagnostics.rows(rows.length());
         List<JSONObject> ordered = new ArrayList<>();
         for (int i = 0; i < rows.length(); i++) ordered.add(rows.getJSONObject(i));
         ordered.sort(java.util.Comparator.comparingInt(row -> row.optInt("index")));
@@ -271,7 +280,7 @@ final class Catalog {
             String title = row.optString("title").replaceFirst("^File:", "").replaceFirst("\\.[^.]+$", "");
             String artist = android.text.Html.fromHtml(meta(metadata, "Artist"),
                     android.text.Html.FROM_HTML_MODE_LEGACY).toString().trim();
-            if (!SearchMatch.matches(query, title, artist, "")) continue;
+            if (!SearchDiagnostics.match(SearchMatch.matches(query, title, artist, ""))) continue;
             result.add(new Track(title, artist, "Wikimedia Commons", license, licenseUrl, audio, page,
                     "", "", audio));
         }
@@ -286,13 +295,14 @@ final class Catalog {
     private static List<Track> openverse(String query, int page) throws Exception {
         JSONArray rows = json("https://api.openverse.org/v1/audio/?category=music&page_size=40&page=" + (page + 1) + "&q="
                 + encode(query)).getJSONArray("results");
+        SearchDiagnostics.rows(rows.length());
         ArrayList<Track> result = new ArrayList<>();
         for (int i = 0; i < rows.length(); i++) {
             JSONObject row = rows.getJSONObject(i);
             Track track = new Track(row.optString("title"), row.optString("creator"), "Openverse",
                     row.optString("license"), row.optString("license_url"), row.optString("url"),
                     row.optString("foreign_landing_url"), "", row.optString("thumbnail"), "");
-            if (track.eligible() && SearchMatch.matches(query, track.title, track.creator, track.album)) result.add(track);
+            if (track.eligible() && SearchDiagnostics.match(SearchMatch.matches(query, track.title, track.creator, track.album))) result.add(track);
         }
         return result;
     }

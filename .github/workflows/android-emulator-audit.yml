@@ -2,7 +2,7 @@ name: Global Music Android emulator audit
 on:
   workflow_dispatch:
   push:
-    branches: [dev/global-music-audit]
+    branches: [dev/global-music-audit, release/0.5.2]
     paths:
       - 'app/**'
       - 'tests/android_smoke.py'
@@ -10,7 +10,7 @@ on:
 permissions:
   contents: read
 jobs:
-  android-35:
+  android-32:
     runs-on: macos-15-intel
     timeout-minutes: 22
     steps:
@@ -31,12 +31,12 @@ jobs:
           gradle --no-daemon :app:assembleDebug
       - uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 35
-          target: google_apis
+          api-level: 32
+          target: default
           arch: x86_64
-          profile: pixel_6
-          cores: 4
-          ram-size: 4096M
+          profile: pixel_4
+          cores: 2
+          ram-size: 3072M
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader -noaudio -no-boot-anim -no-snapshot -camera-back none
           script: python3 tests/android_smoke.py app/build/outputs/apk/debug/app-debug.apk

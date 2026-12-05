@@ -21,6 +21,14 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - name: Require production signing configuration
+        env:
+          STORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          SIGNING_CERT_SHA256: ${{ vars.ANDROID_SIGNING_CERT_SHA256 }}
+        run: bash scripts/sign-android.sh --check
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -52,25 +60,12 @@ jobs:
           STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-        run: |
-          set -euo pipefail
-          umask 077
-          key="$(mktemp)"
-          trap 'rm -f "$key"' EXIT
-          test -n "$STORE_B64"
-          printf '%s' "$STORE_B64" | base64 -d > "$key"
-          tools="$ANDROID_HOME/build-tools/34.0.0"
-          mkdir -p release
-          "$tools/zipalign" -p -f 4 app/build/outputs/apk/release/app-release-unsigned.apk "$RUNNER_TEMP/aligned.apk"
-          cd release
-          apk="Lishi-Music-Android-${TAG#v}.apk"
-          "$tools/apksigner" sign --ks "$key" --ks-key-alias "$KEY_ALIAS" --ks-pass env:STORE_PASSWORD --key-pass env:KEY_PASSWORD --out "$apk" "$RUNNER_TEMP/aligned.apk"
-          "$tools/apksigner" verify --verbose "$apk"
-          sha256sum "$apk" > SHA256SUMS.txt
+          SIGNING_CERT_SHA256: ${{ vars.ANDROID_SIGNING_CERT_SHA256 }}
+        run: bash scripts/sign-android.sh "${TAG#v}"
       - name: Publish verified build
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.tag }}
           EVIDENCE: ${{ inputs.device_test_reference }}
         run: |
-          gh release create "$TAG" --target "$GITHUB_SHA" --title "丽石音乐 $TAG" --notes "手机验收记录 $EVIDENCE" release/*.apk release/SHA256SUMS.txt LICENSE docs/UPSTREAM.md
+          gh release create "$TAG" --target "$GITHUB_SHA" --title "丽石音乐 $TAG" --notes "手机验收记录 $EVIDENCE" release/*.apk release/SHA256SUMS.txt release/apksigner.txt LICENSE docs/UPSTREAM.md

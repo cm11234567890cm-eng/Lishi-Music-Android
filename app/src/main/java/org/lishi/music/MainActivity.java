@@ -82,7 +82,7 @@ public final class MainActivity extends Activity {
     private String region;
     private String tr(String zh, String en) { return english ? en : zh; }
     private android.content.SharedPreferences settings() {
-        return getSharedPreferences("global_music_settings", MODE_PRIVATE);
+        return getSharedPreferences(RadioPolicy.SETTINGS, MODE_PRIVATE);
     }
     private void chooseLanguage() {
         String[] labels = {"简体中文", "English"};
@@ -95,9 +95,9 @@ public final class MainActivity extends Activity {
     }
 
     @Override public void onCreate(Bundle saved) {
-        boolean light = getSharedPreferences("global_music_settings", MODE_PRIVATE)
+        boolean light = getSharedPreferences(RadioPolicy.SETTINGS, MODE_PRIVATE)
                 .getString("theme", "system").equals("light");
-        String theme = getSharedPreferences("global_music_settings", MODE_PRIVATE).getString("theme", "system");
+        String theme = getSharedPreferences(RadioPolicy.SETTINGS, MODE_PRIVATE).getString("theme", "system");
         if (theme.equals("system")) light = (getResources().getConfiguration().uiMode
                 & android.content.res.Configuration.UI_MODE_NIGHT_MASK) != android.content.res.Configuration.UI_MODE_NIGHT_YES;
         setTheme(light ? android.R.style.Theme_Material_Light_NoActionBar : android.R.style.Theme_Material_NoActionBar);
@@ -449,6 +449,12 @@ public final class MainActivity extends Activity {
             tile(t.title,word(R.string.message_live_personal_listening_high_data_flac_no_downl, R.string.message_live_personal_listening_high_data_flac_no_downl_en),
                 ()->playTrack(t,java.util.Collections.singletonList(t)),WINE);
         }
+        if (cleartextRadioEnabled()) {
+            Track compatibility = new Track("Radio Paradise · MP3", "Live radio", "Radio Paradise",
+                    "Personal live listening", "", RadioPolicy.HTTP_PRESET, "https://radioparadise.com/");
+            tile(compatibility.title, word(R.string.cleartext_radio_stream, R.string.cleartext_radio_stream_en),
+                    () -> playTrack(compatibility, java.util.Collections.singletonList(compatibility)), SURFACE);
+        }
         addRow(results,button(word(R.string.message_all_countries, R.string.message_all_countries_en),()->showRadio("","")),
             button(word(R.string.message_current_region, R.string.message_current_region_en),()->showRadio(region,"")),
             button(word(R.string.message_zulu_radio, R.string.message_zulu_radio_en),()->showRadio("za","zulu")));
@@ -487,7 +493,9 @@ public final class MainActivity extends Activity {
                     String id = station.optString("stationuuid"), title = station.optString("name").trim();
                     if (!id.matches("[0-9a-fA-F-]{36}") || title.isEmpty()) continue;
                     String stream = station.optString("url_resolved");
-                    String label = stream.startsWith("http:") ? word(R.string.message_http_blocked, R.string.message_http_blocked_en) : "";
+                    if (stream.isEmpty()) stream = station.optString("url");
+                    String label = stream.regionMatches(true, 0, "http://", 0, 7)
+                            ? word(R.string.directory_http_only, R.string.directory_http_only_en) : "";
                     tile(title, label + station.optString("country") + " · " + station.optString("language")
                             + " · " + word(R.string.external, R.string.external_en),
                         () -> open("https://www.radio-browser.info/history/" + id), SURFACE);
@@ -550,6 +558,30 @@ public final class MainActivity extends Activity {
         clearPage(word(R.string.message_settings_and_help, R.string.message_settings_and_help_en));
         addRow(results, button(word(R.string.message_language, R.string.message_language_en), this::chooseLanguage), button(word(R.string.message_region, R.string.message_region_en), this::chooseRegion));
         results.addView(button(word(R.string.message_appearance, R.string.message_appearance_en), this::chooseTheme));
+        android.widget.Switch cleartext = new android.widget.Switch(this);
+        cleartext.setText(word(R.string.cleartext_radio_setting, R.string.cleartext_radio_setting_en));
+        cleartext.setTextColor(INK);
+        cleartext.setMinHeight(dp(48));
+        cleartext.setChecked(cleartextRadioEnabled());
+        cleartext.setOnCheckedChangeListener((view, enabled) -> {
+            if (enabled) {
+                new AlertDialog.Builder(this)
+                        .setTitle(word(R.string.cleartext_radio_setting, R.string.cleartext_radio_setting_en))
+                        .setMessage(word(R.string.cleartext_radio_risk, R.string.cleartext_radio_risk_en))
+                        .setPositiveButton(android.R.string.ok, (dialog, which) ->
+                                settings().edit().putBoolean(RadioPolicy.ALLOW_CLEARTEXT, true).apply())
+                        .setNegativeButton(android.R.string.cancel, (dialog, which) -> view.setChecked(false))
+                        .setOnCancelListener(dialog -> view.setChecked(false)).show();
+            } else {
+                settings().edit().putBoolean(RadioPolicy.ALLOW_CLEARTEXT, false).apply();
+                if (controller != null && controller.getCurrentMediaItem() != null
+                        && RadioPolicy.HTTP_PRESET.equals(controller.getCurrentMediaItem().mediaId)) {
+                    controller.stop();
+                    controller.clearMediaItems();
+                }
+            }
+        });
+        results.addView(cleartext);
         addRow(results, button(word(R.string.message_updates, R.string.message_updates_en), () -> open(RELEASES)), button(word(R.string.message_feedback, R.string.message_feedback_en), this::showFeedback));
         tile(word(R.string.message_music_source_center, R.string.message_music_source_center_en),word(R.string.message_built_in_and_community_sources, R.string.message_built_in_and_community_sources_en),this::showSourceCenter,WINE);
         tile(word(R.string.message_contribute_music_sources, R.string.message_contribute_music_sources_en), word(R.string.message_suggest_authorized_platforms_apis_radio_or_orig, R.string.message_suggest_authorized_platforms_apis_radio_or_orig_en),
@@ -1343,7 +1375,16 @@ public final class MainActivity extends Activity {
                 .setNegativeButton(word(R.string.message_close, R.string.message_close_en), null).show();
     }
 
+    private boolean cleartextRadioEnabled() {
+        return settings().getBoolean(RadioPolicy.ALLOW_CLEARTEXT, false);
+    }
+
     private void playTrack(Track track, List<Track> queue) {
+        if (RadioPolicy.HTTP_PRESET.equals(track.audio)
+                && (!track.source.equals("Radio Paradise") || !cleartextRadioEnabled())) {
+            toast(word(R.string.message_unencrypted_http_blocked, R.string.message_unencrypted_http_blocked_en));
+            return;
+        }
         if (!track.playable()) { showExternalTrack(track); return; }
         withPlayer(p -> {
             List<Track> snapshot = new ArrayList<>();
@@ -1706,7 +1747,10 @@ public final class MainActivity extends Activity {
     }
 
     private void open(String url) {
-        if (!Track.https(url)) return;
+        if (!ExternalLinks.allowed(url)) {
+            toast(word(R.string.external_link_blocked, R.string.external_link_blocked_en));
+            return;
+        }
         try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); }
         catch (RuntimeException ex) { toast(word(R.string.message_unable_to_open_page, R.string.message_unable_to_open_page_en)); }
     }

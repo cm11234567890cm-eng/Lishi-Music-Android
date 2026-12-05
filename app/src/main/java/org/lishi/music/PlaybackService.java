@@ -10,6 +10,8 @@ import androidx.media3.common.Player;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.datasource.DefaultDataSource;
 import androidx.media3.datasource.DefaultHttpDataSource;
+import androidx.media3.datasource.ResolvingDataSource;
+import java.io.IOException;
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory;
 import androidx.media3.exoplayer.ExoPlayer;
 import androidx.media3.session.MediaSession;
@@ -30,8 +32,15 @@ public final class PlaybackService extends MediaSessionService {
     @Override public void onCreate() {
         super.onCreate();
         DefaultHttpDataSource.Factory http = new DefaultHttpDataSource.Factory()
-                .setUserAgent(Catalog.AGENT).setConnectTimeoutMs(20_000).setReadTimeoutMs(20_000);
-        DefaultMediaSourceFactory sources = new DefaultMediaSourceFactory(new DefaultDataSource.Factory(this, http));
+                .setAllowCrossProtocolRedirects(false).setUserAgent(Catalog.AGENT).setConnectTimeoutMs(20_000).setReadTimeoutMs(20_000);
+        ResolvingDataSource.Factory guarded = new ResolvingDataSource.Factory(
+                new DefaultDataSource.Factory(this, http), spec -> {
+            String uri = spec.uri.toString();
+            if (!Track.https(uri) && !"content".equals(spec.uri.getScheme()) && !cleartextAllowed(uri))
+                throw new IOException("Media URL is not allowed");
+            return spec;
+        });
+        DefaultMediaSourceFactory sources = new DefaultMediaSourceFactory(guarded);
         ExoPlayer player = new ExoPlayer.Builder(this).setMediaSourceFactory(sources).build();
         player.setAudioAttributes(new AudioAttributes.Builder()
                 .setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_MUSIC).build(), true);
@@ -50,6 +59,11 @@ public final class PlaybackService extends MediaSessionService {
             }
         });
         positions.postDelayed(checkpoint, 4000);
+    }
+
+    private boolean cleartextAllowed(String uri) {
+        return RadioPolicy.permitsCleartext(uri,
+                getSharedPreferences(RadioPolicy.SETTINGS, MODE_PRIVATE).getBoolean(RadioPolicy.ALLOW_CLEARTEXT, false));
     }
 
     private android.content.SharedPreferences playbackState() {
@@ -82,7 +96,7 @@ public final class PlaybackService extends MediaSessionService {
             for (int i = 0; i < Math.min(rows.length(), 100); i++) {
                 org.json.JSONObject row = rows.getJSONObject(i);
                 String uri = row.optString("uri"), art = row.optString("art");
-                if (!Track.https(uri) && !uri.startsWith("content:")) continue;
+                if (!Track.https(uri) && !uri.startsWith("content:") && !cleartextAllowed(uri)) continue;
                 if (i <= preferences.getInt("index", 0)) start = queue.size();
                 MediaMetadata.Builder metadata = new MediaMetadata.Builder()
                         .setTitle(row.optString("title")).setArtist(row.optString("artist"))

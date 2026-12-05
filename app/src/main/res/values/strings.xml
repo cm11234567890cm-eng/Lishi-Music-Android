@@ -546,4 +546,14 @@
     <string name="message_waiting_en" formatted="false">"Waiting"</string>
     <string name="message_unable_to_open_page" formatted="false">"无法打开网页"</string>
     <string name="message_unable_to_open_page_en" formatted="false">"Unable to open page"</string>
+    <string name="external_link_blocked">链接不在允许的站点列表中</string>
+    <string name="external_link_blocked_en">Link host is not allowed</string>
+    <string name="cleartext_radio_setting">允许不加密电台流</string>
+    <string name="cleartext_radio_setting_en">Allow unencrypted radio streams</string>
+    <string name="cleartext_radio_risk">HTTP 流量可能被网络中的第三方读取或篡改。此开关仅允许列表中的 Radio Paradise 明文预设。其他电台目录仍仅提供外部入口。</string>
+    <string name="cleartext_radio_risk_en">Other parties on your network may read or modify HTTP traffic. This enables only the listed Radio Paradise HTTP preset. Other directory stations still open externally.</string>
+    <string name="cleartext_radio_stream">HTTP 明文 · 直播</string>
+    <string name="cleartext_radio_stream_en">Unencrypted HTTP · Live</string>
+    <string name="directory_http_only" formatted="false">"目录仅提供 HTTP 流 · "</string>
+    <string name="directory_http_only_en" formatted="false">"Directory lists an HTTP-only stream · "</string>
 </resources>

@@ -1,0 +1,50 @@
+name: Signed Android test APK
+on:
+  push:
+    branches: [release/0.5.2]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  signed-test:
+    if: github.repository == 'cm11234567890cm-eng/Lishi-Music-Android' && github.ref == 'refs/heads/release/0.5.2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require production signing configuration
+        env:
+          STORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          SIGNING_CERT_SHA256: ${{ vars.ANDROID_SIGNING_CERT_SHA256 }}
+        run: bash scripts/sign-android.sh --check
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: ''
+      - name: Build and lint
+        run: |
+          sdkmanager 'platforms;android-35' 'build-tools;34.0.0'
+          gradle --no-daemon :app:lintRelease :app:assembleRelease
+      - name: Sign and verify
+        env:
+          STORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          SIGNING_CERT_SHA256: ${{ vars.ANDROID_SIGNING_CERT_SHA256 }}
+        run: bash scripts/sign-android.sh 0.5.2-alpha
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Global-Music-Android-0.5.2-alpha-signed
+          path: release/
+          if-no-files-found: error
+          retention-days: 30

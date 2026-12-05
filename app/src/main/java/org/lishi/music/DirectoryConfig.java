@@ -3,42 +3,64 @@ package org.lishi.music;
 import android.content.Context;
 import android.content.SharedPreferences;
 import java.io.InputStream;
-import java.net.URI;
 import java.nio.charset.StandardCharsets;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
 final class DirectoryConfig {
     private static final String PATH = "catalog-directory.json";
-    private static final String REMOTE = "https://raw.githubusercontent.com/cm11234567890cm-eng/Lishi-Music-Android/dev/global-music-audit/app/src/main/assets/" + PATH;
+    private static final int MAX_BYTES = 65_536;
+    private static final long CACHE_MS = 86_400_000;
+    private static final String REMOTE = "https://raw.githubusercontent.com/cm11234567890cm-eng/Lishi-Music-Android/refs/heads/release/0.5.2/app/src/main/assets/" + PATH;
     private final SharedPreferences cache;
-    private JSONObject data;
+    private final Directory bundled;
+    private Directory active;
+
+    private record Directory(String[][] aliases, JSONArray playlists) {}
 
     DirectoryConfig(Context context) {
         cache = context.getSharedPreferences("catalog_directory", Context.MODE_PRIVATE);
+        Directory local = null;
         try (InputStream stream = context.getAssets().open(PATH)) {
-            apply(new String(Catalog.readBounded(stream, 65536), StandardCharsets.UTF_8));
-            String cached = cache.getString("data", "");
-            if (!cached.isEmpty()) apply(cached);
-        } catch (Exception ignored) { /* The compiled alias defaults remain available. */ }
+            local = validate(new String(Catalog.readBounded(stream, MAX_BYTES), StandardCharsets.UTF_8));
+        } catch (Exception ignored) { /* Keep compiled artist aliases if bundled data is unavailable. */ }
+        bundled = local;
+        activate(bundled);
+        if (System.currentTimeMillis() - cache.getLong("stable_updated", 0) < CACHE_MS) {
+            try {
+                activate(validate(cache.getString("stable_data", "")));
+            } catch (Exception ignored) { clearCache(); }
+        }
     }
 
-    synchronized JSONArray playlists() { return data == null ? new JSONArray() : data.optJSONArray("southAfricaPlaylists"); }
+    synchronized JSONArray playlists() { return active == null ? new JSONArray() : active.playlists(); }
 
     void refresh() {
-        if (System.currentTimeMillis() - cache.getLong("updated", 0) < 86400000L) return;
+        if (System.currentTimeMillis() - cache.getLong("stable_updated", 0) < CACHE_MS) return;
         try {
-            String response = Catalog.readJson(REMOTE, false);
-            apply(response);
-            cache.edit().putString("data", response).putLong("updated", System.currentTimeMillis()).apply();
-        } catch (Exception ignored) { /* Keep the last good directory. */ }
+            String response = Catalog.readJson(REMOTE, false, MAX_BYTES);
+            activate(validate(response));
+            cache.edit().putString("stable_data", response).putLong("stable_updated", System.currentTimeMillis()).apply();
+        } catch (Exception ignored) {
+            activate(bundled);
+            clearCache();
+        }
     }
 
-    private synchronized void apply(String raw) throws Exception {
-        if (raw.length() > 65536) throw new IllegalArgumentException("Directory too large");
+    private void clearCache() { cache.edit().remove("stable_data").remove("stable_updated").apply(); }
+
+    private synchronized void activate(Directory directory) {
+        active = directory;
+        if (directory != null) SearchMatch.setArtists(directory.aliases());
+    }
+
+    static Directory validate(String raw) throws Exception {
+        if (raw.getBytes(StandardCharsets.UTF_8).length > MAX_BYTES)
+            throw new IllegalArgumentException("Directory too large");
         JSONObject next = new JSONObject(raw);
         JSONArray rows = next.getJSONArray("artists"), playlists = next.getJSONArray("southAfricaPlaylists");
-        if (next.getInt("version") != 1 || rows.length() < 5 || rows.length() > 300 || playlists.length() > 50)
+        if (!Integer.valueOf(1).equals(next.get("version")) || next.length() != 3
+                || rows.length() < 5 || rows.length() > 300 || playlists.length() > 50)
             throw new IllegalArgumentException("Invalid directory");
         String[][] aliases = new String[rows.length()][];
         for (int i = 0; i < rows.length(); i++) {
@@ -46,19 +68,18 @@ final class DirectoryConfig {
             if (row.length() < 1 || row.length() > 12) throw new IllegalArgumentException("Invalid artist");
             aliases[i] = new String[row.length()];
             for (int j = 0; j < row.length(); j++) {
-                String name = row.getString(j);
-                if (name.trim().isEmpty() || name.length() > 100) throw new IllegalArgumentException("Invalid name");
+                if (!(row.get(j) instanceof String name) || name.trim().isEmpty() || name.length() > 100)
+                    throw new IllegalArgumentException("Invalid artist alias");
                 aliases[i][j] = name;
             }
         }
         for (int i = 0; i < playlists.length(); i++) {
             JSONObject entry = playlists.getJSONObject(i);
-            String url = entry.getString("url");
-            if (!Track.https(url) || !"music.apple.com".equals(URI.create(url).getHost())
-                    && !"freq.co.za".equals(URI.create(url).getHost()) || entry.getString("title").isEmpty())
+            if (entry.length() != 2 || !(entry.get("title") instanceof String title)
+                    || title.trim().isEmpty() || title.length() > 120 || !(entry.get("url") instanceof String url)
+                    || url.length() > 500 || !ExternalLinks.playlistAllowed(url))
                 throw new IllegalArgumentException("Invalid playlist");
         }
-        data = next;
-        SearchMatch.setArtists(aliases);
+        return new Directory(aliases, playlists);
     }
 }

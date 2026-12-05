@@ -27,17 +27,22 @@ final class PublicSources {
         return "";
     }
 
+    private static final int ARCHIVE_PAGE_SIZE = 10;
+
     static List<Track> archive(String query, int page) throws Exception {
         ArrayList<Track> out = new ArrayList<>();
         String phrase = query.replaceAll("[^\\p{L}\\p{N} ]", " ").trim();
         if (phrase.isEmpty()) return out;
         if (phrase.length() > 100) phrase = phrase.substring(0,100);
-        String q = "(collection:netlabels OR collection:opensource_audio OR collection:78rpm OR collection:etree) AND (mediatype:audio OR mediatype:etree) AND (title:\"" + phrase
+        String q = "(collection:netlabels OR collection:opensource_audio OR collection:78rpm"
+                + " OR collection:etree OR collection:musopen OR collection:audio_music)"
+                + " AND (mediatype:audio OR mediatype:etree) AND licenseurl:[* TO *] AND (title:\"" + phrase
                 + "\" OR creator:\"" + phrase + "\")";
         JSONObject search = new JSONObject(Catalog.readJson("https://archive.org/advancedsearch.php?q="
-                + enc(q) + "&fl%5B%5D=identifier&rows=8&page="+(page+1)+"&output=json", false));
+                + enc(q) + "&fl%5B%5D=identifier&rows=" + ARCHIVE_PAGE_SIZE + "&page=" + (page + 1)+"&output=json", false));
         JSONArray docs = search.getJSONObject("response").getJSONArray("docs");
-        for (int i=0; i<Math.min(8,docs.length()); i++) {
+        SearchDiagnostics.rows(docs.length());
+        for (int i=0; i<Math.min(ARCHIVE_PAGE_SIZE, docs.length()); i++) {
             String id = docs.getJSONObject(i).optString("identifier");
             if (!id.matches("[A-Za-z0-9][A-Za-z0-9._-]{0,99}") || id.contains("..")) continue;
             try {
@@ -63,14 +68,15 @@ final class PublicSources {
                             || name.contains("\\") || name.contains("..") || f.optBoolean("private")
                             || !f.optString("private").matches("(?i)(|false|0)")) continue;
                     String title = f.optString("title", name.substring(0,name.lastIndexOf('.')));
-                    if (!SearchMatch.matches(query,title,artist,album)) continue;
+                    SearchDiagnostics.archiveAudio();
+                    if (!SearchDiagnostics.match(SearchMatch.matches(query, title, artist, album))) continue;
                     String audio = "https://archive.org/download/"+id+"/"+enc(name).replace("+","%20");
                     if (out.stream().anyMatch(t -> t.audio.equals(audio))) continue;
                     Track t = new Track(title,artist,"Internet Archive",license,rights,audio,
                             "https://archive.org/details/"+id,album,"","");
                     if (t.eligible()) {out.add(t); count++;}
                 }
-            } catch (Exception ignored) { /* One unavailable item must not hide other items. */ }
+            } catch (Exception ignored) { SearchDiagnostics.archiveError(); }
         }
         return out;
     }
@@ -78,6 +84,7 @@ final class PublicSources {
     static List<Track> ccMixter(String query, int page) throws Exception {
         JSONArray rows = new JSONArray(Catalog.readJson("https://ccmixter.org/api/query?f=json&limit=20&offset="
                 + (page * 20) + "&searchp=" + enc(SearchMatch.lookupTerm(query)), false));
+        SearchDiagnostics.rows(rows.length());
         List<Track> result = new ArrayList<>();
         for (int i = 0; i < rows.length(); i++) {
             JSONObject row = rows.optJSONObject(i);
@@ -86,8 +93,8 @@ final class PublicSources {
             String rights = row.optString("license_url"), source = row.optString("file_page_url");
             String license = licenseCode(rights), tags = row.optString("upload_tags");
             if (!hostedAtMixter(source) || license.isEmpty() || artist.isEmpty()
-                    || title.isEmpty() || !SearchMatch.matches(query, title, artist, "")
-                        && (SearchMatch.artistQuery(query) || !SearchMatch.matches(query, tags, "", ""))) continue;
+                    || title.isEmpty() || !SearchDiagnostics.match(SearchMatch.matches(query, title, artist, "")
+                        || (!SearchMatch.artistQuery(query) && SearchMatch.matches(query, tags, "", "")))) continue;
             JSONArray files = row.optJSONArray("files");
             if (files == null) continue;
             for (int j = 0; j < files.length(); j++) {

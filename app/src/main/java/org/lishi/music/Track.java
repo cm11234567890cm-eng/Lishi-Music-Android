@@ -50,7 +50,10 @@ public final class Track {
         return audio.startsWith("content:") ? Kind.LOCAL : Kind.FULL;
     }
 
-    boolean playable() { return https(audio) || audio.startsWith("content:"); }
+    boolean playable() {
+        return https(audio) || audio.startsWith("content:")
+                || source.equals("Radio Paradise") && RadioPolicy.HTTP_PRESET.equals(audio);
+    }
 
     public boolean canDownload() {
         return https(download) && https(page) && (source.equals("Wikimedia Commons") || eligible());

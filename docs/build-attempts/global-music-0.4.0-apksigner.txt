@@ -1,0 +1,18 @@
+59e3a066341e07aab93c5b047fcf92c6cfd136b62a15f20bb9eef4612e4c1dce  Global-Music-Android-0.4.0-alpha.apk
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: C=US, O=Android, CN=Android Debug
+Signer #1 certificate SHA-256 digest: 5661b992127e5b4772822b9b421156e22dbccb60d92cf7ce480fe8981be6878f
+Signer #1 certificate SHA-1 digest: 4c44ddaf86736b82449efc880505a9df17179c8d
+Signer #1 certificate MD5 digest: ddbde1e8993a594240ee80bee4d914b0
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: 0c326e10de3c748ea5ad6ddcc9897d4b384d50a67283b4e354e89c3eb6166ac3
+Signer #1 public key SHA-1 digest: 9ebc5b47ec8feef658c41243668df18e4f901da6
+Signer #1 public key MD5 digest: b0d0399d662e3fd2f6aebcd3f4cd86e4

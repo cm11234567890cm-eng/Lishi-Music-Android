@@ -2,7 +2,7 @@ name: Android build and source checks
 on:
   workflow_dispatch:
   push:
-    branches: [main, dev/global-music-audit]
+    branches: [main, dev/global-music-audit, release/0.5.2]
   pull_request:
 permissions:
   contents: read
@@ -22,7 +22,7 @@ jobs:
       - name: License and URL policy tests
         run: |
           mkdir -p build/checks
-          javac -d build/checks app/src/main/java/org/lishi/music/Track.java tests/TrackTest.java
+          javac -d build/checks app/src/main/java/org/lishi/music/Track.java app/src/main/java/org/lishi/music/RadioPolicy.java tests/TrackTest.java
           java -cp build/checks TrackTest
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4

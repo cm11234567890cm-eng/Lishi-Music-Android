@@ -20,7 +20,7 @@ final class ProviderMatrix {
 
     public static void main(String[] args) throws Exception {
         String variant = args[0];
-        if (variant.equals("after")) {
+        if (!variant.equals("before")) {
             JSONArray artists = new JSONObject(Files.readString(Path.of(args[1]))).getJSONArray("artists");
             String[][] aliases = new String[artists.length()][];
             for (int i = 0; i < artists.length(); i++) {
@@ -53,6 +53,7 @@ final class ProviderMatrix {
     private static JSONObject probe(String group, String term, Catalog.Source source) {
         JSONObject record = new JSONObject().put("group", group).put("query", term).put("source", source.name());
         JSONArray rows = new JSONArray();
+        Object counters = startDiagnostics();
         try {
             if (source.name().equals("STORE")) paceStore();
             long start = System.nanoTime();
@@ -63,6 +64,22 @@ final class ProviderMatrix {
             }
             record.put("search_ms", (System.nanoTime() - start) / 1_000_000);
         } catch (Exception ex) { record.put("error", ex.getMessage() == null ? ex.getClass().getSimpleName() : ex.getMessage()); }
+        if (counters != null) {
+            try {
+                Class<?> type = counters.getClass();
+                for (String field : List.of("providerRows", "archiveAudioCandidates", "archiveItemFetchErrors", "strictMatchRejects"))
+                    record.put(field, type.getDeclaredField(field).getInt(counters));
+                type.getDeclaredMethod("finish").invoke(null);
+            } catch (ReflectiveOperationException ex) { throw new IllegalStateException(ex); }
+        }
         return record.put("rows", rows);
+    }
+
+    private static Object startDiagnostics() {
+        try {
+            return Class.forName("org.lishi.music.SearchDiagnostics").getDeclaredMethod("start").invoke(null);
+        } catch (ClassNotFoundException ex) {
+            return null;
+        } catch (ReflectiveOperationException ex) { throw new IllegalStateException(ex); }
     }
 }

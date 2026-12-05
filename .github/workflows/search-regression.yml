@@ -21,5 +21,5 @@ jobs:
       - name: Run search relevance regression
         run: |
           mkdir -p /tmp/lishi-search-test
-          javac -encoding UTF-8 -d /tmp/lishi-search-test app/src/main/java/org/lishi/music/Track.java app/src/main/java/org/lishi/music/SearchMatch.java tests/SearchMatchTest.java
+          javac -encoding UTF-8 -d /tmp/lishi-search-test app/src/main/java/org/lishi/music/Track.java app/src/main/java/org/lishi/music/RadioPolicy.java app/src/main/java/org/lishi/music/SearchMatch.java tests/SearchMatchTest.java
           java -cp /tmp/lishi-search-test org.lishi.music.SearchMatchTest

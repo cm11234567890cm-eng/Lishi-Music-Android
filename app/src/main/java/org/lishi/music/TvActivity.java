@@ -77,7 +77,7 @@ public final class TvActivity extends Activity {
             });
         }catch(Exception ex){failed(token);}});
     }
-    private void open(String url){if(!Track.https(url))return;try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(url)));}catch(Exception ex){status.setText(tr("此电视没有兼容的外部播放器","No compatible external player on this TV"));}}
+    private void open(String url){if(!ExternalLinks.allowed(url)){status.setText(tr("链接不在允许的站点列表中","Link host is not allowed"));return;}try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(url)));}catch(Exception ex){status.setText(tr("此电视没有兼容的外部播放器","No compatible external player on this TV"));}}
     private void failed(int token){runOnUiThread(()->{if(!isDestroyed()&&token==generation)status.setText(tr("加载失败，请重试","Loading failed; try again"));});}
     @Override protected void onDestroy(){generation++;worker.shutdownNow();if(future!=null)MediaController.releaseFuture(future);super.onDestroy();}
 }

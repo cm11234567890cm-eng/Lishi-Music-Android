@@ -4,6 +4,7 @@ import concurrent.futures
 import json
 import subprocess
 import threading
+import urllib.parse
 from collections import defaultdict
 from pathlib import Path
 
@@ -17,18 +18,31 @@ def check(url):
     stamp = (sample.stderr.decode(errors="replace").strip().splitlines() or ["000 0"])[-1].split()
     code, first_byte = (int(stamp[0]), round(1000 * float(stamp[1]))) if len(stamp) == 2 else (0, 0)
     decoded = False
+    reason = f"curl_exit_{sample.returncode}" if sample.returncode else "no_audio_bytes"
     if sample.returncode == 0 and sample.stdout:
         try:
             audio = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", "pipe:", "-map",
                                     "0:a:0", "-t", "0.25", "-f", "s16le", "pipe:"],
                                    input=sample.stdout, capture_output=True, timeout=4)
             decoded = audio.returncode == 0 and len(audio.stdout) > 0
+            reason = "" if decoded else "ffmpeg_no_decodable_audio"
         except subprocess.TimeoutExpired:
-            pass
-    return {"http": code, "first_byte_ms": first_byte, "audio_decoded": decoded}
+            reason = "ffmpeg_timeout"
+    return {"http": code, "first_byte_ms": first_byte, "audio_decoded": decoded, "failure": reason}
 
 
-def compare(records, probe):
+def external_probe(url):
+    probe = subprocess.run(["curl", "-sSL", "--proto", "=https", "--proto-redir", "=https",
+                            "--max-time", "12", "--max-filesize", "3000000", "--output", "/dev/null",
+                            "--user-agent", "Mozilla/5.0", "--write-out", "%{http_code} %{url_effective}", url],
+                           capture_output=True, text=True)
+    code, _, final_url = probe.stdout.partition(" ")
+    return {"url": url, "http": int(code or 0), "final_host": urllib.parse.urlparse(final_url).hostname,
+            "curl_exit": probe.returncode}
+
+
+
+def compare(records, probe, check_links=False):
     grouped = defaultdict(list)
     for row in records:
         grouped[row["group"], row["query"]].append(row)
@@ -51,10 +65,23 @@ def compare(records, probe):
             if sum(s["audio_decoded"] for s in samples) >= 3:
                 break
         decoded = sum(s["audio_decoded"] for s in samples)
+        checks = {}
+        if check_links and group != "古典器乐":
+            q = urllib.parse.quote(term)
+            apple_url = next((x["page"] for x in external.values() if x["source"].startswith("iTunes Store")),
+                             "https://music.apple.com/za/search?term=" + q)
+            for name, url in {"Apple": apple_url, "Spotify": "https://open.spotify.com/search/" + q,
+                              "YouTube Music": "https://music.youtube.com/search?q=" + q}.items():
+                checks[name] = external_probe(url)
         return {"group": group, "query": term, "unique_full": len(full), "external": len(external),
                        "unique_results": len(full.keys() | external.keys()), "decoded": decoded, "samples": samples,
                        "provider_errors": {r["source"]: r["error"] for r in rows if "error" in r},
-                "passed": len(full.keys() | external.keys()) >= 10 and decoded >= 3}
+                "diagnostics": {row["source"]: {key: row[key] for key in ("providerRows", "strictMatchRejects",
+                                  "archiveAudioCandidates", "archiveItemFetchErrors") if key in row}
+                                for row in rows},
+                "external_http_probes": checks,
+                "decode_failures": sum(not sample["audio_decoded"] for sample in samples),
+                "passed": group == "古典器乐" and len(full.keys() | external.keys()) >= 10 and decoded >= 3}
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as queries:
         return list(queries.map(summarize, sorted(grouped.items())))
 
@@ -76,7 +103,7 @@ def main():
                     futures[url] = pool.submit(check, url)
                 task = futures[url]
             return task.result()
-        result = {data["variant"]: compare(data["observations"], probe) for data in raw}
+        result = {data["variant"]: compare(data["observations"], probe, check_links=data["variant"] == "after") for data in raw}
     args.result.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
     print("| 检索词 | 前 结果/解码 | 后 结果/解码 | 后 达标 |")
     print("| --- | ---: | ---: | --- |")

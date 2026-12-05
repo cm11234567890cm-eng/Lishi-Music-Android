@@ -62,7 +62,9 @@ def create_music_fixture():
         adb("push", str(song), "/sdcard/Music/")
     adb("shell", "am", "broadcast", "-a", "android.intent.action.MEDIA_SCANNER_SCAN_FILE",
         "-d", "file:///sdcard/Music/GlobalAuditTone.wav")
-    adb("shell", "pm", "grant", PKG, "android.permission.READ_MEDIA_AUDIO")
+    sdk = int(adb("shell", "getprop", "ro.build.version.sdk").strip())
+    permission = "READ_MEDIA_AUDIO" if sdk >= 33 else "READ_EXTERNAL_STORAGE"
+    adb("shell", "pm", "grant", PKG, f"android.permission.{permission}")
 
 
 def controls(name, state):
@@ -74,6 +76,25 @@ def controls(name, state):
             return
         time.sleep(1)
     raise AssertionError(f"Expected media session state {state}: {name}")
+
+
+def capture_player():
+    for mode, setting in (("light", "no"), ("dark", "yes")):
+        adb("shell", "cmd", "uimode", "night", setting)
+        adb("shell", "am", "force-stop", PKG)
+        start()
+        tap(assert_ui(f"mini-player-{mode}", "Not playing", "尚未播放",
+                      "Not playing · Open player", "尚未播放 · 点击打开播放器"))
+        assert_ui(f"fullscreen-player-{mode}", "Queue", "队列")
+        assert_ui(f"fullscreen-player-{mode}", "Lyrics", "歌词")
+        image = adb("exec-out", "screencap", "-p")
+        if not image.startswith(b"\x89PNG\r\n\x1a\n"):
+            raise AssertionError(f"{mode} player screenshot is not a PNG")
+        (EVIDENCE / f"player-{mode}.png").write_bytes(image)
+        record(f"Full-screen player screenshot captured in {mode} theme on emulator")
+    adb("shell", "cmd", "uimode", "night", "no")
+    adb("shell", "am", "force-stop", PKG)
+    start()
 
 
 def verify_audio():
@@ -109,7 +130,8 @@ def main(apk):
         adb("shell", "wm", "dismiss-keyguard")
         start()
         assert_ui("portrait", "Global Music", "全球音乐")
-        record("Android 35 APK test install and foreground launch passed")
+        record("Android emulator APK test install and foreground launch passed")
+        capture_player()
         tap(assert_ui("nav-search", "Search", "搜索"))
         assert_ui("search-category", "Songs", "歌曲")
         assert_ui("search-category", "Albums", "专辑")
@@ -126,6 +148,11 @@ def main(apk):
         assert_ui("after-force-stop", "Global Music", "全球音乐")
         record("App force-stopped and relaunched")
         verify_audio()
+    except (AssertionError, subprocess.CalledProcessError, subprocess.TimeoutExpired) as error:
+        record(f"{type(error).__name__}: {error}")
+        if isinstance(error, (subprocess.CalledProcessError, subprocess.TimeoutExpired)):
+            record(f"adb stderr: {(error.stderr or b'').decode(errors='replace')}")
+        raise
     finally:
         try:
             (EVIDENCE / "android-runtime.txt").write_bytes(adb("logcat", "-d", "-s", "AndroidRuntime:E", timeout=20))
