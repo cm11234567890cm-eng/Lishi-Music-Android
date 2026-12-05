@@ -77,7 +77,7 @@ def compare(records, probe, check_links=False):
                        "unique_results": len(full.keys() | external.keys()), "decoded": decoded, "samples": samples,
                        "provider_errors": {r["source"]: r["error"] for r in rows if "error" in r},
                 "diagnostics": {row["source"]: {key: row[key] for key in ("providerRows", "strictMatchRejects",
-                                  "archiveAudioCandidates", "archiveItemFetchErrors") if key in row}
+                                  "archiveAudioCandidates", "archiveItemFetchErrors", "commercialRightsRejects") if key in row}
                                 for row in rows},
                 "external_http_probes": checks,
                 "decode_failures": sum(not sample["audio_decoded"] for sample in samples),

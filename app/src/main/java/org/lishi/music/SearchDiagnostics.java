@@ -7,6 +7,7 @@ final class SearchDiagnostics {
     int archiveAudioCandidates;
     int archiveItemFetchErrors;
     int strictMatchRejects;
+    int commercialRightsRejects;
 
     static SearchDiagnostics start() {
         SearchDiagnostics result = new SearchDiagnostics();
@@ -29,6 +30,11 @@ final class SearchDiagnostics {
     static void archiveError() {
         SearchDiagnostics active = ACTIVE.get();
         if (active != null) active.archiveItemFetchErrors++;
+    }
+
+    static void commercialReject() {
+        SearchDiagnostics active = ACTIVE.get();
+        if (active != null) active.commercialRightsRejects++;
     }
 
     static boolean match(boolean matched) {

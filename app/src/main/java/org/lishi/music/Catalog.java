@@ -26,7 +26,7 @@ final class Catalog {
 
         List<Track> search(String query, int page, String region) throws Exception {
             if (page < 0 || page > 4) throw new IOException("Page out of range");
-            return switch (this) {
+            List<Track> tracks = switch (this) {
                 case AUDIUS -> audius(query, page);
                 case AUDIUS_ALBUMS -> page == 0 ? audiusAlbums(query) : java.util.Collections.emptyList();
                 case COMMONS -> commons(query, page);
@@ -35,7 +35,18 @@ final class Catalog {
                 case CCMIXTER -> PublicSources.ccMixter(query, page);
                 case STORE -> page == 0 ? storeSongs(query, region) : java.util.Collections.emptyList();
             };
+            return this == STORE ? tracks : withOpenRecordingRights(query, tracks);
         }
+    }
+
+    static List<Track> withOpenRecordingRights(String query, List<Track> tracks) {
+        boolean externalQuery = SearchMatch.externalArtist(query);
+        List<Track> allowed = new ArrayList<>(tracks.size());
+        for (Track track : tracks) {
+            if (externalQuery || SearchMatch.externalArtist(track.creator)) SearchDiagnostics.commercialReject();
+            else allowed.add(track);
+        }
+        return allowed;
     }
 
     private static JSONObject json(String address) throws Exception { return json(address, false); }
@@ -168,8 +179,8 @@ final class Catalog {
     }
 
     static List<Track> trending() throws Exception {
-        return audiusTracks(json(AUDIUS_BASE + "tracks/trending?limit=20")
-                .getJSONArray("data"), "");
+        return withOpenRecordingRights("", audiusTracks(json(AUDIUS_BASE + "tracks/trending?limit=20")
+                .getJSONArray("data"), ""));
     }
 
     private static List<Track> audiusAlbums(String query) throws Exception {
@@ -293,8 +304,10 @@ final class Catalog {
     }
 
     private static List<Track> openverse(String query, int page) throws Exception {
-        JSONArray rows = json("https://api.openverse.org/v1/audio/?category=music&page_size=40&page=" + (page + 1) + "&q="
-                + encode(query)).getJSONArray("results");
+        // The public API caps anonymous requests at 20 results.
+        String pageParam = page == 0 ? "" : "&page=" + (page + 1);
+        JSONArray rows = json("https://api.openverse.org/v1/audio/?category=music&page_size=20&q="
+                + encode(query) + pageParam).getJSONArray("results");
         SearchDiagnostics.rows(rows.length());
         ArrayList<Track> result = new ArrayList<>();
         for (int i = 0; i < rows.length(); i++) {

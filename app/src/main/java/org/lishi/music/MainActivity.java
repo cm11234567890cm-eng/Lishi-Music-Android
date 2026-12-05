@@ -870,7 +870,8 @@ public final class MainActivity extends Activity {
                     if (request != requestNumber || isDestroyed()) return;
                     reports.add(message);
                     for (Track track : received) {
-                        if (!artist.isEmpty() && !SearchMatch.sameArtist(artist, track.creator)) continue;
+                        if (!artist.isEmpty() && (!SearchMatch.sameArtist(artist, track.creator)
+                                || track.playable() && SearchMatch.externalArtist(artist))) continue;
                         if (searchCandidates.stream().noneMatch(x -> x.kind() == track.kind()
                                 && (x.playable() ? x.audio.equals(track.audio) : x.page.equals(track.page))))
                             searchCandidates.add(track);
@@ -900,6 +901,7 @@ public final class MainActivity extends Activity {
 
     private void addPlatforms(LinearLayout target, String term, String applePage) {
         String escaped = Uri.encode(term);
+        target.addView(text(word(R.string.external, R.string.external_en), 13));
         addRow(target,
                 button("Apple Music", () -> open(Track.https(applePage) ? applePage :
                         "https://music.apple.com/" + region + "/search?term=" + escaped)),

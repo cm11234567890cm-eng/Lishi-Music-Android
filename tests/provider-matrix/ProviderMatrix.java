@@ -67,7 +67,7 @@ final class ProviderMatrix {
         if (counters != null) {
             try {
                 Class<?> type = counters.getClass();
-                for (String field : List.of("providerRows", "archiveAudioCandidates", "archiveItemFetchErrors", "strictMatchRejects"))
+                for (String field : List.of("providerRows", "archiveAudioCandidates", "archiveItemFetchErrors", "strictMatchRejects", "commercialRightsRejects"))
                     record.put(field, type.getDeclaredField(field).getInt(counters));
                 type.getDeclaredMethod("finish").invoke(null);
             } catch (ReflectiveOperationException ex) { throw new IllegalStateException(ex); }

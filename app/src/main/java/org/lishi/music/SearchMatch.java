@@ -12,6 +12,25 @@ final class SearchMatch {
         {"Beyond"}
     };
 
+    private static final java.util.Set<String> EXTERNAL_ARTISTS = new java.util.HashSet<>(
+            java.util.Arrays.asList("周杰伦", "周杰倫", "jaychou", "刘德华", "劉德華", "andylau", "lautakwah",
+                    "张学友", "張學友", "jackycheung", "cheunghokyau", "邓丽君", "鄧麗君", "teresateng",
+                    "beyond", "beyond乐队", "beyond樂隊", "taylorswift", "adele", "edsheeran", "michaeljackson",
+                    "thebeatles", "busimhlongo", "brendafassie", "miriammakeba", "hughmasekela",
+                    "ladysmithblackmambazo", "王菲", "fayewong", "陈奕迅", "陳奕迅", "easonchan",
+                    "林俊杰", "林俊傑", "jjlin", "梅艳芳", "梅艷芳", "anitamui", "张国荣", "張國榮",
+                    "lesliecheung", "李宗盛", "jonathanlee", "邓紫棋", "鄧紫棋", "gem", "gloriatang"));
+
+    static boolean externalArtist(String value) {
+        String name = normalize(value);
+        if (EXTERNAL_ARTISTS.contains(name)) return true;
+        for (String[] group : artists) {
+            if (!EXTERNAL_ARTISTS.contains(normalize(group[0]))) continue;
+            for (String alias : group) if (name.equals(normalize(alias))) return true;
+        }
+        return false;
+    }
+
     static void setArtists(String[][] groups) { artists = groups; }
 
     static String lookupTerm(String value) {

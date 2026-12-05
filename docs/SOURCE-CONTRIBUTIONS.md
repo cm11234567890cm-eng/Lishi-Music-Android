@@ -31,7 +31,7 @@ The bilingual issue template accepts source suggestions. Personal HTTPS imports 
 | Audius | 仅公开、未受限的曲目流。显示作者及来源。没有下载入口。 | [API](https://api.audius.co/v1)、[条款](https://audius.co/legal/terms-of-use) |
 | Openverse（部分录音由 ccMixter 等提供） | 仅音乐类、具备已识别 CC 或公版标记、来源页和 HTTPS 流的条目。索引有误时以原始权利声明为准。 | [API](https://docs.openverse.org/api/)、[ccMixter 条款](https://www.digit.ccmixter.org/terms) |
 | Wikimedia Commons | 仅链接和文件页均有效、类型为音频并满足许可筛选的录音。展示原作者、来源及许可，符合现有规则时可下载原文件。 | [API 访问政策](https://www.mediawiki.org/wiki/Wikimedia_APIs/Access_policy)、[再利用](https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia) |
-| Internet Archive | 查询 netlabels、opensource_audio、78rpm、etree、musopen、audio_music。搜索端要求存在许可字段，应用端再核验标准许可 URL。集合名和公版作曲家身份均不足以证明录音授权。逐条要求明确、可验证的 CC/公版许可，排除限制访问项目及私有文件，只在线播放。 | [高级搜索](https://archive.org/advancedsearch.php)、[Musopen 集合](https://archive.org/details/musopen)、[Music 集合](https://archive.org/details/audio_music)、[元数据许可字段](https://internetarchive.readthedocs.io/en/stable/metadata.html)、[使用条款](https://archive.org/about/terms.php) |
+| Internet Archive | 查询 netlabels、opensource_audio、78rpm、etree、musopen、George Blood 和 Hessel Digital Library。搜索端要求存在许可字段，应用端再核验标准许可 URL。集合名和公版作曲家身份均不足以证明录音授权。逐条要求明确、可验证的 CC/公版许可，排除限制访问项目及私有文件，只在线播放。 | [高级搜索](https://archive.org/advancedsearch.php)、[Musopen 集合](https://archive.org/details/musopen)、[George Blood 集合](https://archive.org/details/georgeblood)、[Hessel Digital Library 集合](https://archive.org/details/hessel-digital-library)、[元数据许可字段](https://internetarchive.readthedocs.io/en/stable/metadata.html)、[使用条款](https://archive.org/about/terms.php) |
 | Radio Browser | DNS 发现官方镜像，重试其它镜像。目录数据只提供外部收听和资料链接，纯 HTTP 电台仍禁止内播。目录不授予直播内容使用许可。 | [API](https://api.radio-browser.info/) |
 | Radio Paradise | 官方外部播放器预设，供个人直播收听。默认 HTTPS；用户确认风险后可开启一条官方 HTTP 兼容流，关闭开关立即停止正在播放的该流。 | [官方收听方式](https://radioparadise.com/listen/stream-links) |
 | MusicBrainz | 歌手、专辑与录音资料。采用公共接口限速，不作为音频。 | [API](https://musicbrainz.org/doc/MusicBrainz_API)、[许可](https://musicbrainz.org/doc/MusicBrainz_License) |
@@ -52,6 +52,6 @@ Deezer 社区经理确认暂不接受新的 API 应用注册。 [Deezer 官方�
 
 1. 用你自己的账号打开 [Jamendo Developer Portal](https://devportal.jamendo.com/)，注册或登录开发者账号。
 2. 创建 Application，填写名称 Global Music Android、[项目地址](https://github.com/cm11234567890cm-eng/Lishi-Music-Android)和用途。说明应用为非商业、无广告的安卓播放器，只计划按许可在线播放，显示作者、Jamendo 来源、曲目页和逐曲许可。
-3. 阅读并接受 [Jamendo API Terms of Use](https://devportal.jamendo.com/api_terms_of_use)，选择默认只读权限。公开试听目录不使用访问用户资料的写权限。
+3. 阅读并接受 [Jamendo API Terms of Use](https://devportal.jamendo.com/api_terms_of_use)，选择默认只读权限。公开目录不使用访问用户资料的写权限。
 4. 在该 Application 中查看自己的 client_id。[官方认证文档](https://developer.jamendo.com/v3.0/authentication)将其称为应用私有 ID。上线前先通过 Jamendo 确认可公开分发的客户端部署方式。保管好账号信息及任何 OAuth 凭据。
 5. 接入前核对逐曲 [授权及下载字段](https://developer.jamendo.com/v3.0/tracks)、API 调用配额和署名要求。API 条款限制构建用于缓存或离线访问 Jamendo 内容的应用。计划中的 Jamendo 功能为在线收听。0.5.2 未启用 Jamendo，未使用公共演示 ID。

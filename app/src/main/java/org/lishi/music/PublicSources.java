@@ -35,7 +35,7 @@ final class PublicSources {
         if (phrase.isEmpty()) return out;
         if (phrase.length() > 100) phrase = phrase.substring(0,100);
         String q = "(collection:netlabels OR collection:opensource_audio OR collection:78rpm"
-                + " OR collection:etree OR collection:musopen OR collection:audio_music)"
+                + " OR collection:etree OR collection:musopen OR collection:georgeblood OR collection:hessel-digital-library)"
                 + " AND (mediatype:audio OR mediatype:etree) AND licenseurl:[* TO *] AND (title:\"" + phrase
                 + "\" OR creator:\"" + phrase + "\")";
         JSONObject search = new JSONObject(Catalog.readJson("https://archive.org/advancedsearch.php?q="
