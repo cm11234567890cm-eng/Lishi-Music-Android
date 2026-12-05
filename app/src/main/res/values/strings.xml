@@ -358,22 +358,16 @@
     <string name="message_south_africa_languages_and_cultures_en" formatted="false">"South Africa · Languages and cultures"</string>
     <string name="message_curated_playlists_external_playback" formatted="false">"精选歌单 · 官方外部播放"</string>
     <string name="message_curated_playlists_external_playback_en" formatted="false">"Curated playlists · external playback"</string>
-    <string name="message_south_africa_top_100_apple_music" formatted="false">"南非 Top 100 · Apple Music"</string>
-    <string name="message_south_africa_top_100_apple_music_en" formatted="false">"South Africa Top 100 · Apple Music"</string>
     <string name="message_language_discovery_not_a_verified_language_char" formatted="false">" · 语言探索（非已核实语言排行榜）"</string>
     <string name="message_language_discovery_not_a_verified_language_char_en" formatted="false">" · Language discovery (not a verified language chart)"</string>
     <string name="message_maskandi_hits" formatted="false">"祖鲁传统风格：Maskandi 热门歌单"</string>
     <string name="message_maskandi_hits_en" formatted="false">"Maskandi Hits"</string>
-    <string name="message_apple_music_playlist_external_playback" formatted="false">"Apple Music 官方歌单 · 外部播放"</string>
-    <string name="message_apple_music_playlist_external_playback_en" formatted="false">"Apple Music playlist · External playback"</string>
     <string name="message_maskandi_essentials" formatted="false">"Maskandi 经典歌单"</string>
     <string name="message_maskandi_essentials_en" formatted="false">"Maskandi Essentials"</string>
     <string name="message_zulu_radio_directory" formatted="false">"祖鲁语电台目录"</string>
     <string name="message_zulu_radio_directory_en" formatted="false">"Zulu radio directory"</string>
     <string name="message_maskandi_artist_discovery" formatted="false">"Maskandi 代表音乐人"</string>
     <string name="message_maskandi_artist_discovery_en" formatted="false">"Maskandi artist discovery"</string>
-    <string name="message_artists_from_apple_music_maskandi_mbaqanga_song" formatted="false">"来自 Apple Music 的 Maskandi &amp; Mbaqanga 专区；不代表每首歌曲均为祖鲁语。"</string>
-    <string name="message_artists_from_apple_music_maskandi_mbaqanga_song_en" formatted="false">"Artists from Apple Music Maskandi &amp; Mbaqanga; song languages may vary."</string>
     <string name="message_official_music_search" formatted="false">"官方音乐搜索"</string>
     <string name="message_official_music_search_en" formatted="false">"Official music search"</string>
     <string name="message_sabc_isizulu_radio_music_and_talk_external_list" formatted="false">"SABC 祖鲁语广播 · 音乐及节目 · 外部收听"</string>
@@ -388,8 +382,6 @@
     <string name="message_search_candidates_by_language_keyword_en" formatted="false">"Search candidates by language keyword"</string>
     <string name="message_browse_south_african_music" formatted="false">"浏览南非官方音乐专区"</string>
     <string name="message_browse_south_african_music_en" formatted="false">"Browse South African music"</string>
-    <string name="message_loading_apple_music_chart" formatted="false">" · 正在加载 Apple Music 榜单…"</string>
-    <string name="message_loading_apple_music_chart_en" formatted="false">" · Loading Apple Music chart…"</string>
     <string name="message_open_official_chart_external" formatted="false">"打开官方音乐榜（外部）"</string>
     <string name="message_open_official_chart_external_en" formatted="false">"Open official chart (external)"</string>
     <string name="message_chinese_music_artists_and_albums" formatted="false">"华语歌手与专辑"</string>

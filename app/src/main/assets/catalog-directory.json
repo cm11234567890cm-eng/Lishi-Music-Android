@@ -13,10 +13,6 @@
     ["Chopin", "Frédéric Chopin", "肖邦"], ["Johann Sebastian Bach", "J. S. Bach", "巴赫"]
   ],
   "southAfricaPlaylists": [
-    {"title":"Afrikaanse Treffers","url":"https://music.apple.com/za/playlist/afrikaanse-treffers/pl.d53562a8140e48169fb85dcebe61b1b0"},
-    {"title":"Maskandi Hits","url":"https://music.apple.com/za/playlist/maskandi-hits/pl.1b3f12458535471d97fc6891a7487b07"},
-    {"title":"Amapiano Lifestyle","url":"https://music.apple.com/us/playlist/amapiano-lifestyle/pl.c636d9c5362c49da8e3eb3834ebb0924"},
-    {"title":"Mzansi Gospel","url":"https://music.apple.com/za/playlist/mzansi-gospel/pl.8331724dbff7470b998d3f3efb4f151f"},
     {"title":"Frequency SA charts","url":"https://freq.co.za/charts/"}
   ]
 }

@@ -356,7 +356,7 @@ public final class MainActivity extends Activity {
     private void showDiscover() {
         currentPage = this::showDiscover;
         clearPage(word(R.string.message_discover, R.string.message_discover_en));
-        tile(word(R.string.message_world_charts, R.string.message_world_charts_en), word(R.string.message_external_official_platforms, R.string.message_external_official_platforms_en), this::showChartsHub, WINE);
+        tile(tr("地区发现", "Regional discovery"), tr("电台和语言", "Radio and languages"), this::showRegionsHub, WINE);
         tile(word(R.string.message_scenes, R.string.message_scenes_en), "", this::showScenes, SURFACE);
         tile(word(R.string.message_languages, R.string.message_languages_en), "", () -> selectRegion("za"), SURFACE);
         tile(word(R.string.message_artist_metadata, R.string.message_artist_metadata_en), "", this::showArtistDirectory, SURFACE);
@@ -506,9 +506,9 @@ public final class MainActivity extends Activity {
         });
     }
 
-    private void showChartsHub() {
-        currentPage = this::showChartsHub;
-        clearPage(word(R.string.message_world_charts_choose_region, R.string.message_world_charts_choose_region_en));
+    private void showRegionsHub() {
+        currentPage = this::showRegionsHub;
+        clearPage(tr("选择地区", "Choose a region"));
         String[][] regions = {{"cn","中国","China"},{"za","南非","South Africa"},{"us","美国","USA"},
             {"gb","英国","UK"},{"jp","日本","Japan"},{"kr","韩国","South Korea"},
             {"in","印度","India"},{"br","巴西","Brazil"}};
@@ -518,11 +518,11 @@ public final class MainActivity extends Activity {
                 button(tr(b[1],b[2]), () -> selectRegion(b[0])));
         }
         tile(word(R.string.message_all_countries_and_regions, R.string.message_all_countries_and_regions_en), word(R.string.message_choose_another_region, R.string.message_choose_another_region_en), this::chooseRegion, SURFACE);
-        tile(word(R.string.message_current_region_chart, R.string.message_current_region_chart_en), region.toUpperCase(java.util.Locale.ROOT), () -> showCountryChart(region), WINE);
+        tile(tr("当前地区", "Current region"), region.toUpperCase(java.util.Locale.ROOT), () -> showRegionDiscovery(region), WINE);
         tile(word(R.string.message_audius_trending, R.string.message_audius_trending_en), word(R.string.message_separate_playable_source_not_a_national_chart, R.string.message_separate_playable_source_not_a_national_chart_en), this::showTrending, SURFACE);
     }
     private void selectRegion(String code) {
-        region = code; settings().edit().putString("region", region).apply(); showCountryChart(region);
+        region = code; settings().edit().putString("region", region).apply(); showRegionDiscovery(region);
     }
     private void showLibraryHub() {
         currentPage = this::showLibraryHub;
@@ -827,7 +827,7 @@ public final class MainActivity extends Activity {
         searchArtist = expectedArtist;
         searchPage = 0;
         searchCandidates.clear();
-        addPlatforms(results, expectedArtist.isEmpty() ? term : expectedArtist + " " + term, "");
+        addPlatforms(results, expectedArtist.isEmpty() ? term : expectedArtist + " " + term);
         String key = region + "|" + term + "|" + expectedArtist;
         List<Track> cached = songCache.get(key);
         if (cached != null) {
@@ -850,7 +850,7 @@ public final class MainActivity extends Activity {
 
     private void loadSongPage(String key) {
         int request = requestNumber, page = searchPage;
-        String term = searchWord, artist = searchArtist, storefront = region;
+        String term = searchWord, artist = searchArtist;
         Catalog.Source[] sources = Catalog.Source.values();
         pendingSources = sources.length;
         searchFooter.removeAllViews();
@@ -861,7 +861,7 @@ public final class MainActivity extends Activity {
                 List<Track> matches = java.util.Collections.emptyList();
                 String summary;
                 try {
-                    matches = source.search(term, page, storefront);
+                    matches = source.search(term, page);
                     summary = source.label + " " + matches.size();
                 } catch (Exception ex) { summary = source.label + " · " + reason(ex); }
                 List<Track> received = matches;
@@ -899,12 +899,10 @@ public final class MainActivity extends Activity {
         }
     }
 
-    private void addPlatforms(LinearLayout target, String term, String applePage) {
+    private void addPlatforms(LinearLayout target, String term) {
         String escaped = Uri.encode(term);
         target.addView(text(word(R.string.external, R.string.external_en), 13));
         addRow(target,
-                button("Apple Music", () -> open(Track.https(applePage) ? applePage :
-                        "https://music.apple.com/" + region + "/search?term=" + escaped)),
                 button("Spotify", () -> open("https://open.spotify.com/search/" + escaped)),
                 button("YouTube Music", () -> open("https://music.youtube.com/search?q=" + escaped)));
     }
@@ -933,7 +931,7 @@ public final class MainActivity extends Activity {
         TextView info=text(title+" · "+artist+" · "+word(R.string.metadata, R.string.metadata_en),16);
         parent.addView(info);
         parent.addView(button(word(R.string.message_find_full_audio, R.string.message_find_full_audio_en),()->{query.setText(title);search(artist);}));
-        addPlatforms(parent, artist + " " + title, "");
+        addPlatforms(parent, artist + " " + title);
         if(id.matches("[0-9a-fA-F-]{36}")) info.setOnClickListener(v->open("https://musicbrainz.org/recording/"+id));
     }
 
@@ -1102,18 +1100,8 @@ public final class MainActivity extends Activity {
                 .setItems(names, (dialog, index) -> {
                     region = codes[index].toLowerCase(java.util.Locale.ROOT);
                     settings().edit().putString("region", region).apply();
-                    showCountryChart(region);
+                    showRegionDiscovery(region);
                 }).setNegativeButton(word(R.string.message_cancel, R.string.message_cancel_en), null).show();
-    }
-
-    private String chartPage(String code) {
-        return switch (code) {
-            case "us" -> "https://music.apple.com/us/playlist/top-100-usa/pl.606afcbb70264d2eb2b51d8dbcfa6a12";
-            case "za" -> "https://music.apple.com/za/playlist/top-100-south-africa/pl.447bd05172824b89bd745628f7f54c18";
-            case "cn" -> "https://music.apple.com/cn/playlist/pl.939cf56e73c44970b81fd9648f859223";
-            case "jp" -> "https://music.apple.com/jp/playlist/top-100-japan/pl.043a2c9876114d95a4659988497567be";
-            default -> "https://music.apple.com/" + code + "/new";
-        };
     }
 
     private void addSouthAfricaSections() {
@@ -1132,13 +1120,12 @@ public final class MainActivity extends Activity {
                 addRow(results, first, button(tr(b[0], b[1]), () -> showLanguageDiscovery(b[1])));
             } else addRow(results, first);
         }
-        results.addView(text(word(R.string.message_curated_playlists_external_playback, R.string.message_curated_playlists_external_playback_en), 18));
+        results.addView(text(tr("外部地区入口", "External regional links"), 18));
         org.json.JSONArray playlists = directory.playlists();
         for (int i = 0; i < playlists.length(); i++) {
             org.json.JSONObject row = playlists.optJSONObject(i);
             if (row != null) results.addView(button(row.optString("title"), () -> open(row.optString("url"))));
         }
-        results.addView(text(word(R.string.message_south_africa_top_100_apple_music, R.string.message_south_africa_top_100_apple_music_en), 20));
     }
 
     private void showLanguageDiscovery(String language) {
@@ -1148,99 +1135,39 @@ public final class MainActivity extends Activity {
         shown.clear();
         results.removeAllViews();
         status.setText(language + word(R.string.message_language_discovery_not_a_verified_language_char, R.string.message_language_discovery_not_a_verified_language_char_en));
-        if (language.equals("Afrikaans")) {
-            results.addView(button("Apple Music Afrikaans", () -> open("https://music.apple.com/za/curator/apple-music-afrikaans/982300891")));
-        } else if (language.equals("isiZulu")) {
-            tile(word(R.string.message_maskandi_hits, R.string.message_maskandi_hits_en),word(R.string.message_apple_music_playlist_external_playback, R.string.message_apple_music_playlist_external_playback_en),
-                () -> open("https://music.apple.com/za/playlist/maskandi-hits/pl.1b3f12458535471d97fc6891a7487b07"),WINE);
-            tile(word(R.string.message_maskandi_essentials, R.string.message_maskandi_essentials_en),word(R.string.message_apple_music_playlist_external_playback, R.string.message_apple_music_playlist_external_playback_en),
-                () -> open("https://music.apple.com/za/playlist/maskandi-essentials/pl.4fe0473b939e4e5e884c9fcc4db57d0f"),SURFACE);
+        if (language.equals("isiZulu")) {
             tile(word(R.string.message_zulu_radio_directory, R.string.message_zulu_radio_directory_en),"Radio Browser",()->showRadio("za","zulu"),SURFACE);
             section(word(R.string.message_maskandi_artist_discovery, R.string.message_maskandi_artist_discovery_en));
-            results.addView(text(word(R.string.message_artists_from_apple_music_maskandi_mbaqanga_song, R.string.message_artists_from_apple_music_maskandi_mbaqanga_song_en),13));
             for(String artist:new String[]{"Khuzani","Mthandeni SK","Phuzekhemisi","Busi Mhlongo","Shwi no Mtekhala","Bhekumuzi Luthuli"}){
-                addRow(results,button(artist,()->{query.setText(artist);showArtistDirectory();}),
-                    button(word(R.string.message_official_music_search, R.string.message_official_music_search_en),()->open("https://music.apple.com/za/search?term="+Uri.encode(artist))));
+                results.addView(button(artist, () -> { query.setText(artist); showArtistDirectory(); }));
             }
             tile("Ukhozi FM",word(R.string.message_sabc_isizulu_radio_music_and_talk_external_list, R.string.message_sabc_isizulu_radio_music_and_talk_external_list_en),
                 () -> open("https://sabc-plus.com/radio/332/Ukhozi-FM"),SURFACE);
             tile(word(R.string.message_discover_playable_maskandi_tracks, R.string.message_discover_playable_maskandi_tracks_en),word(R.string.message_keyword_candidates_not_verified_language_labels, R.string.message_keyword_candidates_not_verified_language_labels_en),
                 () -> { query.setText("Maskandi"); runSearch(); },SURFACE);
-        } else if (language.equals("isiXhosa")) {
-            results.addView(button("Yanga Chief Essentials · Xhosa rap", () -> open("https://music.apple.com/za/playlist/yanga-chief-essentials/pl.5f0c43436d11493e8f94124e2e2a4e5f")));
         }
         results.addView(text(word(R.string.message_playlists_may_contain_multiple_languages_keywor, R.string.message_playlists_may_contain_multiple_languages_keywor_en), 14));
         if (!language.equals("isiZulu")) results.addView(button(word(R.string.message_search_candidates_by_language_keyword, R.string.message_search_candidates_by_language_keyword_en), () -> {
             query.setText(language);
             search();
         }));
-        results.addView(button(word(R.string.message_browse_south_african_music, R.string.message_browse_south_african_music_en), () -> open("https://music.apple.com/za/new")));
     }
 
-    private void showCountryChart(String code) {
-        currentPage = () -> showCountryChart(code);
-        int request = ++requestNumber;
+    private void showRegionDiscovery(String code) {
+        currentPage = () -> showRegionDiscovery(code);
+        ++requestNumber;
         displayedGroup = "";
         shown.clear();
         results.removeAllViews();
         String name = new java.util.Locale("", code.toUpperCase(java.util.Locale.ROOT))
                 .getDisplayCountry(english ? java.util.Locale.ENGLISH : java.util.Locale.SIMPLIFIED_CHINESE);
-        status.setText(name + word(R.string.message_loading_apple_music_chart, R.string.message_loading_apple_music_chart_en));
-        results.addView(button(word(R.string.message_open_official_chart_external, R.string.message_open_official_chart_external_en),
-                () -> open(chartPage(code))));
+        status.setText(name);
         if (code.equals("za")) addSouthAfricaSections();
         if (code.equals("cn")) {
             section(word(R.string.message_chinese_music_artists_and_albums, R.string.message_chinese_music_artists_and_albums_en));
             addRow(results,button(word(R.string.message_andy_lau, R.string.message_andy_lau_en),()->showRecordings(knownArtist("Andy Lau"),"",word(R.string.message_andy_lau, R.string.message_andy_lau_en),0)),button(word(R.string.message_jacky_cheung, R.string.message_jacky_cheung_en),()->showRecordings(knownArtist("Jacky Cheung"),"",word(R.string.message_jacky_cheung, R.string.message_jacky_cheung_en),0)));
         }
         results.addView(button(word(R.string.message_local_radio, R.string.message_local_radio_en),()->showRadio(code,"")));
-        worker.execute(() -> {
-            try {
-                org.json.JSONObject loaded;
-                boolean cached = false;
-                try {
-                    loaded = Catalog.countryChart(code);
-                    if (loaded.getJSONArray("results").length() == 0) throw new java.io.IOException("Empty chart");
-                    settings().edit().putString("chart_" + code, loaded.toString()).apply();
-                } catch (Exception network) {
-                    String saved = settings().getString("chart_" + code, "");
-                    if (saved.isEmpty()) throw network;
-                    loaded = new org.json.JSONObject(saved);
-                    if (!code.equalsIgnoreCase(loaded.optString("country"))) throw network;
-                    cached = true;
-                }
-                final org.json.JSONObject feed = loaded;
-                final boolean fromCache = cached;
-                org.json.JSONArray songs = feed.getJSONArray("results");
-                runOnUiThread(() -> {
-                    if (request != requestNumber || isDestroyed()) return;
-                    status.setText(name + " · Apple Music · " + songs.length() + "/100" + (fromCache ? word(R.string.message_cached_not_current, R.string.message_cached_not_current_en) : "") + "\n" + feed.optString("updated") + "\n"
-                            + word(R.string.message_chart_metadata_full_playback_depends_on_access, R.string.message_chart_metadata_full_playback_depends_on_access_en));
-                    for (int i = 0; i < songs.length(); i++) {
-                        org.json.JSONObject song = songs.optJSONObject(i);
-                        if (song == null) continue;
-                        String title = song.optString("name");
-                        String artist = song.optString("artistName");
-                        String url = song.optString("url");
-                        TextView heading = text((i + 1) + ". " + title, 17); heading.setTypeface(null, android.graphics.Typeface.BOLD);
-                        results.addView(heading);
-                        TextView subtitle = text(artist, 13); subtitle.setTextColor(MUTED); results.addView(subtitle);
-                        addRow(results, button(word(R.string.message_find_playable_tracks, R.string.message_find_playable_tracks_en), () -> {
-                            query.setText(title);
-                            search(artist);
-                        }), button(word(R.string.message_official_playback, R.string.message_official_playback_en), () -> open(url)));
-                    }
-                });
-            } catch (Exception ex) {
-                runOnUiThread(() -> {
-                    if (request != requestNumber || isDestroyed()) return;
-                    status.setText(name + word(R.string.message_official_chart_unavailable, R.string.message_official_chart_unavailable_en) + "\n" + ex.getClass().getSimpleName() + (ex.getMessage() == null ? "" : " · " + ex.getMessage()));
-                    tile(word(R.string.message_retry_chart, R.string.message_retry_chart_en),word(R.string.message_network_error_or_unavailable_country, R.string.message_network_error_or_unavailable_country_en),()->showCountryChart(code),WINE);
-                    tile(word(R.string.message_discover_other_music, R.string.message_discover_other_music_en),word(R.string.message_separate_source_not_this_country_chart, R.string.message_separate_source_not_this_country_chart_en),this::showTrending,SURFACE);
-                    results.addView(button(word(R.string.message_change_region, R.string.message_change_region_en),this::showChartsHub));
-                });
-            }
-        });
     }
 
     private void showTrending() {
@@ -1278,7 +1205,7 @@ public final class MainActivity extends Activity {
         clearPage(word(R.string.message_artist_search, R.string.message_artist_search_en));
         currentScreen = "search";
         showSearchTabs();
-        addPlatforms(results, word, "");
+        addPlatforms(results, word);
         int request = requestNumber;
         status.setText(word(R.string.message_searching_musicbrainz_artists, R.string.message_searching_musicbrainz_artists_en));
         worker.execute(() -> {
@@ -1372,7 +1299,7 @@ public final class MainActivity extends Activity {
         LinearLayout choices = new LinearLayout(this);
         choices.setOrientation(LinearLayout.VERTICAL);
         choices.addView(text(track.creator + " · " + track.source + " · " + word(R.string.external, R.string.external_en), 15));
-        addPlatforms(choices, track.creator + " " + track.title, track.page);
+        addPlatforms(choices, track.creator + " " + track.title);
         new AlertDialog.Builder(this).setTitle(track.title).setView(choices)
                 .setNegativeButton(word(R.string.message_close, R.string.message_close_en), null).show();
     }

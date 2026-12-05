@@ -2,8 +2,6 @@ package org.lishi.music;
 
 import android.app.Activity;
 import android.os.Bundle;
-import android.content.Intent;
-import android.net.Uri;
 import android.widget.*;
 import android.view.View;
 import androidx.media3.common.MediaItem;
@@ -39,9 +37,6 @@ public final class TvActivity extends Activity {
         TextView title=new TextView(this);title.setText(tr("全球音乐 · 电视预览","Global Music · TV preview"));title.setTextSize(32);root.addView(title);
         LinearLayout controls=new LinearLayout(this);
         controls.addView(button(tr("热门音乐","Trending"),this::trending));
-        controls.addView(button(tr("南非榜单","South Africa"),()->chart("za")));
-        controls.addView(button(tr("中国榜单","China"),()->chart("cn")));
-        controls.addView(button(tr("美国榜单","USA"),()->chart("us")));
         root.addView(controls);
         LinearLayout playback=new LinearLayout(this);
         playback.addView(button(tr("播放 / 暂停","Play / pause"),()->{if(player!=null){if(player.isPlaying())player.pause();else player.play();}}));
@@ -69,15 +64,6 @@ public final class TvActivity extends Activity {
         player.setMediaItems(list,index,0);player.prepare();player.play();
         status.setText(tr("请求播放：","Playing request: ")+tracks.get(index).title);
     }
-    private void chart(String code){
-        int token=++generation;rows.removeAllViews();status.setText(tr("加载地区榜单…","Loading regional chart…"));
-        worker.execute(()->{try{org.json.JSONObject feed=Catalog.countryChart(code);org.json.JSONArray songs=feed.getJSONArray("results");
-            runOnUiThread(()->{if(isDestroyed()||token!=generation)return;status.setText("Apple Music · "+songs.length()+"/100 · "+tr("官方链接，非内置播放","Official links, not in-app playback"));
-                for(int i=0;i<songs.length();i++){org.json.JSONObject item=songs.optJSONObject(i);if(item==null)continue;String url=item.optString("url");rows.addView(button((i+1)+". "+item.optString("name")+" · "+item.optString("artistName"),()->open(url)));}
-            });
-        }catch(Exception ex){failed(token);}});
-    }
-    private void open(String url){if(!ExternalLinks.allowed(url)){status.setText(tr("链接不在允许的站点列表中","Link host is not allowed"));return;}try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(url)));}catch(Exception ex){status.setText(tr("此电视没有兼容的外部播放器","No compatible external player on this TV"));}}
     private void failed(int token){runOnUiThread(()->{if(!isDestroyed()&&token==generation)status.setText(tr("加载失败，请重试","Loading failed; try again"));});}
     @Override protected void onDestroy(){generation++;worker.shutdownNow();if(future!=null)MediaController.releaseFuture(future);super.onDestroy();}
 }

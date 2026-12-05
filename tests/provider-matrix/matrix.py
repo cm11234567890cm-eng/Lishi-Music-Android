@@ -83,9 +83,7 @@ def compare(records, probe, check_links=False, spread=False):
         checks = {}
         if check_links and group != "古典器乐":
             q = urllib.parse.quote(term)
-            apple_url = next((x["page"] for x in external.values() if x["source"].startswith("iTunes Store")),
-                             "https://music.apple.com/za/search?term=" + q)
-            for name, url in {"Apple": apple_url, "Spotify": "https://open.spotify.com/search/" + q,
+            for name, url in {"Spotify": "https://open.spotify.com/search/" + q,
                               "YouTube Music": "https://music.youtube.com/search?q=" + q}.items():
                 checks[name] = external_probe(url)
         return {"group": group, "query": term, "unique_full": len(full), "external": len(external),
@@ -101,6 +99,38 @@ def compare(records, probe, check_links=False, spread=False):
         return list(queries.map(summarize, sorted(grouped.items())))
 
 
+def by_provider(data, probe):
+    grouped = defaultdict(dict)
+    sources = defaultdict(set)
+    for row in data["observations"]:
+        if row["group"] != "古典器乐":
+            continue
+        provider = "Audius" if row["source"].startswith("AUDIUS") else row["source"]
+        sources[provider].add(row["query"])
+        candidates = grouped[provider, row["query"]]
+        for hit in row["rows"]:
+            if hit["audio"].startswith("https://"):
+                candidates.setdefault(hit["key"], hit)
+
+    def samples(entry):
+        (provider, query), candidates = entry
+        observed = []
+        for key, hit in list(candidates.items())[:5]:
+            observed.append({"key": key, "title": hit["title"], "artist": hit["artist"],
+                             **probe(hit["audio"])})
+        return {
+            "provider": provider, "query": query, "candidate_count": len(candidates),
+            "samples": observed
+        }
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=12) as pool:
+        rows = list(pool.map(samples, sorted(grouped.items())))
+    for provider, terms in sources.items():
+        assert all(any(row["provider"] == provider and row["query"] == term for row in rows)
+                   for term in terms)
+    return rows
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("before", type=Path)
@@ -108,9 +138,10 @@ def main():
     parser.add_argument("result", type=Path)
     parser.add_argument("--open-only", action="store_true")
     parser.add_argument("--spread", action="store_true")
+    parser.add_argument("--full-audit", action="store_true")
     args = parser.parse_args()
     # Share identical public test probes, while retaining per-version results.
-    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=12) as pool:
         raw = [json.loads(path.read_text()) for path in (args.before, args.after)]
         futures = {}
         lock = threading.Lock()
@@ -125,6 +156,13 @@ def main():
                 data["observations"] = [row for row in data["observations"] if row["group"] == "古典器乐"]
         result = {data["variant"]: compare(data["observations"], probe, check_links=data["variant"] == "after",
                                            spread=args.spread) for data in raw}
+        if args.full_audit:
+            result["source_rotation"] = {
+                data["variant"]: compare([row for row in data["observations"] if row["group"] == "古典器乐"],
+                                         probe, spread=True)
+                for data in raw
+            }
+            result["per_provider"] = {data["variant"]: by_provider(data, probe) for data in raw}
     args.result.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
     print("| 检索词 | 前 结果/解码 | 后 结果/解码 | 后 达标 |")
     print("| --- | ---: | ---: | --- |")

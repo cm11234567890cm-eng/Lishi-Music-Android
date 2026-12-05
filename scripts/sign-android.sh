@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-for name in STORE_B64 STORE_PASSWORD KEY_ALIAS KEY_PASSWORD SIGNING_CERT_SHA256; do
+for name in STORE_B64 STORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
   if [[ -z "${!name:-}" ]]; then
     echo "::error::Missing Android signing configuration: $name" >&2
     exit 1
   fi
 done
-expected="${SIGNING_CERT_SHA256,,}"
+expected="$(cat docs/signing-certificate.sha256)"
 [[ "$expected" =~ ^[0-9a-f]{64}$ ]] || { echo "::error::Invalid signing certificate fingerprint" >&2; exit 1; }
 if [[ "${1:-}" == --check ]]; then exit 0; fi
 

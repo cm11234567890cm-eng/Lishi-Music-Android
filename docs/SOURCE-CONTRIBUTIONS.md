@@ -35,7 +35,7 @@ The bilingual issue template accepts source suggestions. Personal HTTPS imports 
 | Radio Browser | DNS 发现官方镜像，重试其它镜像。目录数据只提供外部收听和资料链接，纯 HTTP 电台仍禁止内播。目录不授予直播内容使用许可。 | [API](https://api.radio-browser.info/) |
 | Radio Paradise | 官方外部播放器预设，供个人直播收听。默认 HTTPS；用户确认风险后可开启一条官方 HTTP 兼容流，关闭开关立即停止正在播放的该流。 | [官方收听方式](https://radioparadise.com/listen/stream-links) |
 | MusicBrainz | 歌手、专辑与录音资料。采用公共接口限速，不作为音频。 | [API](https://musicbrainz.org/doc/MusicBrainz_API)、[许可](https://musicbrainz.org/doc/MusicBrainz_License) |
-| iTunes Search、Apple Music、Spotify、YouTube Music | 文字目录和官方外部链接。不请求播放器下载、不接入试听音频、不保存封面促销素材。iTunes 试听仅可在符合 Apple 标识、署名和促销目的的场景使用。 | [iTunes Search API 与促销条款](https://performance-partners.apple.com/search-api)、[Apple Music](https://music.apple.com/)、[Spotify](https://open.spotify.com/)、[YouTube Music](https://music.youtube.com/) |
+| Spotify、YouTube Music | 外部搜索入口。点击后由平台处理登录、收费和地区可用性。 | [Spotify](https://open.spotify.com/)、[YouTube Music](https://music.youtube.com/) |
 | Jamendo、Deezer | Jamendo 需正式 client_id 并遵守艺术家授权，公开演示 ID 仅供测试。Deezer 未确认本应用可以接入试听。当前物料未启用这两个提供方。 | [Jamendo 认证](https://developer.jamendo.com/v3.0/authentication)、[Jamendo 曲目权限](https://developer.jamendo.com/v3.0/tracks)、[Deezer 开发平台](https://developers.deezer.com/) |
 | 自定义来源 | 用户自行明确选择 HTTPS 音频、M3U/PLS 或播客 RSS。条目保存在设备上。源服务器正常收到音频请求，条目不会发送给公共目录。 | 用户自行核实来源和权限 |
 
@@ -43,7 +43,6 @@ The bilingual issue template accepts source suggestions. Personal HTTPS imports 
 
 **ccMixter 直连**　使用官方 Query API，选取官方主机上的 MP3，必须同时提供创作者、作品页和可识别的 CC 许可。只在线播放，保留署名和原始许可。严格歌手搜索不会用同名标签替代艺术家认证。 [官方 Query API](https://ccmixter.org/query-api) · [官方条款](https://www.digit.ccmixter.org/terms)
 
-iTunes 文字目录优先使用所选地区。华语歌手在该区无精确结果时可补查香港区公开目录，界面显示实际来源区。外部平台的登录、付费和当地可用性仍由该平台决定。
 
 Deezer 社区经理确认暂不接受新的 API 应用注册。 [Deezer 官方社区回复](https://en.deezercommunity.com/features-feedback-44/request-for-permission-to-use-the-deezer-api-for-a-commercial-web-application-83619?postid=269448)
 

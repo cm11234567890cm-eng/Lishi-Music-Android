@@ -17,14 +17,14 @@ final class Catalog {
     private static final String AUDIUS_BASE = "https://api.audius.co/v1/";
 
     enum Source {
-        AUDIUS("Audius"), AUDIUS_ALBUMS("Audius 专辑"), COMMONS("Wikimedia Commons"), OPENVERSE("Openverse"), ARCHIVE("Internet Archive"), STORE("iTunes Store"), CCMIXTER("ccMixter");
+        AUDIUS("Audius"), AUDIUS_ALBUMS("Audius 专辑"), COMMONS("Wikimedia Commons"), OPENVERSE("Openverse"), ARCHIVE("Internet Archive"), CCMIXTER("ccMixter");
 
         final String label;
         Source(String label) { this.label = label; }
 
-        List<Track> search(String query) throws Exception { return search(query, 0, "za"); }
+        List<Track> search(String query) throws Exception { return search(query, 0); }
 
-        List<Track> search(String query, int page, String region) throws Exception {
+        List<Track> search(String query, int page) throws Exception {
             if (page < 0 || page > 4) throw new IOException("Page out of range");
             List<Track> tracks = switch (this) {
                 case AUDIUS -> audius(query, page);
@@ -33,9 +33,8 @@ final class Catalog {
                 case OPENVERSE -> openverse(query, page);
                 case ARCHIVE -> PublicSources.archive(query, page);
                 case CCMIXTER -> PublicSources.ccMixter(query, page);
-                case STORE -> page == 0 ? storeSongs(query, region) : java.util.Collections.emptyList();
             };
-            return this == STORE ? tracks : withOpenRecordingRights(query, tracks);
+            return withOpenRecordingRights(query, tracks);
         }
     }
 
@@ -103,52 +102,6 @@ final class Catalog {
             if (SearchDiagnostics.match(SearchMatch.matches(query, track.title, track.creator, track.album))) result.add(track);
         }
         return result;
-    }
-
-    private static List<Track> storeSongs(String query, String region) throws Exception {
-        if (!region.matches("[a-z]{2}")) throw new IOException("Invalid storefront");
-        List<Track> found = storeSongsFrom(query, region);
-        if (found.isEmpty() && !region.equals("hk") && SearchMatch.hasChineseAlias(query))
-            return storeSongsFrom(query, "hk");
-        return found;
-    }
-
-    private static List<Track> storeSongsFrom(String query, String region) throws Exception {
-        String term = SearchMatch.lookupTerm(query);
-        JSONArray rows = json("https://itunes.apple.com/search?media=music&entity=song&limit=50&country="
-                + region + "&term=" + encode(term)
-                + (SearchMatch.artistQuery(query) ? "&attribute=artistTerm" : "")).getJSONArray("results");
-        SearchDiagnostics.rows(rows.length());
-        ArrayList<Track> result = new ArrayList<>();
-        for (int i = 0; i < rows.length(); i++) {
-            JSONObject song = rows.optJSONObject(i);
-            if (song == null) continue;
-            String artist = song.optString("artistName"), title = song.optString("trackName");
-            String album = song.optString("collectionName"), page = song.optString("trackViewUrl");
-            if (title.isEmpty() || !Track.https(page)
-                    || !java.net.URI.create(page).getHost().matches("(music|itunes)\\.apple\\.com")
-                    || !SearchDiagnostics.match(SearchMatch.matches(query, title, artist, album))) continue;
-            result.add(new Track(title, artist, "iTunes Store · " + region.toUpperCase(java.util.Locale.ROOT), "", "", "", page, album, "", ""));
-        }
-        return result;
-    }
-
-    static JSONObject countryChart(String country) throws Exception {
-        if (!country.matches("[a-z]{2}")) throw new IOException("Invalid country");
-        Exception last = null;
-        for (int attempt = 0; attempt < 2; attempt++) {
-            try {
-                JSONObject feed = json("https://rss.marketingtools.apple.com/api/v2/" + country
-                        + "/music/most-played/100/songs.json", true).getJSONObject("feed");
-                if (!country.equalsIgnoreCase(feed.optString("country"))) throw new IOException("Wrong chart country");
-                if (feed.getJSONArray("results").length() == 0) throw new IOException("Empty chart");
-                return feed;
-            } catch (Exception e) {
-                last = e;
-                if (attempt == 0) Thread.sleep(500);
-            }
-        }
-        throw last;
     }
 
     static List<Track> genreTracks(String genre) throws Exception {

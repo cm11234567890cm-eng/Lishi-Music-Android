@@ -10,7 +10,7 @@ final class ExternalLinks {
     private static final Set<String> HOSTS = new HashSet<>(Arrays.asList(
             "archive.org", "audius.co", "ccmixter.org", "www.ccmixter.org",
             "commons.wikimedia.org", "creativecommons.org", "freq.co.za", "github.com",
-            "itunes.apple.com", "music.apple.com", "music.youtube.com", "musicbrainz.org",
+            "music.youtube.com", "musicbrainz.org",
             "open.spotify.com", "openverse.org", "radioparadise.com", "sabc-plus.com",
             "www.radio-browser.info"));
 
@@ -24,11 +24,6 @@ final class ExternalLinks {
     static boolean playlistAllowed(String value) {
         if (!allowed(value)) return false;
         URI uri = URI.create(value);
-        return switch (uri.getHost().toLowerCase(Locale.ROOT)) {
-            case "music.apple.com" -> uri.getPath().matches("/za/(playlist|curator)/.+")
-                    || uri.getPath().matches("/us/playlist/.+");
-            case "freq.co.za" -> uri.getPath().equals("/charts/");
-            default -> false;
-        };
+        return "freq.co.za".equalsIgnoreCase(uri.getHost()) && "/charts/".equals(uri.getPath());
     }
 }

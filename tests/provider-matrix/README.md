@@ -11,3 +11,5 @@ For the personal import parser checks, add xmlpull 1.1.3.1 and kxml2 2.3.0 to th
 Run `PolicyRegression` with the same Java classpath, adding Android SDK 35's android.jar after org.json and compiling DirectoryConfig, ExternalLinks, SearchDiagnostics and RadioPolicy with the search classes. Pass the bundled catalog-directory.json path as the argument.
 
 For a second run that samples more than one source, pass `--spread --open-only` to matrix.py. First-page counts are the same. Decoding samples and their failure totals use the separate, source-balanced selection.
+
+Use `--full-audit` for all 20 terms. The primary calculation retains the first six distinct candidates in provider order, two links per candidate at most, and stops at three successful decodes. The supplemental rotation is kept separately. For each provider and open keyword, the separate provider calculation decodes the first five distinct title/artist pairs at most, without stopping early. It groups Audius tracks and albums under Audius. Results apply to the bounded first-page samples.

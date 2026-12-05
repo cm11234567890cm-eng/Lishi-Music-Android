@@ -14,9 +14,11 @@ gradle --no-daemon :app:assembleRelease :app:lintRelease
 
 ## 正式签名
 
-CI 需要仓库 Secrets `ANDROID_KEYSTORE_BASE64`、`ANDROID_STORE_PASSWORD`、`ANDROID_KEY_ALIAS`、`ANDROID_KEY_PASSWORD`，以及仓库 Actions Variable `ANDROID_SIGNING_CERT_SHA256`。任何一项缺失都会让签名任务立即失败。签名验证检查证书、应用 ID、版本和调试状态。通过后随包附上 `SHA256SUMS.txt`、`apksigner.txt`。
+CI 需要仓库 Secrets `ANDROID_KEYSTORE_BASE64`、`ANDROID_STORE_PASSWORD`、`ANDROID_KEY_ALIAS`、`ANDROID_KEY_PASSWORD`。任何一项缺失都会让签名任务立即失败。证书指纹从仓库中的公开指纹文件读取。签名验证检查证书、应用 ID、版本和调试状态。通过后随包附上 `SHA256SUMS.txt`、`apksigner.txt`。
 
-正式签名证书 SHA-256 待仓库所有者授权后写入。历史 APK 的记录见下方。
+正式签名证书 SHA-256 `0533d934a3f115f89f238e5819a6f8ca9578888460a7ce8af7ab35f41d0d821e`
+
+历史 APK 的记录见下方。
 
 - [0.4.0 Alpha 证书输出和 APK SHA-256](docs/build-attempts/global-music-0.4.0-apksigner.txt)
 - [0.5.1 Alpha 证书输出和 APK SHA-256](docs/build-attempts/global-music-0.5.1-apksigner.txt)

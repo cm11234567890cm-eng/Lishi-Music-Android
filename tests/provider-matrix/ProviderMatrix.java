@@ -42,20 +42,11 @@ final class ProviderMatrix {
         } finally { executor.shutdownNow(); }
     }
 
-    private static long lastStoreRequest;
-    private static synchronized void paceStore() throws InterruptedException {
-        long now = System.nanoTime() / 1_000_000;
-        long remaining = 3300 - (now - lastStoreRequest);
-        if (remaining > 0) Thread.sleep(remaining);
-        lastStoreRequest = System.nanoTime() / 1_000_000;
-    }
-
     private static JSONObject probe(String group, String term, Catalog.Source source) {
         JSONObject record = new JSONObject().put("group", group).put("query", term).put("source", source.name());
         JSONArray rows = new JSONArray();
         Object counters = startDiagnostics();
         try {
-            if (source.name().equals("STORE")) paceStore();
             long start = System.nanoTime();
             for (Track track : source.search(term)) {
                 rows.put(new JSONObject().put("title", track.title).put("artist", track.creator)
